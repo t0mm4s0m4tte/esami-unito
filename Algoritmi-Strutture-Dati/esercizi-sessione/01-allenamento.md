@@ -15,7 +15,7 @@ Stabilisci per ciascuna delle seguenti 4 affermazioni se è **VERA** o **FALSA**
 1. $4^{n-1} + 3^{n+2} \in \Omega(4^n)$
 2. $\frac{n^3 + 5n^2 + 2}{2n + 1} \in \Theta(n^2)$
 3. $n^2 \log_2(n) + 100 n^2 \in \mathcal{O}(n^2)$
-4. $2^{\log_2^2(n)} \in \Theta(n)$   *(nota: $\log_2^2(n) = (\log_2 n)^2$)*
+4. $2^{\log_2^2(n)} \in \Theta(n)$ (nota: $\log_2^2(n) = (\log_2 n)^2$)
 
 ---
 
@@ -204,10 +204,10 @@ int countFullNodes(BinaryTree t) {
 ### Soluzione Blocco 3
 
 #### 3.1 & 3.2 Analisi Algoritmo
-1. **Cosa calcola**: Poiché tutti gli elementi sono interi non negativi ($A[i] \ge 0$), la funzione calcola il **massimo prodotto ottenibile moltiplicando due elementi distinti dell'array $A$**, cioè $\max_{0 \le i < j < n} (A[i] \cdot A[j])$.
+1. **Cosa calcola**: Poiché tutti gli elementi sono interi non negativi ($A[i] \ge 0$), la funzione calcola il **massimo prodotto ottenibile moltiplicando due elementi distinti dell'array** $A$, cioè $\max_{0 \le i < j < n} (A[i] \cdot A[j])$.
 2. **Complessità Temporale**: Il numero di iterazioni del ciclo interno è:
    $$ \sum_{i=0}^{n-1} (n - 1 - i) = (n - 1) + (n - 2) + \dots + 1 + 0 = \frac{n(n-1)}{2} = \frac{n^2 - n}{2} $$
-   Il corpo esegue operazioni elementari ($\mathcal{O}(1)$) a ogni iterazione, indipendentemente dai dati di input. Pertanto, la complessità temporale è **$\Theta(n^2)$ sia nel caso peggiore che nel caso migliore**.
+   Il corpo esegue operazioni elementari ($\mathcal{O}(1)$) a ogni iterazione, indipendentemente dai dati di input. Pertanto, la complessità temporale è $\Theta(n^2)$ sia nel caso peggiore che nel caso migliore.
 
 #### 3.3 Versione Ottimizzata $\Theta(n)$
 Poiché gli elementi sono tutti non negativi, il massimo prodotto tra due elementi distinti è dato dal prodotto tra il **massimo assoluto** e il **secondo massimo** dell'array. Possiamo trovarli entrambi in una sola passata lineare:

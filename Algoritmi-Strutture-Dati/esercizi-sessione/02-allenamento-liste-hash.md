@@ -236,7 +236,7 @@ list splitOddEven(list L) {
   - 45: $45 \bmod 11 = 1$ (coll), $i=1 \to 2$ (coll), $i=2 \to 3 \implies T[3] = 45$.
   - 12: $12 \bmod 11 = 1$ (coll), salta 2, 3 $\to i=3 \to 4 \implies T[4] = 12$.
   - 56: $56 \bmod 11 = 1$, salta 2, 3, 4 $\to i=4 \to 5 \implies T[5] = 56$.
-  *Stato $T$*: `[22, 34, 11, 45, 12, 56, nil, nil, nil, nil, nil]`.
+  **Stato di** $T$: `[22, 34, 11, 45, 12, 56, nil, nil, nil, nil, nil]`.
 - **3.1.2 (Ispezione Quadratica)**:
   $c_1=1, c_2=2$: $h(k, i) = (h(k) + i + 2i^2) \bmod 11$.
   - 22: $T[0] = 22$; 34: $T[1] = 34$;
@@ -257,7 +257,7 @@ list splitOddEven(list L) {
      $$\sum_{i=1}^n (n - i) = \frac{n(n - 1)}{2} = \Theta(n^2)$$
   3. *Soluzione ottima*: ordinare una copia della lista in $\mathcal{O}(n \log n)$ (con MergeSort non distruttivo) e poi scandire linearmente contando gli elementi adiacenti uguali in $\mathcal{O}(n)$, portando la complessità complessiva a $\mathcal{O}(n \log n)$; oppure inserire gli elementi in una tabella hash contando le occorrenze in tempo atteso $\mathcal{O}(n)$.
 - **4.2 (Dimostrazione Invariante reverse)**:
-  - *Invariante $I$*: All'inizio del ciclo `while`, `prev` punta alla testa della porzione iniziale della lista già invertita (i nodi da 1 a $k-1$ in ordine inverso), mentre `curr` punta al $k$-esimo nodo della lista originaria non ancora invertita.
+  - **Invariante** $I$: All'inizio del ciclo `while`, `prev` punta alla testa della porzione iniziale della lista già invertita (i nodi da 1 a $k-1$ in ordine inverso), mentre `curr` punta al $k$-esimo nodo della lista originaria non ancora invertita.
   - *Inizializzazione*: Prima del ciclo, `prev = NULL` (la lista dei nodi invertiti è vuota) e `curr = L` (punta al primo nodo). L'invariante è banalmente vero.
   - *Conservazione*: All'iterazione $k$, `curr` punta al nodo $k$. Salviamo `next_node = curr->next`. Puntiamo `curr->next = prev`, unendo il nodo $k$ in testa alla sottolista già invertita. Assegniamo `prev = curr` (nuova testa della porzione invertita) e `curr = next_node` (prossimo nodo da trattare). All'inizio dell'iterazione successiva $k+1$, l'invariante è mantenuto.
   - *Terminazione*: Il ciclo termina quando `curr == NULL`, cioè quando tutti gli $n$ nodi sono stati elaborati. Per l'invariante, `prev` punta alla testa dell'intera lista invertita composta da tutti gli $n$ nodi originari. La funzione restituisce `prev`, dimostrando la correttezza dell'algoritmo.

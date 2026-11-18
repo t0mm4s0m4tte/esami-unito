@@ -71,7 +71,7 @@ Si implementa una tavola hash generica (void*) con **concatenamento**. L'API (ha
 - `keyset` (array allocato, ordine arbitrario, il chiamante lo dealloca)
 - `free` (non libera chiavi né valori)
 
-L'applicazione è `main_ex2 <input_file> <min_length>`, che trova la parola (solo alfabetica, case-insensitive) più frequente in `iliade.txt` con lunghezza minima data. L'uso di un LLM è obbligatorio da documentare, e **put/get/remove devono essere $O(1)$ in media**, altrimenti la consegna è invalida. La consegna richiede la cartella `ex2`, con `make all` che produce `ex2/bin/main_ex2` e `test_ex2` (test senza parametri, exit code 0 = OK); Unity è incluso; non vanno committati iliade.txt, zip e binari.
+L'applicazione è `main_ex2 <input_file> <min_length>`, che trova la parola (solo alfabetica, case-insensitive) più frequente in `iliade.txt` con lunghezza minima data. L'uso di un LLM è obbligatorio da documentare, e **put/get/remove devono essere** $O(1)$ in media, altrimenti la consegna è invalida. La consegna richiede la cartella `ex2`, con `make all` che produce `ex2/bin/main_ex2` e `test_ex2` (test senza parametri, exit code 0 = OK); Unity è incluso; non vanno committati iliade.txt, zip e binari.
 
 ## Lab 07 - Priority queue con heap ternario (ex3)
 

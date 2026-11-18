@@ -35,7 +35,7 @@ Le notazioni asintotiche formalizzano proprio questa idea di "ordine di crescita
 - $\boldsymbol{f\in\Theta(g)} \iff \exists c_1,c_2\gt 0,\ \exists n_0:\ c_1\cdot g\le f\le c_2\cdot g$, cioè $\boldsymbol{\Theta(f)=O(f)\cap\Omega(f)}$.
 - $\boldsymbol{f\in o(g)} \iff \lim f/g = 0$; allora $f\in O(g) \land g\notin O(f)$ (crescita strettamente inferiore).
 
-Quando i limiti esistono sono la via più rapida: se $\lim f/g = a$, allora $0\le a\lt \infty$ dà $O$, $0\lt a\le\infty$ dà $\Omega$ e $0\lt a\lt \infty$ dà $\Theta$. Le notazioni hanno una struttura ordinata. $O$ e $\Omega$ sono **duali**: $f\in O(g) \iff g\in\Omega(f)$, perché da $f\le c\cdot g$ segue $(1/c)\cdot f\le g$. **$O$ è un pre-ordine** (riflessiva e transitiva: $f\le c\cdot g\le c\cdot d\cdot h$), mentre **$\Theta$ è una relazione di equivalenza** (riflessiva, simmetrica, transitiva): è proprio per questo che si parla di "classi" di complessità.
+Quando i limiti esistono sono la via più rapida: se $\lim f/g = a$, allora $0\le a\lt \infty$ dà $O$, $0\lt a\le\infty$ dà $\Omega$ e $0\lt a\lt \infty$ dà $\Theta$. Le notazioni hanno una struttura ordinata. $O$ e $\Omega$ sono **duali**: $f\in O(g) \iff g\in\Omega(f)$, perché da $f\le c\cdot g$ segue $(1/c)\cdot f\le g$. $O$ è un **pre-ordine** (riflessiva e transitiva: $f\le c\cdot g\le c\cdot d\cdot h$), mentre $\Theta$ è una **relazione di equivalenza** (riflessiva, simmetrica, transitiva): è proprio per questo che si parla di "classi" di complessità.
 
 Le proprietà operative più usate sono:
 - una costante non conta: $c\cdot f=O(f)$;
@@ -71,7 +71,7 @@ Finora si è parlato di costo di un algoritmo; si può parlare anche di compless
 </p>
 
 
-L'esempio del doc è "somma 17": trovare due elementi di un vettore la cui somma sia 17. L'algoritmo ingenuo prova le coppie ed è $O(n^2)$; ma ogni elemento va visto almeno una volta, quindi il problema è $\Omega(n)$. Si può raggiungere quel limite con un vettore di presenza c[0..17] (c[x]=1 se x è presente e $x\le 17$) riempito in una passata, per poi controllare c[i]&&c[17-i] per $i=0..8$, che è $O(1)$: in totale **$O(n)$, ottimo**.
+L'esempio del doc è "somma 17": trovare due elementi di un vettore la cui somma sia 17. L'algoritmo ingenuo prova le coppie ed è $O(n^2)$; ma ogni elemento va visto almeno una volta, quindi il problema è $\Omega(n)$. Si può raggiungere quel limite con un vettore di presenza c[0..17] (c[x]=1 se x è presente e $x\le 17$) riempito in una passata, per poi controllare c[i]&&c[17-i] per $i=0..8$, che è $O(1)$: in totale $O(n)$ (**ottimo**).
 
 ## Divide et impera
 
@@ -140,7 +140,7 @@ La ricorsione si presenta in tre forme, in ordine crescente di efficienza.
 
 La ricorsione **lineare** ha una sola chiamata ricorsiva: $\text{fact}(n)=n\cdot\text{fact}(n-1)$, con caso base $n=0$. Si ha una fase di espansione (le chiamate si accumulano nello stack) seguita da una di contrazione (i prodotti vengono calcolati al ritorno); tempo e spazio sono $O(n)$, con rischio di stack overflow. La ricorsione **di coda** fa sì che la chiamata ricorsiva sia l'ultima operazione e che lo stato viaggi negli accumulatori, quindi non c'è nulla da fare al ritorno: `fact_tail_helper(prod,counter,n)`: if counter==n return prod; else helper(prod*(counter+1), counter+1, n). Lo spazio scende a $O(1)$ e la funzione è equivalente al ciclo `while(counter!=n){prod*=counter+1; counter++;}` con invariante $\text{prod}=\text{counter}!$.
 
-La ricorsione **ad albero** ha più chiamate per livello ed è insidiosa se i sottoproblemi si sovrappongono. $\text{Fib}(n)=\text{Fib}(n-2)+\text{Fib}(n-1)$ (base $n\lt 2 \to 1$) è esponenziale, $O(\varphi^n)$ con $\varphi\approx 1.618$: Fib(5) calcola Fib(3) 2 volte, Fib(2) 3 volte, Fib(1) 5 volte. Lo stesso accade per il coefficiente binomiale $C(n,k)=C(n-1,k-1)+C(n-1,k)$. La versione iterativa Fib_iter usa a=0, b=1 e un ciclo di $n$ iterazioni `temp=b; b=a+b; a=temp` con invariante $a=\text{Fib}(c-1)$, $b=\text{Fib}(c)$, ed è **$O(n)$ in tempo e $O(1)$ in spazio**. La stessa idea, generalizzata, è la programmazione dinamica (vedi 03).
+La ricorsione **ad albero** ha più chiamate per livello ed è insidiosa se i sottoproblemi si sovrappongono. $\text{Fib}(n)=\text{Fib}(n-2)+\text{Fib}(n-1)$ (base $n\lt 2 \to 1$) è esponenziale, $O(\varphi^n)$ con $\varphi\approx 1.618$: Fib(5) calcola Fib(3) 2 volte, Fib(2) 3 volte, Fib(1) 5 volte. Lo stesso accade per il coefficiente binomiale $C(n,k)=C(n-1,k-1)+C(n-1,k)$. La versione iterativa Fib_iter usa a=0, b=1 e un ciclo di $n$ iterazioni `temp=b; b=a+b; a=temp` con invariante $a=\text{Fib}(c-1)$, $b=\text{Fib}(c)$, ed è $O(n)$ in tempo e $O(1)$ in spazio. La stessa idea, generalizzata, è la programmazione dinamica (vedi 03).
 
 Ricorsione e iterazione sono comunque **equivalenti**: ogni ricorsione si simula con un'iterazione più una **pila esplicita** (per fact(3): push di 3*?, 2*?, 1*?, poi i pop che completano i prodotti). Questo suggerisce un percorso di ottimizzazione che va dalla ricorsione generica a quella lineare, poi di coda e infine al ciclo. Un caso in cui la ricorsione è decisamente più chiara dell'iterazione sono le **Torri di Hanoi**: si spostano $n-1$ dischi da sorgente ad ausiliario, poi il disco $n$, poi $n-1$ da ausiliario a destinazione, per un totale di $\boldsymbol{2^n - 1}$ mosse.
 

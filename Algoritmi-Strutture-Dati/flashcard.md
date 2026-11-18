@@ -195,7 +195,7 @@ D: fastExp: idea, formula, ricorrenza.
 R: Una sola chiamata $y=\text{fastExp}(x,\lfloor n/2\rfloor)$; $n$ pari: $y\cdot y$; dispari: $y\cdot y\cdot x$ ($x^{2k}=(x^k)^2$, $x^{2k+1}=x\cdot(x^k)^2$). $T(n)=T(n/2)+1 \Rightarrow O(\log n)$.
 
 D: fastExp iterativo: invariante e codice.
-R: Inv $x^n = y^k \cdot z$. $y=x,\ k=n,\ z=1$; while $k\gt 0$: se $k$ dispari $z \mathrel{*}= y$; $y \mathrel{*}= y$; $k=\lfloor k/2\rfloor$. A $k=0$: $z=x^n$. $O(\log n)$.
+R: Inv $x^n = y^k \cdot z$. $y=x,\ k=n,\ z=1$; while $k\gt 0$: se $k$ dispari $z \leftarrow z \cdot y$; $y \leftarrow y \cdot y$; $k=\lfloor k/2\rfloor$. A $k=0$: $z=x^n$. $O(\log n)$.
 
 D: D&I vs programmazione dinamica?
 R: D&I efficiente con sottoproblemi indipendenti; DP con sottoproblemi sovrapposti + sottostruttura ottimale (soluzione ottima composta da soluzioni ottime dei sottoproblemi).

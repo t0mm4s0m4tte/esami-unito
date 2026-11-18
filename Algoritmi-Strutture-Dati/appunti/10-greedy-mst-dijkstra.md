@@ -31,7 +31,7 @@ Dato un grafo pesato non orientato $G=(V,E)$ con $w:E\to\mathbb{R}$, un **albero
 Il problema è come riconoscere un arco sicuro, e la risposta è il concetto di taglio:
 - un **taglio** è una partizione $(S,V\setminus S)$ dei vertici;
 - un arco lo **attraversa** se ha un estremo per parte;
-- il taglio **rispetta $A$** se nessun arco di $A$ lo attraversa;
+- il taglio **rispetta** $A$ se nessun arco di $A$ lo attraversa;
 - un **arco leggero** è un arco di peso minimo tra quelli che attraversano il taglio.
 
 Il **teorema del taglio** afferma che, dato un taglio che rispetta $A$, ogni arco leggero che lo attraversa è sicuro per $A$. Tutti e due gli algoritmi seguenti sono solo modi diversi di scegliere tagli che rispettano A.
@@ -50,7 +50,7 @@ Kruskal ha una visione globale:
 
 Per sapere rapidamente se due vertici sono nello stesso albero si usa la struttura **Union-Find**, con le operazioni MakeSet(U), Find(x,P) (restituisce il rappresentante) e Union(x,y,P), ottimizzata con l'**unione per altezza/rango** e la **compressione dei cammini**.
 
-La correttezza discende dal teorema del taglio: l'arco $(u,w)$ tra le componenti $U$ e $W$ è leggero per il taglio $(U,V\setminus U)$, che rispetta $A$, ed è quindi sicuro. Il costo è un ordinamento $O(m \log m)$, più MakeSet $O(n)$, più Find/Union ammortizzati $O(m \log n)$, in totale **$O(m \log n)$** (poiché $m \ge n-1$, $\log m = O(\log n)$).
+La correttezza discende dal teorema del taglio: l'arco $(u,w)$ tra le componenti $U$ e $W$ è leggero per il taglio $(U,V\setminus U)$, che rispetta $A$, ed è quindi sicuro. Il costo è un ordinamento $O(m \log m)$, più MakeSet $O(n)$, più Find/Union ammortizzati $O(m \log n)$, in totale $O(m \log n)$ (poiché $m \ge n-1$, $\log m = O(\log n)$).
 
 <p align="center">
 <img src="img/10-kruskal-risultato.png" width="560" alt="Albero di copertura minima calcolato da Kruskal sul grafo di esempio, con gli archi scelti in verde"><br>
@@ -61,7 +61,7 @@ La correttezza discende dal teorema del taglio: l'arco $(u,w)$ tra le componenti
 ### Prim (basato sui vertici)
 Prim ha invece una visione locale: cresce un solo albero a partire da un vertice arbitrario e a ogni passo aggiunge l'arco più leggero tra l'albero e il resto del grafo. Si usa una coda di **min-priorità** (heap) in cui v.key è il peso del più leggero arco che collega v all'albero (∞ se non ce ne sono), con le operazioni **Extract-Min** e **Decrease-Key**. La correttezza è la stessa: Extract-Min seleziona l'arco leggero del taglio $(A, V\setminus A)$, che rispetta $A$, quindi sicuro.
 
-Con un heap min il costo è: BuildHeap $O(n \log n)$ nel doc (in realtà $O(n)$, vedi 08), n Extract-Min per $O(n \log n)$ e al più m Decrease-Key per $O(m \log n)$, cioè **$O(m \log n)$**. In sintesi la complessità è la stessa di Kruskal; cambia l'approccio: Kruskal ordina tutti gli archi e usa Union-Find, Prim lavora sulla frontiera con una coda di priorità.
+Con un heap min il costo è: BuildHeap $O(n \log n)$ nel doc (in realtà $O(n)$, vedi 08), n Extract-Min per $O(n \log n)$ e al più m Decrease-Key per $O(m \log n)$, cioè $O(m \log n)$. In sintesi la complessità è la stessa di Kruskal; cambia l'approccio: Kruskal ordina tutti gli archi e usa Union-Find, Prim lavora sulla frontiera con una coda di priorità.
 
 <p align="center">
 <img src="img/10-prim-risultato.png" width="560" alt="Albero di copertura minima calcolato da Prim sul grafo di esempio, con i vertici neri e gli archi scelti in verde"><br>
@@ -127,7 +127,7 @@ Esempio del doc (5 vertici): le estrazioni avvengono con d = 0, 5, 7, 8, 9, con 
 
 **Pesi negativi.** Il controesempio è s→u (3), s→v (5), v→u (-4): u viene estratto con 3 e dichiarato definitivo, poi v permetterebbe di arrivare a u con 5-4=1, ma u è già in S, quindi il risultato (3 invece di 1) è sbagliato. Con pesi negativi (e senza cicli negativi) serve **Bellman-Ford**.
 
-**Complessità.** Con heap binario si hanno $\lvert V\rvert$ Extract-Min da $O(\log V)$ e al più $\lvert E\rvert$ Decrease-Key da $O(\log V)$, cioè $O(V \log V + E \log V)$ = **$O(E \log V)$** per un grafo connesso. La struttura è analoga a quella di Prim.
+**Complessità.** Con heap binario si hanno $\lvert V\rvert$ Extract-Min da $O(\log V)$ e al più $\lvert E\rvert$ Decrease-Key da $O(\log V)$, cioè $O(V \log V + E \log V)$ = $O(E \log V)$ per un grafo connesso. La struttura è analoga a quella di Prim.
 
 ## Integrazioni dalle slide (18 e 19)
 
@@ -145,7 +145,7 @@ Lo pseudocodice di **MST-Kruskal** usa A (lista degli archi scelti), L (archi or
 
 Se $U=W$ l'arco chiuderebbe un ciclo, quindi non è in $T$; se $U\ne W$ attraversa il taglio $(U,V\setminus U)$, che rispetta $A$, ed è leggero, quindi è sicuro.
 
-L'ADT **Union-Find** ha MakeSet(U) (partizione discreta), Union(x,y,P) e Find(x,P), che restituisce il rappresentante r(X). Si realizza con una **foresta di alberi pozzo** (vettore dei padri) la cui radice è il rappresentante; u e w stanno nella stessa parte se e solo se Find(u)=Find(w). Con l'**unione per rango** (l'albero più basso diventa figlio dell'altro) e la **compressione del cammino** (Find appiattisce il cammino percorso) si ha MakeSet $O(n)$ e Find/Union **$O(m \log n)$ ammortizzato su m operazioni** (rif. Cormen §21.3).
+L'ADT **Union-Find** ha MakeSet(U) (partizione discreta), Union(x,y,P) e Find(x,P), che restituisce il rappresentante r(X). Si realizza con una **foresta di alberi pozzo** (vettore dei padri) la cui radice è il rappresentante; u e w stanno nella stessa parte se e solo se Find(u)=Find(w). Con l'**unione per rango** (l'albero più basso diventa figlio dell'altro) e la **compressione del cammino** (Find appiattisce il cammino percorso) si ha MakeSet $O(n)$ e Find/Union $O(m \log n)$ ammortizzato su $m$ operazioni (rif. Cormen §21.3).
 
 <p align="center">
 <img src="img/10-union-find.png" width="540" alt="Foresta di alberi che rappresenta gli insiemi Union-Find, con radice x che punta a se stessa, e la tabella dei vettori con i puntatori ai padri"><br>
@@ -174,7 +174,7 @@ Per **MST-Prim** l'invariante è:
 I colori hanno questo significato: bianchi (key=∞), grigi (frontiera, key<∞), neri (già nell'albero). I costi sono MakePriorityQueue (BuildHeap) $O(n \log n)$ secondo le slide (ma in realtà $O(n)$), Extract-Min $O(\log n)$, Decrease-Key $O(\log n)$ (per risalita), quindi $O(m \log n)$; poiché $G$ è connesso, $n=O(m)$.
 
 ### Altri algoritmi per i cammini minimi
-**Bellman-Ford** (1957) gestisce i pesi negativi e costa **$O(\vert V\vert \cdot \vert E\vert )$**; **Pape-D'Esopo** (1974) è superpolinomiale nel caso peggiore ma quasi lineare su grafi planari o stradali con $\lvert E\rvert=O(\lvert V\rvert)$. La dimostrazione del lemma dei sottocammini procede per assurdo: $\delta(u,z)=w(pqr)=w(p)+w(q)+w(r) \gt  w(p)+w(q')+w(r)$ se $q'$ fosse migliore di $q$. La condizione di Bellman è $\delta(s,v) \le \delta(s,u)+w(u,v)$, e va ricordato che **$v.d$ è sempre una stima in eccesso: $v.d \ge \delta(s,v)$**.
+**Bellman-Ford** (1957) gestisce i pesi negativi e costa $O(\vert V\vert \cdot \vert E\vert )$; **Pape-D'Esopo** (1974) è superpolinomiale nel caso peggiore ma quasi lineare su grafi planari o stradali con $\lvert E\rvert=O(\lvert V\rvert)$. La dimostrazione del lemma dei sottocammini procede per assurdo: $\delta(u,z)=w(pqr)=w(p)+w(q)+w(r) \gt  w(p)+w(q')+w(r)$ se $q'$ fosse migliore di $q$. La condizione di Bellman è $\delta(s,v) \le \delta(s,u)+w(u,v)$, e va ricordato che $v.d$ **è sempre una stima in eccesso**: $v.d \ge \delta(s,v)$.
 
 In **Dijkstra** la coda Q è uno heap minimo con v.key = v.d. Esempio delle slide (s con archi 10 e 5, pesi 2,3,1,9,4,6,2,7): i d finali dopo le estrazioni sono s=0, 5, 7, 8, 9 (ordine di estrazione), con aggiornamenti 10->8, 14->13, 9. [DA VERIFICARE: topologia del grafo non ricostruibile dal testo della slide.]
 

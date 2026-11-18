@@ -63,7 +63,7 @@ Nel caso non orientato la matrice è **simmetrica** con diagonale a 0.
 
 ## BFS e DFS
 
-Le due visite esplorano un grafo a partire da una sorgente, ma con strategie opposte. La **BFS** usa una coda FIFO e visita per livelli, a distanza crescente dalla sorgente s. Definita $\boldsymbol{\delta(u,v)}$ come il numero minimo di archi tra $u$ e $v$, la BFS trova esattamente i cammini minimi in numero di archi (grafo non pesato). I vertici hanno tre colori: bianco (non scoperto), grigio (scoperto ma non finito), nero (visitato). I layer $L_0, L_1,\dots$ sono disgiunti e coincidono con i livelli dell'albero BFS, che contiene i vertici raggiungibili da s. Costo **$O(\vert V\vert +\vert E\vert )$**, perché ogni vertice e ogni arco sono considerati un numero costante di volte.
+Le due visite esplorano un grafo a partire da una sorgente, ma con strategie opposte. La **BFS** usa una coda FIFO e visita per livelli, a distanza crescente dalla sorgente s. Definita $\boldsymbol{\delta(u,v)}$ come il numero minimo di archi tra $u$ e $v$, la BFS trova esattamente i cammini minimi in numero di archi (grafo non pesato). I vertici hanno tre colori: bianco (non scoperto), grigio (scoperto ma non finito), nero (visitato). I layer $L_0, L_1,\dots$ sono disgiunti e coincidono con i livelli dell'albero BFS, che contiene i vertici raggiungibili da s. Costo $O(\vert V\vert +\vert E\vert )$, perché ogni vertice e ogni arco sono considerati un numero costante di volte.
 
 La **DFS** usa una pila (implicita nella ricorsione, oppure esplicita): va più a fondo possibile e poi torna indietro con il backtracking. Non produce distanze minime, ma la sua struttura temporale la rende adatta a rilevare cicli e a studiare la connettività.
 
@@ -131,7 +131,7 @@ Topological-Sort(G): L<-lista vuota; colori bianchi, π=nil, time=0
 DFS-Visit-Topological(G,u,L): come DFS, ma a fine visita (u nero, u.f assegnato) → inserisci u IN TESTA a L
 ```
 
-Il costo è **$\Theta(\vert V\vert +\vert E\vert )$**, una sola DFS.
+Il costo è $\Theta(\vert V\vert +\vert E\vert )$, una sola DFS.
 
 <p align="center">
 <img src="img/09-ordinamento-topologico.png" width="560" alt="Lo stesso grafo con i tempi di scoperta e fine di ogni vertice e, sotto, i vertici in ordine di tempo di fine decrescente"><br>
@@ -154,7 +154,7 @@ La dimostrazione dell'ordinamento topologico si può rifare con i **4 casi dei t
 4. $v.d\lt u.d\lt u.f\lt v.f$: è un arco all'indietro, cioè un ciclo, impossibile in un DAG.
 
 ### Componenti fortemente connesse
-Una **componente fortemente connessa (cfc)** è un insieme $C \subseteq V$ massimale tale che $u \leadsto v$ e $v \leadsto u$ per ogni $u,v\in C$. Si indicano con $D(u)$ i discendenti (raggiungibili da $u$) e con $A(u)$ gli antecedenti; la cfc di $u$ è $C(u)=D(u)\cap A(u)$. Una DFS su $G$ dà $D(u)$; per $A(u)$ si usa il **grafo trasposto $G^T$** ($E^T = \lbrace(v,u) \mid (u,v)\in E\rbrace$), in cui gli archi sono invertiti. L'algoritmo naive esegue DFS(G,u) e DFS($G^T$,u) per ogni u, con costo $O(\vert V\vert \cdot (\vert V\vert +\vert E\vert ))$.
+Una **componente fortemente connessa (cfc)** è un insieme $C \subseteq V$ massimale tale che $u \leadsto v$ e $v \leadsto u$ per ogni $u,v\in C$. Si indicano con $D(u)$ i discendenti (raggiungibili da $u$) e con $A(u)$ gli antecedenti; la cfc di $u$ è $C(u)=D(u)\cap A(u)$. Una DFS su $G$ dà $D(u)$; per $A(u)$ si usa il **grafo trasposto** $G^T$ ($E^T = \lbrace(v,u) \mid (u,v)\in E\rbrace$), in cui gli archi sono invertiti. L'algoritmo naive esegue DFS(G,u) e DFS($G^T$,u) per ogni u, con costo $O(\vert V\vert \cdot (\vert V\vert +\vert E\vert ))$.
 
 <p align="center">
 <img src="img/09-componenti-fortemente-connesse.png" width="540" alt="Grafo orientato con otto vertici raggruppati in quattro componenti fortemente connesse, con la definizione di cfc"><br>
@@ -162,10 +162,10 @@ Una **componente fortemente connessa (cfc)** è un insieme $C \subseteq V$ massi
 </p>
 
 
-L'algoritmo **Strongly-Connected-Components(G)** (di Kosaraju) fa invece tutto in **$\Theta(\vert V\vert +\vert E\vert )$**:
+L'algoritmo **Strongly-Connected-Components(G)** (di Kosaraju) fa invece tutto in $\Theta(\vert V\vert +\vert E\vert )$:
 1. DFS-Graph($G$), calcolando i tempi $f$.
 2. Calcolo di $G^T$.
-3. DFS-Graph($G^T$) scegliendo i vertici in **ordine decrescente di $f$** (quelli calcolati su $G$).
+3. DFS-Graph($G^T$) scegliendo i vertici in **ordine decrescente di** $f$ (quelli calcolati su $G$).
 4. Ogni albero della foresta di $G^T$ è una cfc.
 
 La correttezza si appoggia su alcuni lemmi. Lemma 1: se $C$ e $C'$ sono cfc distinte, con $u,v\in C$ e $u',v'\in C'$, e $u \leadsto u'$, allora non può essere $v' \leadsto v$. Posto $C.d = \min\lbrace u.d\rbrace$ e $C.f = \max\lbrace u.f\rbrace$, il **Lemma 2** dice che se $(u,v)\in E$ con $u\in C$ e $v\in C'$ in cfc distinte allora $C.f \gt  C'.f$; il corollario è che $(u,v)\in E^T$ implica $C.f \le C'.f$ ($\lt$ se distinte). Il teorema della \"visita giusta\" conclude: nell'ordine decrescente di $f$, la cfc con $f$ massimo $C$ ha, per ogni arco $(u,v)\in E^T$ uscente da $C$, $C.f \le C(v).f$, da cui $C = C(v)$; l'albero in $G^T$ radicato nel vertice di $f$ massimo è allora $A_G(u)=C$, e si procede per induzione sul numero di alberi.

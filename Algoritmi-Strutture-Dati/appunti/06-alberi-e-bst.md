@@ -74,7 +74,7 @@ Un dettaglio utile nella DFS con pila: poiché l'ultimo inserito è il primo est
 
 ## BST
 
-Un **albero binario di ricerca** è un albero binario in cui, per ogni nodo a, le chiavi del sottoalbero sinistro sono minori di a.key, quelle del destro maggiori, e i due sottoalberi sono a loro volta BST. Ogni nodo ha key, left, right e anche **parent**. L'idea è che la proprietà d'ordine permette di scartare metà dell'albero a ogni confronto, esattamente come nella ricerca binaria: tutte le operazioni costano quindi **$O(h)$**, con $h$ l'altezza, e il loro valore pratico dipende interamente da quanto l'albero è bilanciato (da qui la motivazione per gli alberi rosso-neri, vedi 07).
+Un **albero binario di ricerca** è un albero binario in cui, per ogni nodo a, le chiavi del sottoalbero sinistro sono minori di a.key, quelle del destro maggiori, e i due sottoalberi sono a loro volta BST. Ogni nodo ha key, left, right e anche **parent**. L'idea è che la proprietà d'ordine permette di scartare metà dell'albero a ogni confronto, esattamente come nella ricerca binaria: tutte le operazioni costano quindi $O(h)$, con $h$ l'altezza, e il loro valore pratico dipende interamente da quanto l'albero è bilanciato (da qui la motivazione per gli alberi rosso-neri, vedi 07).
 
 <p align="center">
 <img src="img/06-bst-esempio.png" width="460" alt="Albero binario di ricerca con radice 12, figli 7 e 15, e nodi 3, 10, 9, 18, 16"><br>
@@ -131,7 +131,7 @@ La forma dell'albero dipende dall'ordine in cui arrivano le chiavi, e questo cam
 
 
 ### Visite in-order e pre-order
-La visita **in-order** (sinistro, radice, destro) di un BST produce le chiavi in ordine crescente: lo si dimostra per induzione, perché la lista L del sottoalbero sinistro è ordinata con chiavi minori di a e la lista R del destro è ordinata con chiavi maggiori. Una realizzazione ingenua costruisce la lista come Append(L, Cons(key,R)), ma Append costa $O(\vert L\vert )$ e sul degenere sinistro si ottiene $1+2+\dots+(n-1)$, cioè **$O(n^2)$**. La versione Tree-Inorder(T,L) costruisce invece la lista all'indietro (prima il destro, poi la radice in testa, poi il sinistro) ed è **$O(n)$**.
+La visita **in-order** (sinistro, radice, destro) di un BST produce le chiavi in ordine crescente: lo si dimostra per induzione, perché la lista L del sottoalbero sinistro è ordinata con chiavi minori di a e la lista R del destro è ordinata con chiavi maggiori. Una realizzazione ingenua costruisce la lista come Append(L, Cons(key,R)), ma Append costa $O(\vert L\vert )$ e sul degenere sinistro si ottiene $1+2+\dots+(n-1)$, cioè $O(n^2)$. La versione Tree-Inorder(T,L) costruisce invece la lista all'indietro (prima il destro, poi la radice in testa, poi il sinistro) ed è $O(n)$.
 
 La visita **pre-order** ha una proprietà diversa: reinserendo in un albero vuoto gli elementi della lista in pre-ordine si ottiene un albero **isomorfo** all'originale. È la ragione per cui il pre-order serve a serializzare un BST su file e a ricostruirlo fedelmente.
 

@@ -31,10 +31,10 @@ L'array ha un grande vantaggio, l'accesso per indice in $O(1)$, e un limite, la 
 | | non ordinato | ordinato |
 |---|---|---|
 | insert | $O(1)$ (scrivi in posizione N+1, N++) | $O(N)$ (aggiungi in coda e fai "scendere" con scambi) |
-| search | $O(N)$ | **$O(\log N)$** (binary search) |
+| search | $O(N)$ | $O(\log N)$ (binary search) |
 | delete | $O(N)$ (un passaggio: sposta A[i] in A[i-deleted]) | $O(N)$ (trovi in log N ma il compattamento è lineare) |
 
-Il limite di capacità si supera con un **array ridimensionabile**: quando è pieno si alloca un nuovo blocco e si copiano gli N elementi (costo $O(N)$). La politica con cui si sceglie la nuova dimensione è decisiva. Con un incremento unitario (+1) ogni inserimento su array pieno copia tutto, quindi il costo ammortizzato è $O(m)$ per inserimento: non scala. Con il **raddoppio** ($M \to 2M$) la i-esima insert costa $i$ solo se $i-1$ è una potenza di 2 e 1 altrimenti, cosicché il costo totale di $m$ inserimenti è $\boldsymbol{\lt  3m}$, cioè **$O(1)$ ammortizzato**. Il risparmio viene dal fatto che le copie costose sono rare e sempre più distanziate. Per non sprecare memoria anche in discesa, si contrae (dimezza) quando gli elementi scendono a $\boldsymbol{1/4}$ della capacità: scegliere $1/4$ e non $1/2$ evita che una sequenza di insert e delete a cavallo della soglia faccia copiare continuamente.
+Il limite di capacità si supera con un **array ridimensionabile**: quando è pieno si alloca un nuovo blocco e si copiano gli N elementi (costo $O(N)$). La politica con cui si sceglie la nuova dimensione è decisiva. Con un incremento unitario (+1) ogni inserimento su array pieno copia tutto, quindi il costo ammortizzato è $O(m)$ per inserimento: non scala. Con il **raddoppio** ($M \to 2M$) la i-esima insert costa $i$ solo se $i-1$ è una potenza di 2 e 1 altrimenti, cosicché il costo totale di $m$ inserimenti è $\boldsymbol{\lt  3m}$, cioè $O(1)$ ammortizzato. Il risparmio viene dal fatto che le copie costose sono rare e sempre più distanziate. Per non sprecare memoria anche in discesa, si contrae (dimezza) quando gli elementi scendono a $\boldsymbol{1/4}$ della capacità: scegliere $1/4$ e non $1/2$ evita che una sequenza di insert e delete a cavallo della soglia faccia copiare continuamente.
 
 L'**analisi ammortizzata** usata qui è il metodo dell'aggregazione: costo totale di m operazioni diviso m. Non va confusa con il caso medio probabilistico, perché è una garanzia sul caso peggiore di una *sequenza* di operazioni, senza alcuna ipotesi sulla distribuzione dell'input.
 
@@ -88,7 +88,7 @@ Sul **reverse** il confronto è istruttivo, perché la stessa funzione ha realiz
 | Versione | Idea | Costo |
 |---|---|---|
 | REVERSE-ITER | gira i puntatori con 3 riferimenti (T salva Tail(L); L.next<-M; M<-L; L<-T) | $O(n)$, spazio $O(1)$ |
-| SLOW-REVERSE | `APPEND(SLOW-REVERSE(TAIL(L)), testa)` | **$O(n^2)$** (APPEND è $O(n)$) |
+| SLOW-REVERSE | `APPEND(SLOW-REVERSE(TAIL(L)), testa)` | $O(n^2)$ (APPEND è $O(n)$) |
 | REVERSE-TAIL-REC(L,M) | `REVERSE-TAIL-REC(TAIL(L), CONS(HEAD(L),M))` con accumulatore M | $O(n)$, $O(1)$ |
 | REVERSE-REC | `R<-REVERSE-REC(TAIL(L)); L.next.next<-L; L.next<-nil; return R` | $O(n)$ |
 
@@ -108,14 +108,14 @@ INSERT(x,L): if IsEmpty(L) or x<Head(L) return CONS(x,L); elif x=Head(L) return 
 DELETE(x,L): if IsEmpty(L) or x<Head(L) return L; elif x=Head(L) return Tail(L); else L.next<-DELETE(x,Tail(L)); return L
 ```
 
-L'ordinamento permette anche di fondere due liste in tempo lineare. **UNION(L,M)** è non distruttiva (usa CLONE nei casi base): confronta le teste e, se sono uguali, ne inserisce una sola; costo **$O(n+m)$**.
+L'ordinamento permette anche di fondere due liste in tempo lineare. **UNION(L,M)** è non distruttiva (usa CLONE nei casi base): confronta le teste e, se sono uguali, ne inserisce una sola; costo $O(n+m)$.
 
 Un'applicazione più ambiziosa è il **MERGESORT su liste**, dove la lista rende naturale ciò che sull'array richiede memoria extra. Caso base: lista vuota o con un elemento; altrimenti `M<-SPLIT(L); L<-MERGESORT(L); M<-MERGESORT(M); return MERGE(L,M)`. Per lo SPLIT ci sono tre strategie:
 - **puntatori lento/veloce** (il veloce avanza di 2, il lento di 1), che trova la metà in una sola passata $O(n)$: è la soluzione migliore;
 - calcolare la lunghezza e poi percorrere metà lista ("una scansione e mezza");
 - distribuire i nodi in pari e dispari.
 
-MERGE si fa **in-place**, ricucendo i next, in $O(n)$. La ricorrenza è $\boldsymbol{T(n)=2T(n/2)+O(n)}$ (nel doc stimata come $+2n$), quindi **$O(n \log n)$** (Master theorem, caso 2 [INT], vedi file 02).
+MERGE si fa **in-place**, ricucendo i next, in $O(n)$. La ricorrenza è $\boldsymbol{T(n)=2T(n/2)+O(n)}$ (nel doc stimata come $+2n$), quindi $O(n \log n)$ (Master theorem, caso 2 [INT], vedi file 02).
 
 ## Pile (LIFO) e code (FIFO)
 
@@ -135,7 +135,7 @@ La **pila** ha Push(e,S), Pop(S), Empty(S) (e Top). Fare Pop o Top su una pila v
 </p>
 
 
-La **coda** ha Enqueue(e,Q) in fondo (rear), Dequeue(Q) dalla testa (front) e Empty(Q). Sull'array lineare il Dequeue costerebbe $O(n)$ (bisognerebbe far scorrere gli elementi), perciò si usa un **array circolare** con indici Q.front e Q.rear e aritmetica modulare ($(i+1) \bmod \text{dim}$). Una cella resta inutilizzata per poter distinguere coda piena da coda vuota, quindi la **capacità massima è $\text{dim}(Q)-1$**; Enqueue e Dequeue sono $O(1)$. Sulla lista si mantengono puntatori a **front e rear**: senza rear, Enqueue sarebbe $O(n)$. Tutto è $O(1)$ e non c'è overflow.
+La **coda** ha Enqueue(e,Q) in fondo (rear), Dequeue(Q) dalla testa (front) e Empty(Q). Sull'array lineare il Dequeue costerebbe $O(n)$ (bisognerebbe far scorrere gli elementi), perciò si usa un **array circolare** con indici Q.front e Q.rear e aritmetica modulare ($(i+1) \bmod \text{dim}$). Una cella resta inutilizzata per poter distinguere coda piena da coda vuota, quindi la **capacità massima è** $\text{dim}(Q)-1$; Enqueue e Dequeue sono $O(1)$. Sulla lista si mantengono puntatori a **front e rear**: senza rear, Enqueue sarebbe $O(n)$. Tutto è $O(1)$ e non c'è overflow.
 
 <p align="center">
 <img src="img/04-coda-vettore.png" width="480" alt="Coda realizzata con un vettore: Q.front = 3 e Q.rear = 6, e dopo Enqueue(4, Q) Q.rear = 7"><br>

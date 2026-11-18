@@ -31,7 +31,7 @@ Da qui si definisce l'**altezza nera** bh(x), il numero di nodi neri su un cammi
 
 ## Altezza
 
-L'intuizione è che la regola 3 impone che l'albero sia "pieno" quanto a nodi neri, mentre la regola 2 impedisce che i nodi rossi facciano allungare un cammino più del doppio degli altri. La proposizione è che un albero R-N con $n$ nodi interni ha altezza massima $\boldsymbol{2\log_2(n+1)}$, e di conseguenza search, insert e delete costano **$O(\log n)$** nel caso peggiore.
+L'intuizione è che la regola 3 impone che l'albero sia "pieno" quanto a nodi neri, mentre la regola 2 impedisce che i nodi rossi facciano allungare un cammino più del doppio degli altri. La proposizione è che un albero R-N con $n$ nodi interni ha altezza massima $\boldsymbol{2\log_2(n+1)}$, e di conseguenza search, insert e delete costano $O(\log n)$ nel caso peggiore.
 
 La dimostrazione ha due passi. Primo (lemma a): il sottoalbero di radice x contiene almeno $\boldsymbol{2^{bh(x)} - 1}$ nodi interni. Secondo (lemma b): per la regola del rosso almeno metà dei nodi su un cammino è nera, quindi $\boldsymbol{h \le 2\cdot bh(T)}$. Dal primo passo, $n \ge 2^{bh} - 1$ implica $bh \le \log_2(n+1)$, e dal secondo $h \le 2\log_2(n+1)$.
 

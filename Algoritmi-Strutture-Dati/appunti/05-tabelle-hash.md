@@ -43,7 +43,7 @@ Due metodi standard per costruire h:
 
 ## Concatenamento (liste di trabocco)
 
-La prima strategia per gestire le collisioni è tenere in ogni cella una lista: T[i] punta alla lista degli elementi con hash i. Insert in testa è **$O(1)$**; Search scorre la lista della cella; Delete cerca e rimuove (con liste doppie la rimozione è $O(1)$). L'indicatore chiave è il **fattore di carico $\alpha = n/m$**, la lunghezza media di una lista.
+La prima strategia per gestire le collisioni è tenere in ogni cella una lista: T[i] punta alla lista degli elementi con hash i. Insert in testa è $O(1)$; Search scorre la lista della cella; Delete cerca e rimuove (con liste doppie la rimozione è $O(1)$). L'indicatore chiave è il **fattore di carico** $\alpha = n/m$, la lunghezza media di una lista.
 
 <p align="center">
 <img src="img/05-concatenamento.png" width="560" alt="Tavola hash con concatenamento: ogni cella di T punta a una lista di trabocco che contiene le chiavi in collisione"><br>
@@ -51,11 +51,11 @@ La prima strategia per gestire le collisioni è tenere in ogni cella una lista: 
 </p>
 
 
-Nel caso peggiore tutte le chiavi finiscono nella stessa lista e le operazioni costano **$\Theta(n)$**. Nel caso medio, sotto l'ipotesi di uniformità semplice, una ricerca senza successo costa $\boldsymbol{\Theta(1+\alpha)}$ e una con successo circa $1 + \frac{\alpha}{2} - \frac{\alpha}{2n}$, ancora $\Theta(1+\alpha)$. Se si dimensiona la tabella proporzionalmente al numero di elementi ($m \propto n$), allora $\alpha=\Theta(1)$ e tutto è **$O(1)$ atteso**.
+Nel caso peggiore tutte le chiavi finiscono nella stessa lista e le operazioni costano $\Theta(n)$. Nel caso medio, sotto l'ipotesi di uniformità semplice, una ricerca senza successo costa $\boldsymbol{\Theta(1+\alpha)}$ e una con successo circa $1 + \frac{\alpha}{2} - \frac{\alpha}{2n}$, ancora $\Theta(1+\alpha)$. Se si dimensiona la tabella proporzionalmente al numero di elementi ($m \propto n$), allora $\alpha=\Theta(1)$ e tutto è $O(1)$ atteso.
 
 ## Indirizzamento aperto
 
-La seconda strategia non usa puntatori: gli elementi stanno dentro T, e se la cella è occupata se ne prova un'altra secondo una **sequenza di ispezione $h(k,i)$**, $i=0..m-1$. Necessariamente $\alpha \le 1$. HASHINSERT prova $h(k,0), h(k,1),\dots$ finché trova una cella nil; HASHSEARCH percorre la stessa sequenza e conclude che la chiave è assente quando incontra una cella vuota. La qualità del metodo dipende da come si genera la sequenza:
+La seconda strategia non usa puntatori: gli elementi stanno dentro T, e se la cella è occupata se ne prova un'altra secondo una **sequenza di ispezione** $h(k,i)$, $i=0..m-1$. Necessariamente $\alpha \le 1$. HASHINSERT prova $h(k,0), h(k,1),\dots$ finché trova una cella nil; HASHSEARCH percorre la stessa sequenza e conclude che la chiave è assente quando incontra una cella vuota. La qualità del metodo dipende da come si genera la sequenza:
 - **Lineare**, $h(k,i)=(h'(k)+i) \bmod m$: semplice, ma soffre di **addensamento primario** (lunghe sequenze contigue di celle occupate che si autoalimentano).
 - **Quadratica**, $h(k,i)=(h'(k)+c_1 i+c_2 i^2) \bmod m$: riduce il primario ma resta l'**addensamento secondario**, perché chiavi con lo stesso hash iniziale seguono la stessa sequenza.
 - **Doppio hashing**, $h(k,i)=(h_1(k)+i\cdot h_2(k)) \bmod m$: elimina entrambi i problemi.
