@@ -99,3 +99,7 @@ Dettagli dalle catture: dopo il Server Hello ogni record appare come "Applicatio
 - Le animazioni e le figure sono persi nel testo: gli schemi dei messaggi sono ricostruiti dalle didascalie `[DA VERIFICARE sul PDF]`.
 - "TLS 1.3 (2018, revisionato 2026)" e "RFC 10015" sono citati come nelle slide; non ho verificato i numeri di RFC fuori dal corso.
 - Mancano le altre lezioni di Sicurezza (malware e successive) e il cap. 6 di Kurose (collegamento), non ancora su Moodle.
+
+## Esercizi svolti collegati
+I calcoli di latenza (RTT) per l'Handshake di TLS 1.2 vs TLS 1.3 (1-RTT e 0-RTT resumption) sono svolti in:
+- [17 - Esercizi numerici stile esame](17-esercizi-numerici-esame.md) (Esercizio 17).

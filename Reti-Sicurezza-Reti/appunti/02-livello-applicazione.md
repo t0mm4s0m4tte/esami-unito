@@ -323,7 +323,10 @@ Cresce **linearmente** con `N`. Le slide disponibili finiscono qui: il caso P2P,
 
 ## Esercizi svolti collegati
 
-Le soluzioni degli esercizi del cap. 2 sono in [08-esercizi-cap2.md](08-esercizi-cap2.md): lettura di un GET HTTP (nome del server, versione, connessione persistente), tempo di risposta con DNS e connessioni HTTP persistenti/non persistenti, effetto di una cache Web sul ritardo medio e tempo di distribuzione di un file. Gli argomenti che mancavano a questo file (P2P, streaming, CDN e socket programming) sono ora in [04-p2p-streaming-cdn.md](04-p2p-streaming-cdn.md) e [05-socket-programming.md](05-socket-programming.md).
+Le soluzioni degli esercizi del cap. 2 sono in:
+- [08 - Esercizi del capitolo 2 (livello applicazione)](08-esercizi-cap2.md): lettura di un GET HTTP, tempo di risposta con DNS e connessioni HTTP persistenti/non persistenti, effetto di una cache Web sul ritardo medio e tempo di distribuzione di un file;
+- [12 - Esercizi di Sereno (Capitoli 1 e 2)](12-esercizi-sereno-cap1-cap2.md#capitolo-2);
+- [17 - Esercizi numerici stile esame](17-esercizi-numerici-esame.md) (Esercizi 5, 6, 7, 8). Gli argomenti che mancavano a questo file (P2P, streaming, CDN e socket programming) sono ora in [04-p2p-streaming-cdn.md](04-p2p-streaming-cdn.md) e [05-socket-programming.md](05-socket-programming.md).
 
 ## Cose da saper fare all'esame
 

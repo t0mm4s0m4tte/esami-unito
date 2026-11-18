@@ -124,3 +124,8 @@ Due approcci al control plane (per-router e logicamente centralizzato SDN); algo
 - Il poisoned reverse e le altre soluzioni al count-to-infinity sono rimandati al libro: non sono nelle slide.
 - L'ultima regola di scelta BGP ("additional criteria") non è dettagliata nelle slide.
 - Le slide ICMP e traceroute portano ancora l'intestazione "Network Layer: 4-102/103" (provenienti dal cap. 4 dell'edizione precedente): il contenuto è lo stesso, ma indica che sono state riutilizzate.
+
+## Esercizi svolti collegati
+Gli algoritmi di routing del Control Plane (Dijkstra / Link-State, Distance Vector di Bellman-Ford e convergenza) sono applicati con esercizi svolti in:
+- [16 - Esercizi del Capitolo 4 (Livello di rete)](16-esercizi-cap4-livello-rete.md) (Esercizio 7: tabella di inoltro e cammini minimi);
+- [17 - Esercizi numerici stile esame](17-esercizi-numerici-esame.md) (Esercizi 14, 15, 16).

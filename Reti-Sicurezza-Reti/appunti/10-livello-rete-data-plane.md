@@ -92,3 +92,8 @@ Ogni collegamento ha una **MTU** (maximum transfer unit), la dimensione massima 
 - La formula del buffer con N flussi è illeggibile nel testo estratto: ho scritto RTT·C/√N dalla letteratura (Appenzeller e altri) e va ricontrollata.
 - La risposta alla domanda "perché l'adozione di IPv6 è così lenta?" non c'è nel testo delle slide; probabilmente è a voce.
 - L'ordine esatto delle righe di flow table nell'esempio di rete con tre switch dipende dalla figura.
+
+## Esercizi svolti collegati
+Gli argomenti di questo capitolo (indirizzamento IPv4, prefissi CIDR, suddivisione in sottoreti, matching a prefisso più lungo, NAT e frammentazione IP) sono applicati con esercizi svolti in:
+- [16 - Esercizi del Capitolo 4 (Livello di rete)](16-esercizi-cap4-livello-rete.md) (Esercizi 1, 2, 3, 4, 5, 6);
+- [17 - Esercizi numerici stile esame](17-esercizi-numerici-esame.md) (Esercizi 9, 10, 11, 12, 13).

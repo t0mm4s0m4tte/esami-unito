@@ -75,3 +75,7 @@ Problema: il proprietario non vede mai un certificato emesso in modo scorretto. 
 - Le date e i numeri delle slide (durata massima dei certificati, spegnimento degli OCSP di Let's Encrypt, 3,5 e 6,7 miliardi di voci nei log) sono quelli del PDF 2026/27 e non li ho confrontati con altre fonti.
 - Le animazioni (le slide sono ripetute con una riga in più alla volta) rendono il testo estratto molto ripetitivo; i punti che ho riassunto sono quelli dell'ultima versione di ogni slide.
 - Non è chiaro dal testo se la CRL sia descritta come obbligatoria per tutte le CA: dico solo quello che dicono le slide (aggiornamento almeno settimanale e entro 24 ore da una revoca).
+
+## Esercizi svolti collegati
+Gli esercizi numerici sulla crittografia asimmetrica (generazione chiavi RSA, cifratura e decifratura) sono svolti in:
+- [17 - Esercizi numerici stile esame](17-esercizi-numerici-esame.md) (Esercizio 18).

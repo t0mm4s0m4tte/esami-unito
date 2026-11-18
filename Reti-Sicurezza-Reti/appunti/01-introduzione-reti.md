@@ -259,6 +259,9 @@ Fra il **1980 e il 1990** si ha la proliferazione di reti e protocolli: TCP/IP (
 ## Esercizi svolti collegati
 
 La formula del ritardo di coda con intensità di traffico β = a·L/R, e il suo uso nel tempo di risposta con cache, hanno un esercizio numerico in [08-esercizi-cap2.md](08-esercizi-cap2.md#esercizio-4-effetto-di-una-cache-web).
+I ritardi di trasmissione, propagazione, store-and-forward su catene di router, multiplexing statistico e colli di bottiglia sono svolti in:
+- [12 - Esercizi di Sereno (Capitoli 1 e 2)](12-esercizi-sereno-cap1-cap2.md#capitolo-1);
+- [17 - Esercizi numerici stile esame](17-esercizi-numerici-esame.md) (Esercizi 1, 2, 3, 4).
 
 ## Cose da saper fare all'esame
 

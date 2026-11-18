@@ -38,6 +38,9 @@ Reti si passa con due tipi di competenze: **esercizi numerici** (formule, tabell
 ## Da fare, in ordine
 
 1. ~~Riassumere `06_tls.pdf`~~: fatto il 2026-11-12 (`appunti/15-tls.md`).
-2. Preparare le 14 schede teoria (una per argomento) e 20 esercizi numerici con soluzioni dai materiali di Sereno/Kurose.
+2. **Materiali creati per la preparazione**:
+   - `16-esercizi-cap4-livello-rete.md`: esercizi del cap. 4 con figure (circuiti virtuali, longest prefix match, sottoreti CIDR, blocchi /27, aggregazione /14 in 8 sottoreti, tabelle NAT, routing Dijkstra);
+   - `17-esercizi-numerici-esame.md`: 20 esercizi numerici strutturati stile esame (ritardi, HTTP/DNS, cache, P2P, TCP AIMD/timeout, GBN/SR, IPv4 CIDR/NAT/frammentazione, Dijkstra/DV, RSA, TLS);
+   - `flashcard.md`: pacchetto flashcard sulle 14 aree del programma (segnalando le lacune su SSH e cap. 6).
 3. Chiedere o cercare la data dello scritto, il formato (carta o piattaforma, durata, se serve la calcolatrice) e il peso delle parti reti/sicurezza.
 4. Il 10/1 controllo di fattibilità (vedi piano-settimanale).

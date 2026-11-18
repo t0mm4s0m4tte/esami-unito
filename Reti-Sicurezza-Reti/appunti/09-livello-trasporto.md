@@ -83,3 +83,7 @@ Il corso su Moodle non ha esercizi svolti per il capitolo 3: c'è solo il rinvio
 
 ## Dubbi
 Contenuto delle figure (automi a stati finiti di rdt, diagrammi temporali, grafici di cwnd, slide dell'esempio di checksum): `[DA VERIFICARE sulle slide]`. Risposta alla domanda sul dilemma di SR e dettaglio di Tahoe contro Reno (le slide 121 e 125 non coincidono del tutto: Tahoe porta cwnd a 1 MSS su perdita da timeout, Reno dimezza su tripli ACK duplicati). Non sono ancora coperti i capitoli successivi di Kurose-Ross (livello di rete: data plane e control plane).
+
+## Esercizi svolti collegati
+Gli esercizi numerici sul livello di trasporto (calcolo RTT stimato e timeout, throughput medio TCP con modello AIMD a dente di sega, dimensione finestre Go-Back-N vs Selective Repeat) sono svolti in:
+- [17 - Esercizi numerici stile esame](17-esercizi-numerici-esame.md) (Esercizi 9, 10, 11).
