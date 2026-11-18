@@ -45,7 +45,7 @@ Teoria: [01-introduzione-e-fondamenti.md](01-introduzione-e-fondamenti.md) / [12
    $$d_{\text{prop}} = \frac{d}{v} = \frac{6.000 \cdot 10^3\text{ m}}{2 \cdot 10^8\text{ m/s}} = 0{,}03\text{ s} = 30\text{ ms}$$
 2. Ponendo $d_{\text{trans}} = d_{\text{prop}}$:
    $$\frac{L \cdot 8}{C} = d_{\text{prop}} \implies L = \frac{C \cdot d_{\text{prop}}}{8} = \frac{10 \cdot 10^9\text{ bps} \cdot 0{,}03\text{ s}}{8\text{ bit/Byte}} = \frac{3 \cdot 10^8}{8}\text{ Byte} = 37{,}5 \cdot 10^6\text{ Byte}$$
-   In MByte decimali ($10^6$ Byte): **$37{,}5\text{ MByte}$** (oppure in MiB binari: $37{,}5 \cdot 10^6 / 2^{20} \approx 35{,}76\text{ MiB}$).
+   In MByte decimali ($10^6$ Byte): **37,5 MByte** ($37{,}5\text{ MByte}$, oppure in MiB binari: $37{,}5 \cdot 10^6 / 2^{20} \approx 35{,}76\text{ MiB}$).
 
 ---
 
@@ -77,7 +77,7 @@ Calcolare il tempo totale end-to-end $T_{\text{tot}}$ affinché $B$ riceva l'int
      $$T_{\text{tot}} = T_A + \tau_1 + t_2 + \tau_2 + t_1 \text{ [se il primo pacchetto ha aperto la pipeline]}$$
    - Formula formale della pipeline: il primo pacchetto arriva a $R$ al tempo $t_1 + \tau_1$, da cui $R$ ritrasmette ininterrottamente i successivi:
      $$T_{\text{tot}} = t_1 + \tau_1 + (6 \cdot t_1 + t_2) + \tau_2 = 12{,}8 + 2 + 81{,}6 + 3 = \mathbf{99{,}4\text{ ms}}$$
-     *(Nota: nel modello semplificato non pipelined presente nel PDF di Sereno la somma cumulativa senza sovrapposizione darebbe $157\text{ ms}$ senza header; all'esame specificare sempre il modello con pipeline)*.
+     (Nota: nel modello semplificato non pipelined presente nel PDF di Sereno la somma cumulativa senza sovrapposizione darebbe $157\text{ ms}$ senza header; all'esame specificare sempre il modello con pipeline).
 
 ---
 
@@ -99,12 +99,12 @@ I router dividono la capacità equamente (*fair share*) tra i flussi su ciascun 
 1. Tra $A$ e $B$ vi sono 2 flussi. Sul link $A \to R_1$ la capacità di $5\text{ Mbps}$ è divisa tra i 2 flussi: $2{,}5\text{ Mbps}$ per flusso.
    Sul link $R_2 \to B$ la capacità è $6\text{ Mbps}$ (fino a $3\text{ Mbps}$ per flusso).
    Sulla dorsale $R_1 \to R_2$ transitano 3 flussi in totale (2 di $A-B$ e 1 di $C-S$): la quota disponibile è $10 / 3 \approx 3{,}33\text{ Mbps}$ per flusso.
-   Il minimo tra le quote è dato dal link $A \to R_1$: **Throughput $A-B = 2{,}5\text{ Mbps}$ per flusso**.
+   Il minimo tra le quote è dato dal link $A \to R_1$: **Throughput A-B**: $2{,}5\text{ Mbps}$ per flusso.
 2. Il flusso $C \to S$ ha accesso a $4\text{ Mbps}$ sul link $C \to R_1$. Sulla dorsale ha a disposizione $10 - 2 \cdot 2{,}5 = 5\text{ Mbps}$ (o per fair-share almeno $3{,}33\text{ Mbps}$, ma $C \to R_1$ limita a $4\text{ Mbps}$). Sul link $R_2 \to S$ ha $8\text{ Mbps}$.
-   Il minimo è dato dal link di accesso $C \to R_1$: **Throughput $C-S = 4\text{ Mbps}$**.
+   Il minimo è dato dal link di accesso $C \to R_1$: **Throughput C-S**: $4\text{ Mbps}$.
 3. **Colli di bottiglia**:
-   - Per i flussi $A-B$: il link di accesso **$A \to R_1$** ($2{,}5\text{ Mbps}$ a testa);
-   - Per il flusso $C-S$: il link di accesso **$C \to R_1$** ($4\text{ Mbps}$).
+   - Per i flussi $A-B$: il link di accesso $A \to R_1$ ($2{,}5\text{ Mbps}$ a testa);
+   - Per il flusso $C-S$: il link di accesso $C \to R_1$ ($4\text{ Mbps}$).
 
 ---
 
@@ -195,7 +195,7 @@ Calcolare l'intensità di traffico sul link di accesso e il tempo medio di rispo
 1. **Traffico sul link di accesso con cache**:
    - Poiché il $40\%$ è servito dalla cache, sul link di accesso transita solo il $60\%$ delle richieste ($Q = 1 - P = 0{,}60$):
      $$\lambda_{\text{accesso}} = 16 \cdot 0{,}60 = 9{,}6\text{ richieste/s}$$
-2. **Intensità di traffico $\rho$**:
+2. **Intensità di traffico** $\rho$:
    $$\rho = \frac{\lambda_{\text{accesso}} \cdot L}{R} = \frac{9{,}6 \cdot 850.000}{15.000.000} = \frac{8.160.000}{15.000.000} = \mathbf{0{,}544}$$
 3. **Ritardo sul link di accesso** (formula delle code $M/M/1$):
    $$d_{\text{accesso}} = \frac{L/R}{1 - \rho} = \frac{850.000 / 15.000.000}{1 - 0{,}544} = \frac{0{,}0567\text{ s}}{0{,}456} \approx 0{,}124\text{ s} = 124\text{ ms}$$
@@ -235,11 +235,11 @@ Vengono misurati consecutivamente due valori di SampleRTT: $\text{SampleRTT}_1 =
 Calcolare l'evoluzione di EstimatedRTT, DevRTT e il rispettivo valore di TimeoutInterval dopo ciascuna misura.
 
 **Svolgimento**:
-1. **Dopo la prima misura ($\text{SampleRTT}_1 = 120\text{ ms}$)**:
+1. **Dopo la prima misura** ($\text{SampleRTT}_1 = 120\text{ ms}$):
    - $\text{EstimatedRTT}_1 = (1 - 0{,}125) \cdot 100 + 0{,}125 \cdot 120 = 87{,}5 + 15 = \mathbf{102{,}5\text{ ms}}$;
    - $\text{DevRTT}_1 = (1 - 0{,}25) \cdot 10 + 0{,}25 \cdot |120 - 102{,}5| = 7{,}5 + 0{,}25 \cdot 17{,}5 = 7{,}5 + 4{,}375 = \mathbf{11{,}875\text{ ms}}$;
    - $\text{TimeoutInterval}_1 = \text{EstimatedRTT}_1 + 4 \cdot \text{DevRTT}_1 = 102{,}5 + 4 \cdot 11{,}875 = 102{,}5 + 47{,}5 = \mathbf{150\text{ ms}}$.
-2. **Dopo la seconda misura ($\text{SampleRTT}_2 = 80\text{ ms}$)**:
+2. **Dopo la seconda misura** ($\text{SampleRTT}_2 = 80\text{ ms}$):
    - $\text{EstimatedRTT}_2 = 0{,}875 \cdot 102{,}5 + 0{,}125 \cdot 80 = 89{,}6875 + 10 = \mathbf{99{,}69\text{ ms}}$;
    - $\text{DevRTT}_2 = 0{,}75 \cdot 11{,}875 + 0{,}25 \cdot |80 - 99{,}69| = 8{,}90625 + 0{,}25 \cdot 19{,}69 \approx 8{,}906 + 4{,}922 = \mathbf{13{,}83\text{ ms}}$;
    - $\text{TimeoutInterval}_2 = 99{,}69 + 4 \cdot 13{,}83 \approx \mathbf{155\text{ ms}}$.
@@ -260,7 +260,7 @@ Teoria: [06-tcp-controllo-flusso-congestione-evoluzione.md](06-tcp-controllo-flu
    - $\text{Throughput}_{\text{min}} = \frac{30 \cdot 11.680\text{ bit}}{0{,}1\text{ s}} = 3{,}504\text{ Mbps}$;
    - $\text{Throughput}_{\text{max}} = \frac{60 \cdot 11.680\text{ bit}}{0{,}1\text{ s}} = 7{,}008\text{ Mbps}$;
    - $\text{Throughput}_{\text{medio}} = \frac{45 \cdot 11.680\text{ bit}}{0{,}1\text{ s}} = \mathbf{5{,}256\text{ Mbps}}$.
-2. **Probabilità di perdita $L$**:
+2. **Probabilità di perdita** $L$:
    - Numero di pacchetti trasmessi in un ciclo a dente di sega da $W/2$ a $W$:
      $$N_{\text{ciclo}} = \sum_{k=0}^{W/2} (W/2 + k) \approx \frac{3}{8} W^2 = \frac{3}{8} \cdot 3.600 = 1.350\text{ pacchetti}$$
    - Avvenendo 1 perdita per ciclo: $L = \frac{1}{1.350} \approx \mathbf{0{,}00074}\text{ (circa } 0{,}074\%)$.
@@ -396,12 +396,12 @@ Applicare l'algoritmo di Dijkstra con radice nel nodo $u$ mostrando l'evoluzione
   - $D(z) = \min(5, 4+5=9) \implies D(z)=5$.
 - **Passo 5**: Aggiunta di $z$ ($D(z)=5$).
 
-**Tabella di inoltro di $u$**:
-- Verso $v$: costo 2, next-hop **$v$**;
-- Verso $x$: costo 1, next-hop **$x$**;
-- Verso $y$: costo 3, via $x \implies$ next-hop **$x$**;
-- Verso $w$: costo 4, via $x \implies$ next-hop **$x$**;
-- Verso $z$: costo 5, via $y$ (via $x$) $\implies$ next-hop **$x$**.
+**Tabella di inoltro di** $u$:
+- Verso $v$: costo 2, next-hop $v$;
+- Verso $x$: costo 1, next-hop $x$;
+- Verso $y$: costo 3, via $x \implies$ next-hop $x$;
+- Verso $w$: costo 4, via $x \implies$ next-hop $x$;
+- Verso $z$: costo 5, via $y$ (via $x$) $\implies$ next-hop $x$.
 
 ---
 
@@ -479,7 +479,7 @@ Teoria: [14-sicurezza-crittografia-controllo-accessi-pki.md](14-sicurezza-critto
    - $8^4 \equiv (-13)^2 = 169 \equiv 15 \pmod{77}$;
    - $8^8 \equiv 15^2 = 225 \equiv 71 \equiv -6 \pmod{77}$;
    - $8^{13} = 8^8 \cdot 8^4 \cdot 8^1 \equiv (-6) \cdot 15 \cdot 8 = -90 \cdot 8 \equiv (-13) \cdot 8 = -104 \equiv \mathbf{50} \pmod{77}$.
-   - Testo cifrato: **$c = 50$**.
+   - Testo cifrato: $c = 50$.
 4. Decifratura:
    $$m' = 50^{37} \bmod 77 = \mathbf{8}$$ (il messaggio decifrato coincide con il chiaro iniziale).
 
@@ -525,6 +525,6 @@ Teoria: [10-livello-rete-data-plane.md](10-livello-rete-data-plane.md) / [16-ese
      $$(\text{IP sorgente, Porta sorgente, IP destinazione, Porta destinazione, Protocollo})$$
    - L'IP sorgente è fissato all'IP pubblico del router NAT (`198.51.100.1`); l'IP e la porta di destinazione sono fissati (`203.0.113.5`, `80`); il protocollo è TCP.
    - Di conseguenza, l'unico grado di libertà per distinguere le connessioni aperte verso quello specifico server è la **porta sorgente WAN** allocata dal router NAT.
-   - Poiché il campo porta TCP è a 16 bit ($2^{16} = 65.536$) e sottraendo le porte riservate (0–1023), rimangono disponibili circa **$64.512$ connessioni simultanee verso quel medesimo endpoint**.
+   - Poiché il campo porta TCP è a 16 bit ($2^{16} = 65.536$) e sottraendo le porte riservate (0–1023), rimangono disponibili circa $64.512$ **connessioni simultanee verso quel medesimo endpoint**.
 2. **Necessità della 5-tupla**:
    - Se due host interni diversi aprono connessioni verso due server web remoti distinti (es. Server A porta 80 e Server B porta 80), il router NAT può riutilizzare la medesima porta sorgente WAN (es. 45000), poiché i pacchetti di ritorno saranno comunque distinti univocamente dall'indirizzo IP del mittente esterno. Memorizzare l'IP e la porta remota permette al NAT di moltiplicare la capacità di connessione ben oltre il limite delle $65.535$ porte locali.

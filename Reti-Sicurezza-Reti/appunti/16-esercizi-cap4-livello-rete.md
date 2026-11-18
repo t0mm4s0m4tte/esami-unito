@@ -256,7 +256,7 @@ Esecuzione dell'algoritmo di Dijkstra con nodo radice $t$:
 3. **Iterazioni successive**:
    - Vengono aggiunti nell'ordine i nodi $v$ (costo 4), $w$ (costo 5), $x$ e $y$ (costo 7), e infine $z$ (costo 15).
 
-La **tabella di inoltro finale del nodo $t$** (che indica per ogni destinazione la linea di uscita / next-hop immediato e il costo totale) risulta:
+La **tabella di inoltro finale del nodo** $t$ (che indica per ogni destinazione la linea di uscita / next-hop immediato e il costo totale) risulta:
 
 | Destinazione | Next-hop (interfaccia d'uscita) | Costo totale minimo |
 |:---:|:---:|:---:|
