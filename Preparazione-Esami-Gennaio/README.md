@@ -12,13 +12,13 @@ Convenzione: `[STIMA]` = numero mio, non dato ufficiale; `[DA VERIFICARE]` = inf
 | [asd.md](asd.md) | Formato dello scritto, analisi della simulazione, soluzioni, esercizi di codifica da allenare |
 | [reti.md](reti.md) | Cosa serve per Reti, tipi di esercizio, lacune |
 | [tweb.md](tweb.md) | Scritto + progetto, scadenze, piano del progetto |
-| [egte.md](egte.md) | Scritto, project work (scadenza dell'elenco ~20/11), schede di studio |
+| [egte.md](egte.md) | Scritto (scelto **100% scritto**, no project work), schede di studio |
 
-## Date e scadenze (da Moodle, 2026-11-12)
+## Date e scadenze (da Moodle, 2026-11-12; EGTE aggiornato 2026-11-16)
 
 | Data | Cosa | Fonte |
 |---|---|---|
-| **~2026-11-20** | EGTE: consegna dell'elenco dei project work (restavano 8 giorni e 6 ore alla lettura del 12/11) | Moodle EGTE, compito "Consegna elenco Project Work" |
+| **2026-11-20 23:59** | EGTE: scadenza consegna elenco project work → **scelto 100% scritto** (nessuna consegna) | Moodle EGTE, compito "Consegna elenco Project Work" |
 | 2026-12-22 | Fine presunta delle lezioni `[DA VERIFICARE]` | assunzione, come nel piano-studio |
 | 2027-01-24 | TWeb: consegna progetto per la discussione del 28/1 (iscrizioni a Moodle e ESSE3 chiudono 3 giorni prima la consegna) | Moodle TWeb |
 | 2027-01-27 | ASD: scritto (voto min. 18; vale 2/3) | piano-studio |
