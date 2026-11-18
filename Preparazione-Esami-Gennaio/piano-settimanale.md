@@ -3,8 +3,8 @@
 Tutte le ore sono `[STIMA]`. Il piano rispetta rigorosamente i vincoli dell'architettura di studio aggiornata:
 1. **Tetto giornaliero assoluto**: **ESATTAMENTE AL MASSIMO 1 sessione al mattino e 1 sessione al pomeriggio per giorno**. Mai 3 sessioni, mai 2 sessioni nella stessa fascia.
 2. **Slot fissi Reti e TWeb**:
-   - **TWeb**: Gio 11:00–13:00 (mattina) e Ven 14:00–16:00 (pomeriggio) $\rightarrow$ Studio TWeb (teoria e/o avanzamento progetto pratico in fallback).
-   - **Reti**: Mar 14:00–16:00 (pomeriggio), Mer 14:00–16:00 (pomeriggio) e Ven 11:00–13:00 (mattina) $\rightarrow$ **Esercizi Reti** (esercizi numerici Kurose/Sereno: ritardi, HTTP/DNS, TCP/AIMD/RTT, IP/CIDR/NAT, Dijkstra/DV, TLS/sicurezza).
+   - **TWeb**: Gio 11:00–13:00 (mattina) e Ven 14:00–16:00 (pomeriggio) → Studio TWeb (teoria e/o avanzamento progetto pratico in fallback).
+   - **Reti**: Mar 14:00–16:00 (pomeriggio), Mer 14:00–16:00 (pomeriggio) e Ven 11:00–13:00 (mattina) → **Esercizi Reti** (esercizi numerici Kurose/Sereno: ritardi, HTTP/DNS, TCP/AIMD/RTT, IP/CIDR/NAT, Dijkstra/DV, TLS/sicurezza).
 3. **ASD**: **100% esercizi pratici a mano** (asintotica, ricorrenze, codifica C a mano su liste/alberi/heap/hash stile CodeRunner, pseudocodice, simulazioni a tempo). Zero teoria passiva.
 4. **EGTE**: **100% scritto** (scelta confermata, no project work). Schede di sintesi e domande aperte a risposta sintetica (8-10 righe).
 5. **Rispetto dei vincoli di vita e lavoro**: pasti, **lavoro fino al 30/11 con tetto inderogabile: lo studio nei giorni di lavoro non va MAI oltre le 16:30** (30-60 min di cuscinetto prima del turno serale delle 17:30), zero studio dopo cena, festivi liberi (24-26/12, 31/12, 1/1, 6/1).
