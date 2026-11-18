@@ -22,6 +22,6 @@ Cartella di lavoro dell'Università di Torino, Informatica, 3° anno. Remote: `g
 - Piattaforma Esami (`esami.i-learn.unito.it`) richiede un login separato: non inserisco password; se serve, la apre l'utente nel browser.
 - Gli esercizi di laboratorio ASD vanno consegnati su Git prima dello scritto (regola dell'esame): controllare lo stato.
 
-## Dove siamo (2026-11-12)
+## Dove siamo (2026-11-18)
 
-Sessione di gennaio 2027: ASD (scritto 27/1), Reti, TWeb (scritto + progetto), EGTE. Aperti: lo stato dei laboratori ASD su Git, l'elenco dei project work di EGTE (~20/11), il cap. 6 di Reti (non ancora su Moodle) (TLS è in `15` di Reti, le slide TWeb aggiornate in `03` e `05`), le date degli scritti di Reti/TWeb/EGTE.
+Sessione di gennaio 2027: ASD (scritto 27/1, solo esercizi), Reti (scritto target ~3/2, solo esercizi numerici), TWeb (scritto target ~5/2 + consegna progetto target 8/2), EGTE (scritto target 16/2, confermato 100% scritto senza project work). Ispezione Moodle del 18/11 completata via browser: scaricati 24 file in _moodle-raw/26-27-nuovi/. Aperti: lo stato dei laboratori ASD su GitLab (gitlab2.educ.di.unito.it), la pubblicazione ufficiale degli appelli su ESSE3 per Reti e TWeb.
