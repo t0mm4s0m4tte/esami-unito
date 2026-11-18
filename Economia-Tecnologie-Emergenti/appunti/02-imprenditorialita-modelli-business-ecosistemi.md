@@ -36,7 +36,8 @@ Esempi nazionali da ricordare con una frase ciascuno. Giappone: nel 2016 il gove
 Ordinare cronologicamente le definizioni di imprenditore e attribuirle all'autore giusto. Distinguere IA stretta, generale e super-intelligenza e le routine di exploitation e exploration. Elencare i quattro modelli di business di start-up AI e i quattro tipi di modello di business AI (facilitato, mediato, portatore, pienamente AI) con i pilastri coinvolti, spiegando perché sono livelli di maturità. Descrivere l'impatto dell'IA sui quattro pilastri (offerta, creazione, distribuzione, cattura di valore). Distinguere ecosistema di business e innovativo, spiegare la tripla elica e la Società 5.0, e confrontare le strategie dei cinque paesi.
 
 ## Esercizi svolti collegati
-Su Moodle non ci sono esercizi o temi d'esame; l'unico lavoro pratico dell'anno scorso è il project work con Arduino, che usa il business model canvas studiato qui (cartella "Business Model Canvas", vedi [03-marketing-comunicazione-strategia-industria40.md](03-marketing-comunicazione-strategia-industria40.md)).
+I framework su modelli di business, servitizzazione abilitata da AI, ecosistemi e confronto geopolitico (Società 5.0, USA, Cina, UE) sono verificati tramite domande aperte tipo esame con traccia di risposta in:
+- [06 - Esercizi e domande aperte per lo scritto](06-esercizi-domande-aperte-scritto.md) (Domande 7 e 8).
 
 ## Dubbi
 `[DA VERIFICARE sul PDF]` i nomi dei sei ambiti di adozione dell'IA del capitolo 4 (figura 4.2), le quattro categorie di imprenditore di Sarasvathy (figura 3.1) e le percentuali esatte dell'Osservatorio. Mancano nelle slide i temi 6 (management circolare), 9 (knowledge management) e 10 (finanza) del programma: il capitolo 6 non è tra i file caricati e i capitoli 9 e 10 non compaiono su Moodle.

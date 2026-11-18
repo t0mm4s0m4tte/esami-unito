@@ -1,6 +1,6 @@
 # EGTE: preparazione allo scritto e project work
 
-Fonti: Moodle corso 3841 (26/27) e 3559 (25/26), forum di EGTE, appunti `../Economia-Tecnologie-Emergenti/appunti/` (01-04), libro M. Pironti (a cura di), *Intelligenze artificiali e aumentate*, Egea 2022. Convenzione: `[STIMA]` mio, `[DA VERIFICARE]` da controllare.
+Fonti: Moodle corso 3841 (26/27) e 3559 (25/26), forum di EGTE, appunti `../Economia-Tecnologie-Emergenti/appunti/` (01–06), libro M. Pironti (a cura di), *Intelligenze artificiali e aumentate*, Egea 2022, articolo di Rotolo et al. (2015). Convenzione: `[STIMA]` mio, `[DA VERIFICARE]` da controllare.
 
 ## Formato (dalle slide 2025/26 e 2026/27 + Syllabus Campusnet)
 
@@ -16,14 +16,12 @@ Due opzioni: **100% scritto**, oppure **scritto + project work** (70% scritto + 
 
 Lo scritto è di teoria con ragionamento su casi, tipicamente domande aperte su framework e concetti. Il metodo che passa è: **sapere ogni framework con nome, componenti e un esempio**. Gli appunti sono completi (01-04), quindi serve convertirli in schede e fare ripetizione.
 
-1. **Schede di studio (una pagina)**: per capitolo:
-   - cap. 1-2: IA come governance, i tre rischi (discriminazione artificiale, capitalismo del controllo, sperequazione), AI factory, cinque attori (AI giants, creators, powered operators, traders, acquirers), quadrupla elica, intelligenza aumentata;
-   - cap. 3-5: imprenditorialità e metaverso, modelli di business AI, ecosistemi, tripla elica, Società 5.0, strategie dei paesi;
-   - cap. 7-8: marketing, comunicazione;
-   - innovazione: curve a S, blue ocean, business model canvas; industria 4.0 (nove tecnologie), radar Gartner, industria 5.0 e 6.0; change management (trigger, Greiner, Lievegoed, Lewin, Kotter, Luecke, ostacoli, 12 fattori di successo).
-2. **Domande aperte**: 10 domande tipo ("Spiega X e fai un esempio", "Confronta A e B", "Perché Y richiede governance?"), 8-10 righe ciascuna, scritte a mano, poi controllate sulle schede.
-3. **Simulazione**: 1 a dicembre e 1 a gennaio, 8 domande in 60 min `[STIMA]`.
-4. **Lacune note**: il cap. 6 (management circolare), 9 (knowledge management) e 10 (finanza) del libro non sono nei file caricati; il corso 2026/27 non ha ancora slide proprie (quelle degli appunti sono del 2025/26, stessi docenti): ricontrolla quando escono. Le cifre statistiche delle slide (Istat, Gartner) non vanno memorizzate: `[DA VERIFICARE]` con il docente.
+1. **Schede di studio e domande aperte create**:
+   - `05-slide-2026-27-ai-innovazione-rotolo.md`: delta lezioni 2026/27 (Pironti: AI aumentata, tempo come fattore scarso, formula del valore del digitale) e framework di Rotolo et al. (2015) (definizione, 5 attributi, speciazione tecnologica, incertezza vs ambiguità);
+   - `06-esercizi-domande-aperte-scritto.md`: 15 domande aperte tipo esame `[STIMA]` con traccia di risposta da 8–10 righe ad alto rigore specialistico e collegamenti a tutta la teoria (file 01–05);
+   - `flashcard.md`: pacchetto rapido D/R su tutti i framework e concetti.
+2. **Simulazione**: 1 a dicembre e 1 a gennaio, 8 domande in 60 min `[STIMA]` su `06`.
+3. **Lacune note**: il cap. 6 (management circolare), 9 (knowledge management) e 10 (finanza) del libro non sono nei file caricati; le slide 2026/27 su AI, innovazione e Rotolo sono integrate in `05` e `06`. Le cifre statistiche delle slide (Istat, Gartner) non vanno memorizzate: `[DA VERIFICARE]` con il docente.
 
 ## Ore `[STIMA]`
 

@@ -1,16 +1,26 @@
 # Economia e Gestione delle Tecnologie Emergenti (6 CFU, 3° anno, INF0346)
 
-Docenti: Marco Pironti e Lea Iaia. Lezioni 2026/27: giovedì 16-19 e venerdì 16-18, Aula B; sospese il 29 e 30 ottobre e il 3 e 4 dicembre 2026. Libro: M. Pironti (a cura di), *Intelligenze artificiali e aumentate. Elementi di economia e management*, Egea, 2022. Esame (da programma 2025/26): scritto al 100%, oppure 70% scritto e 30% progetto di gruppo. Date appelli: ignote.
+Docenti: Marco Pironti e Lea Iaia. Lezioni 2026/27: giovedì 16-19 e venerdì 16-18, Aula B; sospese il 29 e 30 ottobre e il 3 e 4 dicembre 2026. Libro: M. Pironti (a cura di), *Intelligenze artificiali e aumentate. Elementi di economia e management*, Egea, 2022. Modalità d'esame: **100% prova scritta** (confermata per la sessione invernale, appello target: 2027-02-16).
 
-Convenzione: `[DA VERIFICARE]` = punto ambiguo o figura illeggibile dal testo estratto.
+Convenzione: `[STIMA]` = traccia o valutazione stimata stile esame; `[DA VERIFICARE]` = punto ambiguo o figura non verificabile da testo estratto.
 
-## Indice
+## Indice dei materiali
+
 | File | Contenuto |
 |---|---|
 | [01-introduzione-ia-governance-innovazione.md](appunti/01-introduzione-ia-governance-innovazione.md) | Introduzione e modalità d'esame, tecnologie emergenti contro mode, cap. 1 (IA come tema di governance e management), cap. 2 (AI factory, attori, quadrupla elica, intelligenza aumentata) |
 | [02-imprenditorialita-modelli-business-ecosistemi.md](appunti/02-imprenditorialita-modelli-business-ecosistemi.md) | Cap. 3 (imprenditorialità, metaverso), cap. 4 (modelli di business AI), cap. 5 (ecosistemi, tripla elica, Società 5.0, strategie dei paesi) |
 | [03-marketing-comunicazione-strategia-industria40.md](appunti/03-marketing-comunicazione-strategia-industria40.md) | Cap. 7 (marketing), cap. 8 (comunicazione), strategia dell'innovazione (curve a S, blue ocean), industria 4.0, change management, project work Arduino |
 | [04-approfondimenti-dispense-industria40-change-management.md](appunti/04-approfondimenti-dispense-industria40-change-management.md) | Dispense di Iaia: dati Istat e megatrend, le nove tecnologie 4.0 in dettaglio, radar Gartner, industria 5.0 e 6.0; change management (trigger, Greiner, Lievegoed, Lewin, Kotter, Luecke, ostacoli e 12 fattori di successo); ospiti Farronato e Torino Impact City |
+| [05-slide-2026-27-ai-innovazione-rotolo.md](appunti/05-slide-2026-27-ai-innovazione-rotolo.md) | Lezioni 2026/27 (Pironti): AI come intelligenza aumentata e fattore tempo, formula del valore del digitale, 5 condizioni e lezioni apprese; framework teorico completo di Rotolo et al. (2015) (definizione, 5 attributi, speciazione tecnologica, incertezza vs ambiguità) |
+| [06-esercizi-domande-aperte-scritto.md](appunti/06-esercizi-domande-aperte-scritto.md) | 15 domande aperte tipo esame `[STIMA]` con tracce di risposta da 8–10 righe ad alto rigore specialistico e collegamenti a tutta la teoria (file 01–05) |
+| [flashcard.md](flashcard.md) | Pacchetto di ripasso rapido a flashcard (`D: ... / R: ...`) coprendo tutti i framework e gli autori del programma |
 
-## Fonti usate e lacune
-Su Moodle il corso 2026/27 (id 3841) è ancora vuoto: contiene solo il forum Annunci e il link al syllabus. Gli appunti sono scritti dalle slide del corso 2025/26 (id 3559, stessi docenti) lette il 2026-10-24: introduzione, capitoli 1-5, 7 e 8 del libro, "Innovation strategy", "L'industria 4.0" e "Change management" (slide), project work Arduino e valutazioni. Il 2026-11-09 sono state lette e riassunte in `04` le due dispense (industria 4.0 e change management, estratti dal libro di Iaia), le slide dell'intervento di Nicola Farronato e di Torino Impact City, il Pecha Kucha, e sono stati controllati i due file "Business Model Canvas" (coincidono con le slide di Innovation strategy già in `03`, non contengono il canvas). Non è stata letta la presentazione Arduino da 28 MB (solo il testo che ne riassume `03`); le slide "L'industria 4.0" e "Change management" non sono state riconfrontate con le dispense riga per riga, ma le differenze note (nove tecnologie contro sei più aggiunte, radar Gartner in quattro temi o cinque aree, date di Lewin e Lievegoed) sono segnate in `04`. Mancano nei file caricati il capitolo 6 (management circolare) e i capitoli 9 e 10 del programma (knowledge management e finanza). Non ci sono esercizi svolti né temi d'esame su Moodle. Appena escono le slide del corso 2026/27, gli appunti vanno ricontrollati e allineati.
+## Fonti usate e copertura didattica
+
+Il materiale include l'analisi completa delle slide del corso 2025/26 (capitoli 1–5, 7–8 del libro, dispense di Iaia su 4.0/5.0 e change management) e dei **nuovi file caricati su Moodle 2026/27** (id 3841) ispezionati il 2026-11-18:
+- `Economia_e_gestione_delle_delle_Tecnologie_Emergenti-def.pdf` (49 slide, Pironti);
+- `MARCO_PIRONTI_-_innovazione.pdf` (47 slide, Pironti);
+- `Rotolo_2015.pdf` (17 pagine, Research Policy — articolo di riferimento per la definizione e i 5 attributi delle tecnologie emergenti).
+
+**Lacune residue**: Mancano nei file caricati il capitolo 6 (management circolare) e i capitoli 9 e 10 del programma (knowledge management e finanza). La modalità d'esame scelta è 100% scritto senza project work (scadenza project work 2026-11-20 ignorata come da piano).

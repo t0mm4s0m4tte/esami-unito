@@ -47,7 +47,8 @@ Il capitolo parte dall'osservazione che l'enorme volume di dati eterogenei gener
 Spiegare con parole proprie la differenza tra tecnologia emergente e moda e fare un esempio. Elencare e commentare i quattro ostacoli all'adozione e i quattro criteri di utilità per il business. Spiegare perché l'IA è un tema di governance e management e citare opportunità e rischi (discriminazione artificiale, capitalismo del controllo, sperequazione). Descrivere l'AI factory e i cinque tipi di attori (giants, creators, powered operators, traders, acquirers) con un esempio ciascuno. Descrivere il modello a quadrupla elica e definire intelligenza aumentata con le cinque fasi del ciclo.
 
 ## Esercizi svolti collegati
-Non ci sono ancora esercizi svolti o temi d'esame su Moodle per questa materia. L'unico "esercizio" è l'attività in aula della prima lezione (caccia alle tecnologie emergenti), che si ripassa con le risposte della sezione "Che cosa si intende per tecnologia emergente". Nel 2025/26 è comparsa anche una challenge di gruppo con Arduino (file 05).
+I modelli teorici e i framework discussi in questo appunto (AI come tema di governance, architettura dell'AI Factory di Iansiti e Lakhani, modello della Quadrupla e Quintupla Elica) sono verificati tramite domande aperte tipo esame con traccia di risposta in:
+- [06 - Esercizi e domande aperte per lo scritto](06-esercizi-domande-aperte-scritto.md) (Domande 5 e 6).
 
 ## Dubbi
 Quali dati numerici sull'IA in Italia vengono chiesti allo scritto, e se il corso 2026/27 usa le stesse slide. Contenuto esatto delle figure 2.1, 2.2, 2.5 e della formula finale del capitolo 2, che il testo estratto non rende.

@@ -60,7 +60,8 @@ Nel 2025/26 la parte progettuale era un project work di gruppo: progettare e rea
 Spiegare lo ZMOT e il ruolo dei big data nel marketing, elencare i cinque strumenti di personalizzazione e retargeting con vantaggi e limiti. Distinguere i cinque ruoli dell'IA nella comunicazione aziendale e discutere pregiudizi, imprecisione dei dati, privacy ed etica. Disegnare e commentare le curve a S di performance e diffusione e le cinque categorie di adottanti di Rogers. Confrontare Porter, resource-based view e blue ocean, e costruire una curva del valore con il framework eliminare-ridurre-aumentare-creare. Elencare le tecnologie abilitanti dell'industria 4.0 e descrivere CPS, gemelli digitali, integrazioni. Descrivere i modelli di Lewin e gli approcci emergenti e dire quali sono gli ostacoli e i fattori di successo del change management.
 
 ## Esercizi svolti collegati
-Non ci sono esercizi svolti né temi d'esame su Moodle. Le attività in aula (Bricks & Dice, curva del valore di un settore, business model canvas del project work) sono i soli esercizi: il canvas si ripassa con il capitolo 4 del file 02, la curva del valore con la sezione sulla blue ocean strategy.
+Le strategie dell'innovazione (curve a S, dilemma dell'innovatore di Christensen) e la Blue Ocean Strategy (Canvas Strategico, Quadro 4 Azioni) sono verificate tramite domande aperte tipo esame con traccia di risposta in:
+- [06 - Esercizi e domande aperte per lo scritto](06-esercizi-domande-aperte-scritto.md) (Domande 9 e 10).
 
 ## Dubbi
 Manca il capitolo 6 (management circolare), i capitoli 9 e 10 (knowledge management e finanza) e il testo Moodle 2026/27: `[DA VERIFICARE]` se saranno trattati. Le percentuali dei primi due gruppi di Rogers, il Delta Model e le figure di Porter e della resource-based view sono immagini nelle slide.
