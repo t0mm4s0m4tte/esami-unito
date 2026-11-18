@@ -298,3 +298,7 @@ Definisce una griglia incrociando righe e colonne; ogni elemento occupa una o pi
 - L'algoritmo di calcolo della specificità è solo annunciato nelle slide ("ne vedremo i dettagli"): ho aggiunto l'integrazione da MDN/W3C, da riconfrontare con ciò che spiegherà il docente.
 - `flex-wrap: true` nelle slide è un errore: i valori validi sono `nowrap` (iniziale), `wrap`, `wrap-reverse` (MDN elenca anche un recente `balance`, fuori programma).
 - Nel PDF molte slide di layout (flex, grid) sono figure: ho ricostruito il significato dai commenti nel codice, ma le immagini non erano leggibili.
+
+## Esercizi svolti collegati
+I concetti di semantica HTML, box model, dimensioni ed ereditarietà CSS sono verificati nei quiz in:
+- [06 - Esercizi pratici: Client-Server, Fetch API, React e Mock Server](06-esercizi-client-fetch-react-server.md) (Sezione 3: Quiz 2 su Box Model e dimensioni).

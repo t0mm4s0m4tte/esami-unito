@@ -212,3 +212,7 @@ Esempio del laboratorio, "prima e dopo": un negozio con layout a mano in circa 1
 
 - Le slide citano React e il build con npm come argomenti dei prossimi appuntamenti: da integrare quando arriva il materiale.
 - Gli esercizi suggeriti (ispezionare con F12 `row-cols-lg-3` e `d-flex`, cambiare le variabili `--bs-btn-*` in `style-bootstrap.css`, aggiungere un carousel) si riferiscono a file di laboratorio (`3-css-grid-areas`, `4-bootstrap`) che non sono su Drive: non li ho visti.
+
+## Esercizi svolti collegati
+L'impiego delle classi responsive e dei componenti Bootstrap in un'applicazione frontend integrata è verificato in:
+- [06 - Esercizi pratici: Client-Server, Fetch API, React e Mock Server](06-esercizi-client-fetch-react-server.md) (Sezione 4: form e card Bootstrap in componenti React).

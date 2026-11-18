@@ -133,3 +133,7 @@ Un **effetto** è codice da eseguire in conseguenza di cambiamenti di props o st
 
 - Il router e la gestione di Spring/JPA, sessioni e credenziali non sono ancora nelle slide `[DA VERIFICARE]`.
 - Slide "Il ciclo di rendering" e gli schemi di `useEffect` hanno figure persi nell'estrazione del testo: ricontrollare sul PDF originale per i dettagli.
+
+## Esercizi svolti collegati
+Gli Hook di React (`useState`, `useEffect`), il ciclo di rendering, i componenti controllati e il lifting state up sono applicati con esercizi pratici di codice in:
+- [06 - Esercizi pratici: Client-Server, Fetch API, React e Mock Server](06-esercizi-client-fetch-react-server.md) (Sezione 2: pattern useEffect con cleanup; Sezione 3: Quiz 5; Sezione 4: Esercizio B componente libreria filtrabile).

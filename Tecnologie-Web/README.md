@@ -13,6 +13,8 @@ Stato al 2026-11-05: coperte tutte le slide presenti su Drive (4 deck) e i 4 PDF
 3. [03-javascript-dom-typescript.md](appunti/03-javascript-dom-typescript.md) – JavaScript, funzioni/closure, moduli, DOM, eventi, prototipi, TypeScript, npm, fetch, Promise, async/await, JSON, API server-side. (Deck TWeb "02 - Programmare Lato Client", anche Moodle)
 4. [04-bootstrap.md](appunti/04-bootstrap.md) – Bootstrap 5.3: griglia, utility, componenti, personalizzazione. (Deck Lab "02 - Bootstrap")
 5. [05-react.md](appunti/05-react.md) – Architettura a tre strati e flussi, client-side vs server-side, React come libreria, componenti e SPA, MVVM, JSX/TSX, props e delega al genitore, state (`useState`), form con binding bidirezionale, ciclo di rendering, `useEffect` e cleanup. (Moodle "4 - Applicazioni client-side con React", 12/11)
+6. [06-esercizi-client-fetch-react-server.md](appunti/06-esercizi-client-fetch-react-server.md) – Anatomia di `lab-server` (Express RESTful in memoria, endpoint, query/params/body), chiamate `fetch` asincrone con gestione a 3 stati, quiz a risposta multipla e compiti di scrittura codice TS/React (retry esponenziale e libreria filtrabile).
+7. [flashcard.md](flashcard.md) – Pacchetto completo di flashcard (`D: ... / R: ...`) su protocollo HTTP, semantica HTML/CSS, JS/TS asincrono, Bootstrap e React.
 
 ## Programma ufficiale ed esame (scheda del corso, a.a. 2026/27)
 

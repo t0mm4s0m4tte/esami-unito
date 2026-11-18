@@ -216,3 +216,7 @@ Un'**origine** è la combinazione di protocollo, host e porta (il percorso non c
 
 - La slide dice che "spesso back-end è sinonimo di client-side e front-end di server-side": è un refuso. Nell'uso standard è il contrario: front-end ≈ client-side (ciò che gira nel browser) e back-end ≈ server-side.
 - Il confronto thread-per-richiesta contro event loop di Node.js è solo accennato nelle slide ("lo vedremo meglio in seguito"): ho aggiunto la sezione "Integrazione" qui sopra da fonti esterne, da riconfrontare con ciò che dirà il docente.
+
+## Esercizi svolti collegati
+I concetti di protocollo HTTP, metodi, status code e architetture REST sono applicati nell'anatomia del server e nei quiz dello scritto in:
+- [06 - Esercizi pratici: Client-Server, Fetch API, React e Mock Server](06-esercizi-client-fetch-react-server.md) (Sezione 1: lab-server REST API; Sezione 3: Quiz HTTP).

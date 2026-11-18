@@ -442,3 +442,7 @@ Un'app server-side espone un accesso al Data Model (rendere persistenti i dati �
 - Nell'esempio con `as Promise<Persona>` il cast di TypeScript non controlla nulla a runtime: se il server manda un JSON diverso dal tipo atteso, l'errore compare più tardi [INT, da ricontrollare con la docente].
 - Le slide trattano `Promise.all`, `any` e `race` ma non `Promise.allSettled` (che aspetta tutte le Promise senza fermarsi al primo errore): lo cito solo come nota mia, non fa parte delle slide [INT].
 - Il resto della sezione "Approfondimento" (microtask, `response.ok`) viene da MDN e non dalle slide: la slide sulla `fetch` non dice che un 404 o un 500 non fanno andare la Promise in *rejected*.
+
+## Esercizi svolti collegati
+L'uso asincrono dell'Event Loop, delle Promise, di `fetch` e dei tipi/interfacce TypeScript è applicato negli esercizi di codice e quiz in:
+- [06 - Esercizi pratici: Client-Server, Fetch API, React e Mock Server](06-esercizi-client-fetch-react-server.md) (Sezione 2: pattern fetch; Sezione 3: Quiz 3 e 4; Sezione 4: Esercizio A su fetch con retry esponenziale).

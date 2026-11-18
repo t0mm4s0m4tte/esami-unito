@@ -26,9 +26,12 @@ Il progetto estesa richiede circa 90 ore (documenti, front-end, back-end, slide)
 ## Preparare lo scritto
 
 1. **Aggiornare gli appunti con le slide nuove**: `03` (JS/TS/Promise con le slide nascoste, raddoppiano) e un nuovo `05-react.md` (slide `03-TWeb-ReactTeoria-04-2627-ppt.pdf`, aggiornato il 12/11). Manca ancora Spring, JPA e sessioni/credenziali (non ancora a lezione). Lo faccio io: vedi "Da fare".
-2. **Schede di teoria** per argomento (HTTP, DOM e eventi, closure e prototipi, TypeScript, Promise e async/await, React: componenti, props, state, hook, effetti; più Spring/JPA quando escono). Ogni scheda: definizione, un esempio di codice, un errore tipico.
-3. **Quiz a risposta chiusa**: 10 domande per scheda, risposta in 30 secondi. Le domande aperte vanno allenate scrivendo 5 righe per argomento.
-4. **Esercizi**: il GitLab `gitlab2.educ.di.unito.it/tweb2627` (LendABook, step 0-6) e gli esercizi Moodle di Vanilla JS e TypeScript. Il GitLab richiede il login e non l'ho aperto: se lo apri tu nel browser posso leggerlo.
+2. **Materiali per la teoria e lo scritto**:
+   - `06-esercizi-client-fetch-react-server.md`: analisi pratica di `lab-server` (sezione 12 Moodle), pattern di fetch con 3 stati ed eserciziario per lo scritto (quiz a risposta multipla e compiti codice TS/React);
+   - `flashcard.md`: set rapido D/R su HTTP, HTML/CSS, JS/TS, Bootstrap e React;
+   - `01`–`05`: collegamenti bidirezionali `Teoria:` ↔ `Esercizi svolti collegati`.
+3. **Esercizi**: il GitLab `gitlab2.educ.di.unito.it/tweb2627` (LendABook, step 0-6) e gli esercizi Moodle di Vanilla JS e TypeScript. Il GitLab richiede il login e non l'ho aperto: se lo apri tu nel browser posso leggerlo.
+4. **Lacune note da non colmare a memoria**: mancano su Moodle le slide ufficiali di Router, Spring, JPA, Sessioni e Credenziali.
 
 ## Piano del progetto (bozza)
 
