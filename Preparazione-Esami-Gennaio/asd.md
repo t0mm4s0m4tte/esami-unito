@@ -93,6 +93,11 @@ Regola generale: **si scrive a mano**, senza appunti, con il timer. Poi si confr
 
 ## Materiali
 
+- **Pacchetti di allenamento creati in `Algoritmi-Strutture-Dati/esercizi-sessione/`**:
+  - `01-allenamento.md`: asintotica, Master Theorem, liste C partizione/fusione, BST, heap su array, algoritmo DFS/BFS;
+  - `02-allenamento-liste-hash.md`: ricorrenza con cambio variabile, liste C (removeDuplicates, alternateMerge, splitOddEven), tabelle hash (ispezione quadratica e fattore di carico), dimostrazione invariante reverse;
+  - `03-allenamento-alberi-heap-grafi.md`: alberi n-ari child/sibling C, verifica BST con limiti e successore in-order, dimostrazione buildMaxHeap lineare, grafi bipartiti BFS a due colori, dimostrazione Cut Property e lower bound alberi di decisione $\Omega(n \log n)$;
+  - `Algoritmi-Strutture-Dati/errori.md`: registro tracciamento errori e bug implementativi.
 - Eserciziario Moodle (ASD-B 26/27, cartella "Eserciziario") e per ogni lezione "Esercizi" + "Svolgimenti" (ID risorse 294847-294971): il PDF è già nei raw per ASD-A, non ancora ristudiato per B; usa le versioni con soluzione solo dopo averle provate.
 - Quiz Moodle dei temi: bandiera/bubblesort, divide-et-impera, mediana (Find), programmazione dinamica, liste: sono allenamento a risposta chiusa, valgono prima del 27/1.
 - "Esame di prova" sulla piattaforma Esami (`esami.i-learn.unito.it`): richiede un login separato, non entrato. Se lo apri nel browser e mi dici di continuare, scarico le tracce e le soluzioni.
@@ -101,4 +106,4 @@ Regola generale: **si scrive a mano**, senza appunti, con il timer. Poi si confr
 
 - Controllare ora lo stato della consegna dei laboratori su Git.
 - Prenotare lo scritto su ESSE3 (data 2027-01-27 dal piano).
-- Aggiungere agli appunti: grafi bipartiti (BFS a due colori) `[INT]` e CodeRunner (come si testa in locale).
+- ~~Aggiungere agli appunti: grafi bipartiti (BFS a due colori) `[INT]`~~: integrato nel pacchetto di allenamento 03.

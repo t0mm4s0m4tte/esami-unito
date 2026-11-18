@@ -23,6 +23,13 @@ Gli appunti seguono l'ordine del corso: prima i fondamenti (correttezza, comples
 | [11-laboratorio.md](11-laboratorio.md) | Git, TDD/Unity/Makefile, Doxygen/debug, HybridSort, hash table, heap ternario, grafi sparsi |
 | [12-esercizi-svolti.md](12-esercizi-svolti.md) | Eserciziario ufficiale (Moodle) risolto: invarianti, asintotica, ricorrenze, analisi, liste, hash, alberi, grafi |
 
+## Pacchetti di Allenamento d'Esame e Registro Errori
+Per la preparazione attiva dello scritto (33 punti nominali, stile CodeRunner e dimostrazioni), sono disponibili in `../esercizi-sessione/`:
+- `01-allenamento.md`: sessione 1 (asintotica, Master Theorem, liste C partizione/fusione, BST, heap su array, algoritmo DFS/BFS);
+- `02-allenamento-liste-hash.md`: sessione 2 (cambio di variabile nelle ricorrenze, liste C removeDuplicates/alternateMerge/splitOddEven, tabelle hash con ispezione quadratica e fattore di carico, dimostrazione invariante reverse);
+- `03-allenamento-alberi-heap-grafi.md`: sessione 3 (alberi n-ari child/sibling in C, verifica BST con range e successore in-order, dimostrazione buildMaxHeap lineare, grafo bipartito BFS e dimostrazione Cut Property / lower bound alberi di decisione $\Omega(n \log n)$);
+- `../errori.md`: registro tracciamento errori e bug implementativi.
+
 ## Cose da saper fare all'esame (sintesi globale)
 
 Il dettaglio per argomento è in fondo a ogni file. Le richieste d'esame qui sotto sono dedotte dal programma e dalla struttura del materiale, non da testi d'esame [DA VERIFICARE con le tracce d'esame passate].
