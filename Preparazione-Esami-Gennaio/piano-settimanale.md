@@ -72,4 +72,11 @@ Tutte le ore sono `[STIMA]`. Il piano rispetta rigorosamente i vincoli dell'arch
   - **03/02/2027**: Target scritto Reti.
   - **05/02/2027**: Target scritto TWeb.
   - **08/02/2027**: Consegna definitiva progetto TWeb.
-  - **16/02/2027**: Target scritto EGTE (100% scritto).
+  - **16/02/2027**: Target scritto EGTE ore 15:00 (100% scritto; primo appello 28/01 ore 15:00).
+
+---
+
+## Log Aggiornamenti Calendario (2026-11-24)
+- **Risoluzione sovrapposizioni lezioni**: riallineate 26 sessioni di studio sul calendario "Appunti" per azzerare qualsiasi conflitto di orario con gli eventi ricorrenti "Tommy - Lezione" sul calendario principale. Tutte le sessioni mantengono max 1 blocco mattutino e 1 pomeridiano negli slot liberi da pasti, lezioni e allenamenti.
+- **Sincronizzazione Moodle**: integrati in `_moodle-raw/26-27-nuovi/` i nuovi file di ASD, Reti e TWeb (incluse le slide React aggiornate il 24/11).
+
