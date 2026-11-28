@@ -11,7 +11,7 @@ Tutte le ore sono `[STIMA]`. Il piano rispetta rigorosamente i vincoli dell'arch
    - Prima e dopo ogni lezione rimasta (`Mar/Mer 14:00–16:00 Reti`, `Gio 11:00–13:00 TWeb`, `Ven 11:00–13:00 Reti` e `14:00–16:00 TWeb`) sono garantiti **almeno 30 minuti di margine** per il tragitto casa-università e università-casa (es. studio mattutino Gio/Ven `08:45–10:30` prima della lezione delle `11:00`, e studio pomeridiano Gio `14:30–17:30` dopo la lezione delle `11:00–13:00` e il pranzo).
 4. **ASD**: **100% esercizi pratici a mano** (asintotica, ricorrenze, codifica C a mano su liste/alberi/heap/hash/Union-Find stile CodeRunner, pseudocodice, simulazioni a tempo 01–04). Zero teoria passiva.
 5. **EGTE**: **100% scritto** (scelta confermata, no project work). Schede di sintesi e domande aperte a risposta sintetica (8-10 righe).
-6. **Rispetto dei vincoli di vita e lavoro**: pasti (incluso pranzo del lunedì `10:30–11:30`, che libera il blocco pomeridiano `12:00–15:00` prima della zona pre-workout delle `15:00`), lavoro fino al 30/11, zero studio dopo cena, festivi liberi (24-26/12, 31/12, 1/1).
+6. **Rispetto dei vincoli di vita e lavoro**: pasti (incluso pranzo del lunedì `10:30–11:30`, che libera il blocco pomeridiano `12:00–15:00` prima della zona pre-workout delle `15:00`), lavoro fino al 30/11, zero studio dopo cena, studio al mattino della Vigilia (`24/12 08:45–12:45`), festivi/pausa di fine anno liberi (`25-26/12`, `30/12–02/01`).
 
 ---
 
