@@ -25,7 +25,7 @@ Tutte le ore sono `[STIMA]`. Il piano rispetta rigorosamente i vincoli dell'arch
 | **Giovedì** | `08:45–10:30`: **Studio TWeb** ($30\text{m}$ prima di *Lezione TWeb* `11:00–13:00`) | `14:30–17:30`: **EGTE / Reti / ASD** (no allenamento il giovedì; lezioni EGTE eliminate) |
 | **Venerdì** | `08:45–10:30`: **Esercizi Reti** ($30\text{m}$ prima di *Lezione Reti* `11:00–13:00`) | Fino al 18/12: `14:00–16:00` *Lezione TWeb* · Dal 08/01: *Recupero pre-WO* |
 | **Sabato** | `09:30–11:00` *Padel* + `10:30–11:30` *Pranzo* | `17:30–20:30`: **ASD / TWeb / EGTE** (inizia esattamente a $+1{,}5\text{h}$ da fine WO `14:30–16:00`) |
-| **Domenica** | *Riposo* (o `09:45–12:45` da metà gennaio) | *Riposo* (o `14:30–16:30` da metà gennaio, zero WO la domenica) |
+| **Domenica** | *Riposo* (o `09:45–12:45` da metà gennaio) | `14:00–17:00` (o `14:30–16:30`): **ASD / Reti / TWeb / EGTE** (zero WO la domenica) |
 
 ---
 
