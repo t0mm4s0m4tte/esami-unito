@@ -44,6 +44,6 @@ Dettaglio e decisioni sono nel `brain/` del progetto, non qui.
 
 ## Da fare
 
-- ~~Riassumere le slide nuove di JS/TS e React~~: fatto il 2026-11-12 (`03` integrato, `05-react.md` nuovo).
-- Controllare quando escono le slide di Spring/JPA.
+- ~~Riassumere le slide nuove di JS/TS e React~~: fatto il 2026-11-12 (`03` integrato, `05-react.md` nuovo) e aggiornato il 2026-11-28 con le slide 48–57 del PDF `03-TWeb-ReactTeoria-04-2627-ppt.pdf` (63 pagine: ciclo di aggiornamento in 3 fasi, Virtual DOM & Reconciliation, regola delle `key` nelle liste).
+- Controllare quando escono le slide di Router, Spring, JPA, Sessioni e Credenziali.
 - Chiedere al professore le questioni aperte di OB13 (icone, animazioni) prima di sviluppare il front-end.

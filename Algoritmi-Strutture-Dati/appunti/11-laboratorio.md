@@ -1,17 +1,18 @@
-# 11 - Laboratorio (Git, testing/Makefile, Doxygen/debug, HybridSort, Hash, Priority Queue ternaria, Grafi)
+# 11 - Laboratorio (Git, testing/Makefile, Doxygen/debug, HybridSort, Hash, Union-Find-Set / Priority Queue, Grafi)
 
-Fonte: doc Drive "Appunti" (sezione Laboratorio: Lab 01, 02, 03.1, 03.2, 05, 07, 09). Dati utili per eventuali domande sul lab/orale e per ricordare le specifiche dei progetti.
+Fonte: doc Drive "Appunti" (sezione Laboratorio: Lab 01, 02, 03.1, 03.2, 05, 07, 09) + slide Moodle A.A. 2026/27 (`debugging.pdf`, `sorter.zip`, `union-find-handout.pdf`, `esercizio_3.pdf`). Dati utili per domande sul lab/orale e per ricordare le specifiche dei progetti.
 
 ## Mappa
 
-Lab 01 Git/GitLab; Lab 02 Unit testing (TDD, Unity) e Makefile; Lab 03.1 Doxygen e debugging; Lab 03.2 HybridSort; Lab 05 libreria Hash Table (ex2); Lab 07 Priority Queue con heap ternario e scheduler (ex3); Lab 09 libreria Grafi con BFS (ex4).
+Lab 01 Git/GitLab; Lab 02 Unit testing (TDD, Unity) e Makefile; Lab 03.1 Doxygen, compilazione con Sanitizers e debugging (`gdb`/Valgrind); Lab 03.2 HybridSort (ex1); Lab 05 libreria Hash Table (ex2); Lab 06/07 Esercizio 3 (A.A. 2026/27: libreria Union-Find-Set con compressione dei cammini e unione per rango; A.A. 2025/26: Priority Queue con heap ternario); Lab 09 libreria Grafi con BFS (ex4).
 
 - [Lab 01 - Git](#lab-01---git)
 - [Lab 02 - Unit testing e Makefile](#lab-02---unit-testing-e-makefile)
-- [Lab 03.1 - Doxygen e debug](#lab-031---doxygen-e-debug)
+- [Lab 03.1 - Doxygen, Sanitizers e Debugging](#lab-031---doxygen-sanitizers-e-debugging)
 - [Lab 03.2 - HybridSort](#lab-032---hybridsort)
 - [Lab 05 - Hash table (ex2)](#lab-05---hash-table-ex2)
-- [Lab 07 - Priority queue con heap ternario (ex3)](#lab-07---priority-queue-con-heap-ternario-ex3)
+- [Lab 06 (A.A. 2026/27) - Union-Find-Set (ex3)](#lab-06-aa-202627---union-find-set-ex3)
+- [Lab 07 (A.A. 2025/26) - Priority queue con heap ternario (ex3 storico)](#lab-07-aa-202526---priority-queue-con-heap-ternario-ex3-storico)
 - [Lab 09 - Grafi sparsi (ex4)](#lab-09---grafi-sparsi-ex4)
 - [Cose da saper fare all'esame](#cose-da-saper-fare-allesame)
 - [Dubbi](#dubbi)
@@ -40,16 +41,27 @@ In C si usa **Unity**: ci sono `setUp()` e `tearDown()`, le funzioni `test_*`, u
 
 Il **Makefile** automatizza la compilazione. Ha variabili (CC, CFLAGS, SRC_DIR, BUILD_DIR, usate con `$(VAR)`), target (`all` è il predefinito, poi `clean`) e regole: la compilazione è `$(BUILD_DIR)/%.o: $(SRC_DIR)/%.c` con `$(CC) $(CFLAGS) -c $< -o $@`, mentre il linking usa `$^` (tutti i prerequisiti) e `$@` (il target). Il flusso tipico è `make clean`, `make`, `./bin/tests`.
 
-## Lab 03.1 - Doxygen e debug
+## Lab 03.1 - Doxygen, Sanitizers e Debugging
 
 Doxygen genera la documentazione dai commenti: si crea la configurazione con `doxygen -g Doxyfile` e la si esegue con `doxygen Doxyfile`. Le impostazioni usate sono INPUT ./src ./include, FILE_PATTERNS *.h *.c, RECURSIVE YES, EXCLUDE ./test, OUTPUT_DIRECTORY ./docs, GENERATE_HTML YES, GENERATE_LATEX NO, EXTRACT_ALL YES, EXTRACT_STATIC NO. I commenti validi sono `/** ... */`, `/*! ... */`, `/**< ... */` (per il membro che precede), `///` e `//!`, con i tag `@brief`, `@param nome` e `@return`; i commenti Doxygen si scrivono solo negli **header (.h)**.
 
-Nel debug i breakpoint permettono di ispezionare lo stato e controllare il flusso. I comandi di avanzamento sono:
-- **Step Over**: esegue la riga senza entrare nelle funzioni;
-- **Step Into**: entra nella funzione chiamata;
-- **Step Out**: esce al chiamante.
+### Compilazione difensiva, Sanitizers e strumenti di Debug (`debugging.pdf`, A.A. 2026/27)
 
-Poi ci sono Riprendi, Pausa, Ferma e Riavvia.
+Le slide di Audrito/Drago sulla compilazione e il debugging in C introducono:
+1. **Fasi di build**: Precompilazione (espansione macro `#include`/`#define`) $\to$ Compilazione (`.c` $\to$ `.o`, verifica tipi e sintassi) $\to$ Linking (unione `.o` e librerie in eseguibile).
+2. **Flag GCC fondamentali per il debug**:
+   - `-Wall -Wextra -Wpedantic`: attivano tutti i warning standard e pedanti (variabili non inizializzate, conversioni implicite, confronti signed/unsigned);
+   - `-g -O0`: includono i simboli di debug DWARF e disabilitano le ottimizzazioni del compilatore (così l'esecuzione in `gdb` segue esattamente le righe del sorgente);
+   - `-fsanitize=address,undefined` (**ASan + UBSan**): strumentano il binario per intercettare a runtime out-of-bounds su heap/stack/globali, use-after-free, double-free, memory leak e undefined behavior (overflow interi signed, dereferenziazione `NULL`, shift invalidi).
+3. **Esercitazione `sorter.zip` (4 bug nell'Insertion Sort generico)**:
+   - Nel file `src/sorter.c` fornito su Moodle (`insertion_sort(void *base, size_t n_elem, size_t elem_size, CompareFunc compare)` con `swap`), l'ispezione con warning, ASan e debugger evidenzia i bug classici:
+     1. **Aritmetica su `void*` errata**: in C standard `base + i` non scala per `elem_size` (o è illegale con `-Wpedantic`); bisogna castare a `(char *)base + i * elem_size` (o `(uint8_t *)`).
+     2. **Off-by-one nei limiti del ciclo esterno**: `for (size_t i = 1; i <= n_elem; ++i)` accede fuori dall'array all'indice `n_elem` (intercettato da AddressSanitizer come *heap/stack-buffer-overflow*); la condizione corretta è `i < n_elem` (e se `n_elem == 0` bisogna evitare underflow di `size_t`).
+     3. **Underflow su indice `size_t` / ordine del ciclo interno**: se `j` parte da `i` e scende, il controllo `j > 0` va posto **prima** dell'accesso a `j - 1`, e lo scambio avviene tra `j` e `j - 1` finché `compare(elem(j), elem(j-1)) < 0`.
+     4. **Swap byte-per-byte di dimensione `elem_size`**: `swap(void *a, void *b, size_t size)` non può copiare un singolo `char` o un `void*` fisso, ma deve scambiare tutti i `size` byte (con un ciclo su `unsigned char` o un buffer temporaneo con `memcpy`).
+4. **Comandi `gdb` e `Valgrind`**:
+   - `gdb ./bin/main`: `break <funzione|file:riga>`, `run <args>`, `next` (Step Over), `step` (Step Into), `finish` (Step Out), `print <expr>`, `backtrace` (`bt`), `info locals`.
+   - `valgrind --leak-check=full --track-origins=yes ./bin/main`: individua letture/scritture invalide e blocchi allocati con `malloc` non liberati con `free` (nota: Valgrind si usa **senza** `-fsanitize=address`, perché sono mutualmente esclusivi).
 
 ## Lab 03.2 - HybridSort
 
@@ -73,7 +85,45 @@ Si implementa una tavola hash generica (void*) con **concatenamento**. L'API (ha
 
 L'applicazione è `main_ex2 <input_file> <min_length>`, che trova la parola (solo alfabetica, case-insensitive) più frequente in `iliade.txt` con lunghezza minima data. L'uso di un LLM è obbligatorio da documentare, e **put/get/remove devono essere** $O(1)$ in media, altrimenti la consegna è invalida. La consegna richiede la cartella `ex2`, con `make all` che produce `ex2/bin/main_ex2` e `test_ex2` (test senza parametri, exit code 0 = OK); Unity è incluso; non vanno committati iliade.txt, zip e binari.
 
-## Lab 07 - Priority queue con heap ternario (ex3)
+## Lab 06 (A.A. 2026/27) - Union-Find-Set (ex3)
+
+Fonte: `union-find-handout.pdf` (Drago) ed `esercizio_3.pdf` (Polato, Lab 6 A.A. 2026/27). Nell'A.A. 2026/27 l'**Esercizio 3 (`ex3`)** del laboratorio richiede l'implementazione di una libreria generica **Union-Find-Set (Disjoint-Set Forest)** con le due euristiche ottimali e una suite completa di unit test con Unity.
+
+### 1. Struttura dati ed Euristiche (`union-find-handout.pdf`)
+Una struttura **Union-Find** mantiene una collezione di insiemi dinamici disgiunti $\mathcal{S} = \{S_1, S_2, \dots, S_k\}$, ciascuno identificato da un **rappresentante** (la radice dell'albero nella foresta di insiemi disgiunti). Ogni nodo $x$ mantiene il puntatore al padre `x.parent` (con `x.parent == x` se $x$ è radice) e il rango `x.rank` (limite superiore all'altezza del sottoalbero di $x$):
+
+1. **`MAKE-SET(x)`**: crea un nuovo insieme singoletto $\{x\}$ con `x.parent = x` e `x.rank = 0` — costo $O(1)$.
+2. **`FIND-SET(x)` con Compressione dei Cammini (*Path Compression*)**:
+   - Risale fino alla radice e aggancia **direttamente alla radice** tutti i nodi attraversati lungo il cammino:
+     ```c
+     if (x->parent != x)
+         x->parent = find_set(x->parent);
+     return x->parent;
+     ```
+   - Non modifica i ranghi (`rank`).
+3. **`UNION(x, y)` con Unione per Rango (*Union by Rank*)**:
+   - Trova le radici $r_x = \text{FIND-SET}(x)$ e $r_y = \text{FIND-SET}(y)$. Se $r_x == r_y$, sono già nello stesso insieme.
+   - Altrimenti collega la radice con **rango minore** come figlia della radice con **rango maggiore**:
+     - se `r_x.rank > r_y.rank`: `r_y.parent = r_x`;
+     - se `r_x.rank < r_y.rank`: `r_x.parent = r_y`;
+     - se `r_x.rank == r_y.rank`: `r_y.parent = r_x` e incrementa `r_x.rank++`.
+4. **Complessità ammortizzata (Teorema di Tarjan)**: combinando *Union by Rank* e *Path Compression*, una sequenza di $m$ operazioni (`MAKE-SET`, `FIND-SET`, `UNION`) su $n$ elementi richiede tempo totale:
+   $$O(m \cdot \alpha(n))$$
+   dove $\alpha(n)$ è l'inversa della funzione di Ackermann ($\alpha(n) \le 4$ per qualunque $n$ fisicamente rappresentabile, quindi **quasi-costante $O(1)$ ammortizzato** per operazione).
+
+### 2. Specifica API C di `ex3` (`esercizio_3.pdf`)
+- **Indirizzamento tramite `HashTable` (`ex2`)**: poiché l'API riceve puntatori generici `const void *elem` (valori utente) e non puntatori diretti ai nodi dell'albero, la struttura `UnionFindSet` deve usare internamente la **`HashTable` dell'Esercizio 2** per mappare ogni valore `elem` al corrispondente nodo interno `Node*` (`elem`, `parent`, `rank`) in tempo $O(1)$ medio!
+- **Funzioni richieste nell'header `union_find_set.h`**:
+  - `UnionFindSet *ufs_create(int (*f1)(const void *, const void *), unsigned long (*f2)(const void *))`: crea una struttura vuota (ritorna `NULL` se `f1 == NULL` o `f2 == NULL`);
+  - `int ufs_make_set(UnionFindSet *ufs, const void *elem)`: crea l'insieme $\{elem\}$; se `elem` è già presente non modifica la struttura (ritorna codice d'esito/errore secondo specifica header);
+  - `const void *ufs_find_set(UnionFindSet *ufs, const void *elem)`: restituisce il puntatore all'elemento rappresentante dell'insieme che contiene `elem` (applicando *path compression*), oppure `NULL` se `ufs == NULL`, `elem == NULL` o `elem` non appartiene a nessun insieme;
+  - `int ufs_union(UnionFindSet *ufs, const void *elem1, const void *elem2)`: fonde gli insiemi contenenti `elem1` ed `elem2` tramite *union by rank*;
+  - `void ufs_free(UnionFindSet *ufs)`: libera la memoria allocata dalla struttura e dai nodi interni (senza liberare gli elementi passati dall'utente).
+- **Valutazione automatica della Test Suite (`test_ex3`)**:
+  - La correzione automatica esegue il binario `test_ex3` dello studente contro **13 implementazioni** del docente: **9 difettose** (che violano casi limite su `NULL`, duplicati in `make_set`, elementi inesistenti in `find_set`/`union`, o complessità non quasi-costante) e **4 corrette**.
+  - `test_ex3` deve terminare con exit code `!= 0` su tutte le 9 implementazioni difettose e `0` su tutte le 4 implementazioni corrette, entro il timeout (test di performance obbligatorio su $N \ge 10^5$ operazioni per bocciare implementazioni $O(n)$ prive di hash table o path compression!).
+
+## Lab 07 (A.A. 2025/26) - Priority queue con heap ternario (ex3 storico)
 
 La coda di priorità è un **max-heap ternario**: ogni nodo ha fino a 3 figli (left, mid, right) con $\text{node}(i) \ge$ figli. Tutte le operazioni devono essere **sub-lineari**, anche `contains` e `remove`; per questo serve una **hash table ausiliaria** che mappa ogni elemento alla sua posizione nell'array, altrimenti trovare un elemento costerebbe $O(n)$. Esempio con inserimenti A2,B3,C5,D1,E2,F3,G4,H5: la radice è C(5) con figli H(5), G(4), B(3).
 

@@ -25,22 +25,25 @@ Reti si passa con due tipi di competenze: **esercizi numerici** (formule, tabell
 
 | Argomento | Appunto | Peso | Stato |
 |---|---|---|---|
-| Livello trasporto (TCP) | 09 | alto | coperto, da esercitare |
-| Livello di rete (data plane, IP) | 10 | alto | coperto |
+| Livello trasporto (TCP) | 09, 21 | alto | coperto + 11 esercizi Sereno svolti (2026-11-28) |
+| Livello di rete (data plane, IP) | 10, 16 | alto | coperto |
 | Routing (control plane) | 11 | medio | coperto |
-| Livello applicazione | 02, 04, 08 | medio | coperto |
+| Livello applicazione | 02, 04, 08, 12 | medio | coperto |
 | Crittografia, autenticazione, PKI | 06, 07, 14 | alto (parte sicurezza) | coperto |
 | Controllo accessi | 13 | medio | coperto |
 | TLS | 15 | alto (sicurezza) | coperto (2026-11-12) |
-| Collegamento (cap. 6) | - | medio | non su Moodle |
-| Malware e altre lezioni di Sicurezza | - | da capire | non ancora a lezione |
+| Collegamento e LAN (cap. 6) | 18, 21 | alto | coperto + 8 esercizi svolti (2026-11-28) |
+| Reti Wireless e Mobilità (cap. 7) | 19 | medio | coperto (2026-11-28) |
+| SSH (Secure Shell, lez. 07) | 20 | alto (sicurezza) | coperto (2026-11-28) |
 
 ## Da fare, in ordine
 
 1. ~~Riassumere `06_tls.pdf`~~: fatto il 2026-11-12 (`appunti/15-tls.md`).
-2. **Materiali creati per la preparazione**:
+2. ~~Riassumere Cap. 6, Cap. 7, `07_ssh.pdf` ed esercizi Cap. 3 e Link Layer~~: fatto il 2026-11-28 (`appunti/18-livello-collegamento-lan.md`, `19-reti-wireless-mobilita.md`, `20-ssh.md`, `21-esercizi-sereno-cap3-link-layer.md`).
+3. **Materiali creati per la preparazione**:
    - `16-esercizi-cap4-livello-rete.md`: esercizi del cap. 4 con figure (circuiti virtuali, longest prefix match, sottoreti CIDR, blocchi /27, aggregazione /14 in 8 sottoreti, tabelle NAT, routing Dijkstra);
    - `17-esercizi-numerici-esame.md`: 20 esercizi numerici strutturati stile esame (ritardi, HTTP/DNS, cache, P2P, TCP AIMD/timeout, GBN/SR, IPv4 CIDR/NAT/frammentazione, Dijkstra/DV, RSA, TLS);
-   - `flashcard.md`: pacchetto flashcard sulle 14 aree del programma (segnalando le lacune su SSH e cap. 6).
+   - `21-esercizi-sereno-cap3-link-layer.md`: 11 esercizi ufficiali Sereno sul Transport Layer + 8 esercizi ufficiali sul Link Layer con soluzioni complete passo-passo;
+   - `flashcard.md`: pacchetto flashcard sulle aree del programma.
 3. Chiedere o cercare la data dello scritto, il formato (carta o piattaforma, durata, se serve la calcolatrice) e il peso delle parti reti/sicurezza.
 4. Il 10/1 controllo di fattibilità (vedi piano-settimanale).

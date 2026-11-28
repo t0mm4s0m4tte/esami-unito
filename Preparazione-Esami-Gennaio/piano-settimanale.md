@@ -1,29 +1,31 @@
-# Piano settimanale 16 novembre 2026 - 7 febbraio 2027 (Revisione 2026-11-18)
+# Piano settimanale 16 novembre 2026 - 16 febbraio 2027 (Revisione 2026-11-28)
 
-Tutte le ore sono `[STIMA]`. Il piano rispetta rigorosamente i vincoli dell'architettura di studio aggiornata:
+Tutte le ore sono `[STIMA]`. Il piano rispetta rigorosamente i vincoli dell'architettura di studio aggiornata il 2026-11-28:
 1. **Tetto giornaliero assoluto**: **ESATTAMENTE AL MASSIMO 1 sessione al mattino e 1 sessione al pomeriggio per giorno**. Mai 3 sessioni, mai 2 sessioni nella stessa fascia.
-2. **Slot fissi Reti e TWeb**:
-   - **TWeb**: Gio 11:00–13:00 (mattina) e Ven 14:00–16:00 (pomeriggio) → Studio TWeb (teoria e/o avanzamento progetto pratico in fallback).
-   - **Reti**: Mar 14:00–16:00 (pomeriggio), Mer 14:00–16:00 (pomeriggio) e Ven 11:00–13:00 (mattina) → **Esercizi Reti** (esercizi numerici Kurose/Sereno: ritardi, HTTP/DNS, TCP/AIMD/RTT, IP/CIDR/NAT, Dijkstra/DV, TLS/sicurezza).
-3. **ASD**: **100% esercizi pratici a mano** (asintotica, ricorrenze, codifica C a mano su liste/alberi/heap/hash stile CodeRunner, pseudocodice, simulazioni a tempo). Zero teoria passiva.
-4. **EGTE**: **100% scritto** (scelta confermata, no project work). Schede di sintesi e domande aperte a risposta sintetica (8-10 righe).
-5. **Rispetto dei vincoli di vita e lavoro**: pasti, **lavoro fino al 30/11 con tetto inderogabile: lo studio nei giorni di lavoro non va MAI oltre le 16:30** (30-60 min di cuscinetto prima del turno serale delle 17:30), zero studio dopo cena, festivi liberi (24-26/12, 31/12, 1/1, 6/1).
+2. **Zona cuscinetto allenamento ($\pm 1\text{h } 30\text{m}$)**: **ZERO studio da 1 ora e mezza prima dell'inizio dell'allenamento a 1 ora e mezza dopo la fine dell'allenamento**:
+   - Lun, Mar, Mer, Ven (allenamento `16:30–18:00`) $\implies$ fascia interdetta allo studio: **`15:00–19:30`**;
+   - Sabato (allenamento `14:30–16:00`) $\implies$ fascia interdetta allo studio: **`13:00–17:30`** (studio spostato a **`17:30–20:30`**);
+   - Lunedì `30/11` (allenamento `11:30–13:00`) $\implies$ fascia interdetta: **`10:00–14:30`** (studio `08:45–10:00` e `14:30–16:30`).
+3. **Cuscinetto spostamento lezioni ($\pm 30\text{m}$) ed eliminazione lezioni EGTE**:
+   - **Eliminate dal calendario** tutte le lezioni ricorrenti di EGTE del giovedì (`16:00–19:00`) e del venerdì (`16:00–18:00`);
+   - Prima e dopo ogni lezione rimasta (`Mar/Mer 14:00–16:00 Reti`, `Gio 11:00–13:00 TWeb`, `Ven 11:00–13:00 Reti` e `14:00–16:00 TWeb`) sono garantiti **almeno 30 minuti di margine** per il tragitto casa-università e università-casa (es. studio mattutino Gio/Ven `08:45–10:30` prima della lezione delle `11:00`, e studio pomeridiano Gio `14:30–17:30` dopo la lezione delle `11:00–13:00` e il pranzo).
+4. **ASD**: **100% esercizi pratici a mano** (asintotica, ricorrenze, codifica C a mano su liste/alberi/heap/hash/Union-Find stile CodeRunner, pseudocodice, simulazioni a tempo 01–04). Zero teoria passiva.
+5. **EGTE**: **100% scritto** (scelta confermata, no project work). Schede di sintesi e domande aperte a risposta sintetica (8-10 righe).
+6. **Rispetto dei vincoli di vita e lavoro**: pasti (incluso pranzo del lunedì `10:30–11:30`, che libera il blocco pomeridiano `12:00–15:00` prima della zona pre-workout delle `15:00`), lavoro fino al 30/11, zero studio dopo cena, festivi liberi (24-26/12, 31/12, 1/1).
 
 ---
 
-## Griglia Oraria Settimanale Standard (dal 23/12/2026 a fine lezioni)
+## Griglia Oraria Settimanale Standard (dal 01/12/2026)
 
-| Giorno | Fascia Mattina (Max 1) | Fascia Pomeriggio (Max 1) |
+| Giorno | Fascia Mattina (Max 1) | Fascia Pomeriggio (Max 1, fuori da $\pm 1{,}5\text{h}$ WO) |
 |---|---|---|
-| **Lunedì** | 08:45–10:45: **EGTE** (Schede / Domande aperte scritto) | 14:00–16:30: **ASD** (Esercizi a mano / Coding C) |
-| **Martedì** | 08:45–10:45: **ASD** (Esercizi a mano / Ricorrenze / Asintotica) | 14:00–16:00: **Esercizi Reti** (Numerici Kurose/Sereno) |
-| **Mercoledì** | 08:45–10:45: **ASD** (Coding C: Liste / Alberi / BST) | 14:00–16:00: **Esercizi Reti** (Numerici Kurose/Sereno) |
-| **Giovedì** | 11:00–13:00: **Studio TWeb** (Teoria / Fallback Progetto) | 16:00–18:30: **EGTE** (Domande aperte / Casi studio) |
-| **Venerdì** | 11:00–13:00: **Esercizi Reti** (Numerici Kurose/Sereno) | 14:00–16:00: **Studio TWeb** (Progetto pratico / Architettura) |
-| **Sabato** | 09:00–12:00: **ASD** (Simulazione completa d'esame a tempo) | *Libero / Recupero fisiologico* |
-| **Domenica** | *Riposo* | *Riposo* |
-
-*Nota di transizione fino al 22/12/2026*: fino a fine lezioni, gli slot pomeridiani di Reti (Mar/Mer 14-16) e gli slot TWeb (Gio 11-13, Ven 14-16) e lezioni EGTE (Gio 16-19, Ven 16-18) coprono la frequenza/esercitazione attiva, mentre la mattina ospita la sessione unica del giorno lavorativo (ASD o EGTE).
+| **Lunedì** | `08:45–10:30`: **EGTE / Reti** (Schede / Esercizi numerici) | `12:00–15:00`: **Reti / ASD** (dopo pranzo `10:30–11:30`, termina a $-1{,}5\text{h}$ da WO `16:30`) |
+| **Martedì** | `08:45–11:45` (o `12:45`): **ASD** (Coding C / Ricorrenze / Simulazioni) | Fino al 22/12: `14:00–16:00` *Lezione Reti* ($\pm 30\text{m}$ tragitto) · Dal 29/12: *Libero pre-WO* |
+| **Mercoledì** | `08:45–11:45` (o `12:45`): **TWeb / ASD** (Progetto Aeolus / Coding C) | Fino al 16/12: `14:00–16:00` *Lezione Reti* · Dal 23/12: `14:00–15:00` **Esercizi Reti / TWeb** |
+| **Giovedì** | `08:45–10:30`: **Studio TWeb** ($30\text{m}$ prima di *Lezione TWeb* `11:00–13:00`) | `14:30–17:30`: **EGTE / Reti / ASD** (no allenamento il giovedì; lezioni EGTE eliminate) |
+| **Venerdì** | `08:45–10:30`: **Esercizi Reti** ($30\text{m}$ prima di *Lezione Reti* `11:00–13:00`) | Fino al 18/12: `14:00–16:00` *Lezione TWeb* · Dal 08/01: *Recupero pre-WO* |
+| **Sabato** | `09:30–11:00` *Padel* + `10:30–11:30` *Pranzo* | `17:30–20:30`: **ASD / TWeb / EGTE** (inizia esattamente a $+1{,}5\text{h}$ da fine WO `14:30–16:00`) |
+| **Domenica** | *Riposo* (o `09:45–12:45` da metà gennaio) | *Riposo* (o `14:30–16:30` da metà gennaio, zero WO la domenica) |
 
 ---
 
@@ -76,7 +78,10 @@ Tutte le ore sono `[STIMA]`. Il piano rispetta rigorosamente i vincoli dell'arch
 
 ---
 
-## Log Aggiornamenti Calendario (2026-11-24)
-- **Risoluzione sovrapposizioni lezioni**: riallineate 26 sessioni di studio sul calendario "Appunti" per azzerare qualsiasi conflitto di orario con gli eventi ricorrenti "Tommy - Lezione" sul calendario principale. Tutte le sessioni mantengono max 1 blocco mattutino e 1 pomeridiano negli slot liberi da pasti, lezioni e allenamenti.
-- **Sincronizzazione Moodle**: integrati in `_moodle-raw/26-27-nuovi/` i nuovi file di ASD, Reti e TWeb (incluse le slide React aggiornate il 24/11).
+## Log Aggiornamenti Calendario (2026-11-28)
+- **Eliminazione lezioni EGTE**: rimosse dal calendario principale le serie ricorrenti `Tommy - Lezione (EGTE)` del giovedì (`16:00–19:00`) e del venerdì (`16:00–18:00`).
+- **Rispetto buffer allenamento ($\pm 1\text{h } 30\text{m}$)**: spostate tutte le sessioni pomeridiane del lunedì a `12:00–15:00` (dopo il pranzo `10:30–11:30` e prima della fascia interdetta `15:00–19:30`), quelle del mercoledì a `14:00–15:00`, quelle del sabato a `17:30–20:30` (dopo la fascia interdetta `13:00–17:30` dell'allenamento `14:30–16:00`) e quelle di lunedì `30/11` a `08:45–10:00` e `14:30–16:30` (attorno all'allenamento `11:30–13:00`).
+- **Rispetto buffer tragitto lezioni ($\pm 30\text{m}$) e riempimento buchi**: inserite le sessioni mattutine `08:45–10:30` del giovedì e venerdì (con $30\text{ min}$ di margine prima delle lezioni `11:00–13:00`) e le sessioni pomeridiane del giovedì `14:30–17:30` negli slot liberati da EGTE. Verificata la regola tassativa di massimo 1 sessione la mattina e 1 il pomeriggio su tutti i giorni fino al 16/02/2027.
+- **Sincronizzazione Moodle completa (2026-11-28)**: scaricati i 10 file mancanti da Moodle in `_moodle-raw/26-27-nuovi/`, creati gli appunti `18-livello-collegamento-lan.md`, `19-reti-wireless-mobilita.md`, `20-ssh.md` e `21-esercizi-sereno-cap3-link-layer.md` per Reti, integrato `05-react.md` per TWeb, aggiornato `11-laboratorio.md` (Sanitizers/Debugging + Ex3 Union-Find-Set) e creata la simulazione completa `04-allenamento-simulazione-completa.md` per ASD.
+
 

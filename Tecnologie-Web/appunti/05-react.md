@@ -1,6 +1,6 @@
 # 05 – Applicazioni client-side con React
 
-Fonte: slide "4 - Applicazioni client-side con REACT" (`03-TWeb-ReactTeoria-04-2627-ppt.pdf`, Moodle TWeb 2026/27, versione aggiornata il 2026-11-12 con le slide nascoste; Picardi e Mauro). Convenzione: `[INT]` = integrazione mia, `[DA VERIFICARE]` = punto ambiguo. Non ci sono ancora slide su router, Spring, JPA e sessioni: vedi README.
+Fonte: slide "4 - Applicazioni client-side con REACT" (`03-TWeb-ReactTeoria-04-2627-ppt.pdf`, 63 slide, Moodle TWeb 2026/27, versione aggiornata il 2026-11-24 con le dispense sul ciclo di Re-rendering, Reconciliation, Virtual DOM, Commit e `key`; Picardi e Mauro). Convenzione: `[INT]` = integrazione mia, `[DA VERIFICARE]` = punto ambiguo. Non ci sono ancora slide su router, Spring, JPA e sessioni: vedi README.
 
 ## Mappa degli argomenti
 
@@ -101,11 +101,19 @@ Tre tipologie di componente form-like, in base a come il form raggiunge il suo o
 - **modulo**: sempre presente, l'azione si compie alla conferma; la delega avviene solo al pulsante di conferma, il resto è stato interno (es. iscrizione a una newsletter in una colonna laterale);
 - **modal dialog**: non presente nella view, appare per chiedere dati finché non si conferma o annulla; la visibilità spetta al genitore (un componente invisibile non può cambiare il proprio stato); la delega serve sia per confermare sia per annullare (es. dati di pagamento di un ordine).
 
-## Il ciclo di rendering
+## Il ciclo di rendering, la Reconciliation (Virtual DOM) e la fase di Commit
 
-1. **Inizializzazione**: `App()` e i componenti vengono eseguiti; React determina gli state di ogni componente, le dipendenze fra state+props del componente e le props dei figli, poi esegue il rendering effettivo, compreso quello dei figli.
-2. **Cambiamento di stato**: si invoca il setter di una variabile di stato; React determina a quale componente appartiene, le conseguenze su altre variabili/espressioni della funzione di rendering, quali props dei figli risultano modificate; re-rendering effettivo **solo di ciò che è cambiato** (elementi montati/smontati, elementi con attributi cambiati, figli con props cambiate).
-3. **Cosa provoca i cambiamenti di stato**: callback UI, funzioni asincrone (es. `fetch`), effetti.
+Il processo con cui React mantiene allineata l'interfaccia utente si articola in una fase di **inizializzazione** (primo rendering) e in un **ciclo di aggiornamento** in tre stadi ad ogni cambiamento di stato:
+
+1. **Inizializzazione (Rendering iniziale)**: quando il componente viene visualizzato per la prima volta, `App()` e le funzioni dei componenti vengono eseguite; React registra gli state di ogni componente, individua le dipendenze fra `state + props` del genitore e le `props` passate ai figli, ed esegue il rendering effettivo nel DOM includendo i componenti figli. In architetture MVVM articolate, la logica del ViewModel (gestione dello stato, chiamate API, stati di loading/error, validazione e trasformazione dei dati) può anche essere incapsulata in **custom hooks** (costruiti combinando `useState`, `useEffect`, `useMemo`) per garantire la *Separation of Concerns* tra la View e il Model.
+2. **Il ciclo di aggiornamento in 3 fasi (quando cambia uno stato)**: quando una callback UI (es. `onClick`), il completamento di un'operazione asincrona (`fetch().then(...)` o `async/await`) oppure un `useEffect` invoca il setter `setVar` di una variabile di stato `var`:
+   - **Fase 1 – Re-rendering**: React individua a quale componente appartiene lo stato modificato e **riesegue la funzione del componente** (insieme alle espressioni al suo interno) per calcolare la nuova rappresentazione dell'interfaccia. Normalmente, quando un componente genitore subisce un re-rendering, React riesegue anche i suoi componenti figli (ad esempio `<MiaLista numeroElementi={numero} />`), **anche quando alcune parti o le props di alcuni figli non sono cambiate**. È fondamentale ricordare che **il re-rendering non modifica né ricostruisce direttamente gli elementi HTML della pagina**: ricalcola unicamente in memoria la rappresentazione degli elementi React (ad esempio in `MiaLista`, passando da 3 a 4 elementi, il ciclo `for` ricrea da zero in memoria un nuovo array di 4 oggetti `ReactElement`).
+   - **Fase 2 – Reconciliation (Virtual DOM)**: React mantiene internamente una rappresentazione leggera dell'interfaccia associata al concetto di **Virtual DOM**. Durante la *Reconciliation*, React confronta la nuova descrizione degli elementi prodotta dal re-rendering con quella del rendering precedente (*diffing*) per individuare esattamente quali nodi sono rimasti identici e quali sono stati aggiunti, rimossi o modificati (nell'esempio di `MiaLista` che passa da 3 a 4 elementi `<li>`, la Reconciliation rileva che i primi tre `<li>` sono invariati e solo il quarto `<li>Elemento 4</li>` è nuovo).
+   - **Fase 3 – Commit (Aggiornamento del DOM reale)**: React applica al DOM reale del browser **soltanto le modifiche minime necessarie** individuate dalla Reconciliation (nell'esempio, inserisce nel DOM reale unicamente il quarto nodo `<li>Elemento 4</li>` senza distruggere né ricreare i primi tre). Se dalla Reconciliation non emerge alcuna differenza, il DOM reale non viene toccato: un re-rendering può quindi verificarsi anche senza produrre alcuna modifica visibile nella pagina.
+
+**Il ruolo dell'attributo `key` nelle liste.** Quando un componente restituisce una lista dinamica di elementi (`<li key={id}>...</li>`), la proprietà speciale **`key`** consente a React di identificare univocamente ciascun elemento tra un rendering e il successivo durante la **Reconciliation**, riconoscendo quali elementi sono stati aggiunti, eliminati o riordinati. Le `key` devono essere **univoche tra gli elementi fratelli della stessa lista** e **stabili nel tempo**: un indice posizionale `i` va bene solo per liste statiche o che crescono solo in coda, mentre per liste dinamiche soggette a riordini, filtri o cancellazioni in posizioni intermedie è necessario usare un identificatore stabile del dato (come l'`id` dell'entità). La proprietà `key` non impedisce il re-rendering del componente, ma evita che React confonda l'identità degli elementi durante la Reconciliation.
+
+**Divieto di `setState` incondizionato durante il rendering.** Né un setter `setNumero(numero + 1)` né una chiamata `fetch()` che invoca `setDati(dati)` devono mai essere eseguiti direttamente nel corpo principale della funzione di rendering: poiché il setter scatena immediatamente un nuovo re-rendering che riesegue il corpo della funzione, si genererebbe un **loop infinito di rendering**. Gli aggiornamenti di stato devono avvenire solo dentro event handler (`onClick`, `onChange`) o dentro un `useEffect`.
 
 ## `useEffect`
 
@@ -127,12 +135,13 @@ Un **effetto** è codice da eseguire in conseguenza di cambiamenti di props o st
 - Spiegare MVVM e i due binding; scrivere un componente funzionale con props tipate e destructuring.
 - Spiegare perché lo stato non può essere una variabile locale e perché il setter non si chiama nel corpo del componente; scrivere un `useState` con funzione di aggiornamento.
 - Scrivere un form controllato con `value` + `onChange`; distinguere pannello di controllo, modulo e modal dialog.
+- Distinguere con precisione le tre fasi del ciclo di aggiornamento (**Re-rendering** in memoria $\to$ **Reconciliation** sul Virtual DOM $\to$ **Commit** sul DOM reale), spiegare su un esempio di lista (`MiaLista`) perché ricostruire l'array di `ReactElement` non ricrea i nodi HTML esistenti, e illustrare il ruolo dell'attributo **`key`** durante la Reconciliation.
 - Scrivere un `useEffect` con fetch e array di dipendenze corretto, e spiegare il cleanup con il flag `valid`.
 
 ## Dubbi
 
 - Il router e la gestione di Spring/JPA, sessioni e credenziali non sono ancora nelle slide `[DA VERIFICARE]`.
-- Slide "Il ciclo di rendering" e gli schemi di `useEffect` hanno figure persi nell'estrazione del testo: ricontrollare sul PDF originale per i dettagli.
+- I dettagli testuali sul ciclo di rendering, la Reconciliation e `useEffect` sono stati integralmente aggiornati con le 63 slide dell'edizione del 24/11/2026.
 
 ## Esercizi svolti collegati
 Gli Hook di React (`useState`, `useEffect`), il ciclo di rendering, i componenti controllati e il lifting state up sono applicati con esercizi pratici di codice in:

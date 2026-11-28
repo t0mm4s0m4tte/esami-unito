@@ -20,7 +20,7 @@ Gli appunti seguono l'ordine del corso: prima i fondamenti (correttezza, comples
 | [08-code-di-priorita-heap.md](08-code-di-priorita-heap.md) | Heap, Insert/Extract/Heapify/BuildHeap, Heapsort |
 | [09-grafi-visite-ordinamento-topologico.md](09-grafi-visite-ordinamento-topologico.md) | Grafi, BFS/DFS, DFS temporizzata, classificazione archi, ordinamento topologico, cfc (Kosaraju) |
 | [10-greedy-mst-dijkstra.md](10-greedy-mst-dijkstra.md) | Teorema del taglio, Kruskal+Union-Find, Prim, cammini minimi, Dijkstra e correttezza |
-| [11-laboratorio.md](11-laboratorio.md) | Git, TDD/Unity/Makefile, Doxygen/debug, HybridSort, hash table, heap ternario, grafi sparsi |
+| [11-laboratorio.md](11-laboratorio.md) | Git, TDD/Unity/Makefile, Doxygen, compilazione Sanitizers (`ASan`/`UBSan`) e debugging (`gdb`/Valgrind), HybridSort, hash table (`ex2`), Union-Find-Set (`ex3` A.A. 26/27) e heap ternario (`ex3` A.A. 25/26), grafi sparsi (`ex4`) |
 | [12-esercizi-svolti.md](12-esercizi-svolti.md) | Eserciziario ufficiale (Moodle) risolto: invarianti, asintotica, ricorrenze, analisi, liste, hash, alberi, grafi |
 
 ## Pacchetti di Allenamento d'Esame e Registro Errori
@@ -28,6 +28,7 @@ Per la preparazione attiva dello scritto (33 punti nominali, stile CodeRunner e 
 - `01-allenamento.md`: sessione 1 (asintotica, Master Theorem, liste C partizione/fusione, BST, heap su array, algoritmo DFS/BFS);
 - `02-allenamento-liste-hash.md`: sessione 2 (cambio di variabile nelle ricorrenze, liste C removeDuplicates/alternateMerge/splitOddEven, tabelle hash con ispezione quadratica e fattore di carico, dimostrazione invariante reverse);
 - `03-allenamento-alberi-heap-grafi.md`: sessione 3 (alberi n-ari child/sibling in C, verifica BST con range e successore in-order, dimostrazione buildMaxHeap lineare, grafo bipartito BFS e dimostrazione Cut Property / lower bound alberi di decisione $\Omega(n \log n)$);
+- `04-allenamento-simulazione-completa.md`: sessione 4 (simulazione completa 33 punti su asintotica, ricorrenze + alberi binari completi/semicompleti, `countNodesAtLevel` su `kTree`, `heapIncreaseKey`/`maxHeapInsert`, `partitionByPivot` su liste in-place, analisi `Gai` $\Theta(n^3) \to \Theta(n)$ e Kruskal + Union-Find);
 - `../errori.md`: registro tracciamento errori e bug implementativi.
 
 ## Cose da saper fare all'esame (sintesi globale)
