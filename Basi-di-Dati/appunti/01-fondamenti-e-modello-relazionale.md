@@ -57,11 +57,11 @@ L'informazione mancante o ignota si rappresenta con **NULL**, che appartiene a o
 Non tutte le istanze costruibili sono accettabili: i vincoli dicono quali lo sono. I vincoli **locali** (intra-relazionali) riguardano una sola relazione: il dominio (l'atomicità dei valori è la 1NF), il NOT NULL, le restrizioni e i confronti (per esempio Inizio < Fine, età < 120).
 
 La nozione centrale è quella di chiave:
-- una **superchiave** sk ⊆ A è un insieme di attributi che identifica univocamente le tuple: $t_i$[sk]=$t_j$[sk] => $t_i$=$t_j$;
+- una **superchiave** sk $\subseteq A$ è un insieme di attributi che identifica univocamente le tuple: $t_i$[sk]=$t_j$[sk] => $t_i$=$t_j$;
 - una **chiave candidata** è una superchiave *minimale*, cioè a cui non si può togliere alcun attributo senza perdere la proprietà;
 - la **chiave primaria** è la candidata scelta dal progettista, e tutti i suoi attributi sono NOT NULL.
 
-Il secondo vincolo fondamentale è l'**integrità referenziale** (chiave esterna, FK): ∀ t ∈ r(Rs) ∃ t' ∈ r(Rh) con t[B]=t'[PK], con domini compatibili. A parole: ogni valore della FK deve comparire come chiave nella relazione referenziata. Oltre ai vincoli di schema ci sono le **business rules** (per esempio "ogni titolare di mutuo è titolare di c/c"). Lo **stato di una BD** è l'insieme delle istanze che soddisfano tutti i vincoli, locali e globali.
+Il secondo vincolo fondamentale è l'**integrità referenziale** (chiave esterna, FK): $\forall t \in$ r(Rs) $\exists$ t' $\in$ r(Rh) con t[B]=t'[PK], con domini compatibili. A parole: ogni valore della FK deve comparire come chiave nella relazione referenziata. Oltre ai vincoli di schema ci sono le **business rules** (per esempio "ogni titolare di mutuo è titolare di c/c"). Lo **stato di una BD** è l'insieme delle istanze che soddisfano tutti i vincoli, locali e globali.
 
 **Esempio** (RICOVERI(PAZ, Inizio, Fine, Reparto)): {PAZ,Inizio,Fine} è superchiave; {PAZ,Inizio} è chiave candidata, ed è minimale perché né PAZ né Inizio da soli bastano (un paziente può essere ricoverato più volte e in una data possono iniziare molti ricoveri).
 
@@ -88,4 +88,4 @@ Questo file non ha esercizi propri: gli appelli e i fogli del Moodle non conteng
 - Motivare perché il NULL è meglio di un valore fittizio.
 
 ## Dubbi
-- [DA VERIFICARE] "crescita quadratica N·M" delle interfacce (nelle note scritto con ⍴ al posto di ×): solo concetto, non formula d'esame.
+- [DA VERIFICARE] "crescita quadratica N·M" delle interfacce (nelle note scritto con ⍴ al posto di $\times$): solo concetto, non formula d'esame.
