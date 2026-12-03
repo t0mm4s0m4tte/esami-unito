@@ -18,7 +18,7 @@
 
 ## 1. Transazione
 
-Una **transazione** è un'unità di programma che porta la base di dati da uno stato coerente a un altro stato coerente. Comincia con `begin transaction`, esegue comandi DML e termina con `COMMIT WORK`, che esegue la verifica globale dei vincoli e rende le modifiche definitive (S1→S2), oppure con `ROLLBACK WORK`, che le annulla (S1→S1). Una SELECT non altera lo stato; INSERT, DELETE e UPDATE sì, e quindi richiedono il controllo di concorrenza.
+Una **transazione** è un'unità di programma che porta la base di dati da uno stato coerente a un altro stato coerente. Comincia con `begin transaction`, esegue comandi DML e termina con `COMMIT WORK`, che esegue la verifica globale dei vincoli e rende le modifiche definitive ($S1\to S2$), oppure con `ROLLBACK WORK`, che le annulla ($S1\to S1$). Una SELECT non altera lo stato; INSERT, DELETE e UPDATE sì, e quindi richiedono il controllo di concorrenza.
 
 Il motivo per cui il concetto serve si vede con un vincolo come "un nuovo cliente può esistere solo se titolare di un conto": inserire il CLIENTE fallisce senza il TITOLARE, e inserire il TITOLARE fallisce senza il CLIENTE (integrità referenziale). Con la **verifica differita** al COMMIT, le istruzioni intermedie possono violare temporaneamente i vincoli, purché alla fine lo stato sia coerente.
 
@@ -31,7 +31,7 @@ Le proprietà che il DBMS garantisce per le transazioni si riassumono nell'acron
 | Proprietà | Significato | Componente |
 |---|---|---|
 | **A**tomicità | tutto o niente | Gestore del ripristino |
-| **C**onsistenza | stato valido → stato valido; DBMS controlla i vincoli dichiarati, il progettista garantisce la correttezza logica | Gestore transazioni / Serializzatore |
+| **C**onsistenza | stato valido $\to$ stato valido; DBMS controlla i vincoli dichiarati, il progettista garantisce la correttezza logica | Gestore transazioni / Serializzatore |
 | **I**solamento | come se fosse l'unica transazione; risultati intermedi non visibili | Serializzatore |
 | **D**urabilità | effetti persistenti dopo commit anche con guasti | Gestore del buffer (con log) |
 
@@ -68,7 +68,7 @@ Letture concorrenti sono innocue, tutto il resto no, e la matrice di compatibili
 | LS | concede | nega |
 | LX | nega | nega |
 
-Un lock negato mette la transazione in **WAIT**, con coda **FIFO** (fairness, niente starvation). Un **upgrade** LS→LX è possibile solo se la transazione è l'unica con LS su X.
+Un lock negato mette la transazione in **WAIT**, con coda **FIFO** (fairness, niente starvation). Un **upgrade** $LS\to LX$ è possibile solo se la transazione è l'unica con LS su X.
 
 La regola che rende i lock sufficienti a garantire la correttezza è il **2PL (Two-Phase Locking)**:
 1. una fase di crescita in cui si acquisiscono solo lock (nessun unlock);
@@ -108,7 +108,7 @@ Dopo un crash si divide l'insieme delle transazioni in LA (attive, non terminate
 - **REDO(LC)**, con scansione **in avanti** (ordine cronologico): per ogni record si rilegge la pagina, si applica AS(X) nel buffer e si fa FORCE della pagina. È necessario perché le modifiche possono essere andate perse (politica *no flush*).
 - **UNDO(LA)**, con scansione **a ritroso**: si ripristina BS(X), garantendo l'atomicità.
 
-Le transazioni con `<abort>` si **ignorano**, perché UNDO e FORCE sono già stati fatti a runtime. Esempio: T1,T2 committate, T3 solo iniziata ⇒ REDO(T1,T2) in ordine, UNDO(T3).
+Le transazioni con `<abort>` si **ignorano**, perché UNDO e FORCE sono già stati fatti a runtime. Esempio: T1,T2 committate, T3 solo iniziata $\Rightarrow$ REDO(T1,T2) in ordine, UNDO(T3).
 
 Rifare il log dall'inizio sarebbe troppo lungo, quindi si usa il **checkpoint**, che riduce il tempo di recovery. Passi:
 1. sospendere le transazioni;
