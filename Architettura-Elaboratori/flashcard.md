@@ -301,7 +301,7 @@ D: Combinatorio vs sequenziale?
 R: Combinatorio: uscita funzione solo degli ingressi. Sequenziale: dipende anche da uno stato interno.
 
 D: Enuncia De Morgan.
-R: ¬(AB) = Ā + B̄; ¬(A+B) = Ā·B̄.
+R: $\overline{AB} = \overline{A} + \overline{B}$; $\overline{A+B} = \overline{A} \cdot \overline{B}$.
 
 D: Forme canoniche FND e FNC?
 R: FND = somma di prodotti (mintermini); FNC = prodotto di somme (maxtermini). Duali.
@@ -322,7 +322,7 @@ D: Half adder: formule? Perché non basta?
 R: Sum = a XOR b, Carry = a AND b. Manca il riporto in ingresso.
 
 D: Full adder: formule e realizzazione?
-R: Sum = a XOR b XOR CIn; COut = a·b + CIn·(a XOR b). Due half adder + un OR dei carry.
+R: $\text{Sum} = a \oplus b \oplus C_{in}$; $C_{out} = a \cdot b + C_{in} \cdot (a \oplus b)$. Due half adder + un OR dei carry.
 
 D: Che cos'è il ripple carry?
 R: Full adder in cascata: COut del bit i è CIn del bit i+1.
@@ -331,7 +331,7 @@ D: Ingressi/uscite e funzioni della ALU a 1 bit base?
 R: Ingressi a, b, CarryIn, Operation(2 bit); uscite Result, CarryOut. Mux a 4: 00 AND, 01 OR, 10 SUM, 11 LESS.
 
 D: Come si ottiene la sottrazione nella ALU?
-R: a - b = a + b̄ + 1: mux Binvert su b e CarryIn del bit 0 = 1; unica linea Bnegate.
+R: $a - b = a + \overline{b} + 1$: mux Binvert su b e CarryIn del bit 0 = 1; unica linea Bnegate.
 
 D: Come si ottiene il NOR nella ALU?
 R: NOR(a,b) = ā AND b̄: Ainvert=1, Bnegate=1, Operation=00.
@@ -363,7 +363,7 @@ R: No: nessun flag, va dedotto a mano.
 ## 06 - Reti sequenziali e memorie
 
 D: Latch SR con NOR: comportamento per le combinazioni di S,R?
-R: 00 hold; S=1,R=0 stato 1 (Q=1); S=0,R=1 stato 0; S=R=1 vietata (Q e Q̄ entrambi 0, stato imprevedibile al rilascio).
+R: 00 hold; $S=1, R=0$ stato 1 ($Q=1$); $S=0, R=1$ stato 0; $S=R=1$ vietata ($Q$ e $\overline{Q}$ entrambi 0, stato imprevedibile al rilascio).
 
 D: Perché serve il clock?
 R: S e R vengono da circuiti combinatori con transitori, che possono passare per S=R=1; il clock decide quando i dati entrano.
@@ -428,7 +428,7 @@ D: E sw x1,off(x2)?
 R: ALU calcola l'indirizzo; il dato di rs2 va alla memoria con MemWrite=1; nessuna scrittura di registro.
 
 D: Come lavora beq?
-R: ALU sottrae rs1-rs2; Zero=1 se uguali. Target = PC + (imm<<1). PCSrc = Branch AND Zero: se 1, PC <- target, altrimenti PC+4.
+R: ALU sottrae rs1-rs2; Zero=1 se uguali. $\text{Target} = \text{PC} + (\text{imm} \ll 1)$. $\text{PCSrc} = \text{Branch} \wedge \text{Zero}$: se 1, PC <- target, altrimenti PC+4.
 
 D: Perché l'immediato del branch viene shiftato di 1?
 R: L'offset conta mezze parole (multipli di 2): range -4096..+4094.
@@ -464,7 +464,7 @@ D: Quale codop riceve il controllo principale e quali valori ha?
 R: Bit 6:0: tipo R 0110011 (51), load 0000011 (3), store 0100011 (35), beq 1100011 (99).
 
 D: Se beq a PC=0x400010 ha imm (campo) = 8 e Zero=1, quanto vale il nuovo PC?
-R: Target = PC + (imm<<1) = 0x400010 + 16 = 0x400020. Se Zero=0: 0x400014.
+R: $\text{Target} = \text{PC} + (\text{imm} \ll 1) = \text{0x400010} + 16 = \text{0x400020}$. Se Zero=0: 0x400014.
 
 D: Che cos'è RISC-TO?
 R: Processore RISC-V semplificato a 8 bit (Lab 10): lb, sb, beq, add; 256 B mem. istruzioni, 256 B mem. dati, 8 registri x0..x7. Da completare: unità di controllo e register file. Può essere argomento dell'orale.
@@ -514,7 +514,7 @@ D: Banda di un bus sincrono: formula?
 R: Banda = frequenza x larghezza dati / cicli per trasferimento (formula generica, non nelle slide; DA VERIFICARE).
 
 D: Esempio: bus a 100 MHz, 32 bit di dato, 1 trasferimento per ciclo. Banda?
-R: 100x10^6 x 4 B = 400 MB/s. Con 1 wait state (2 cicli per trasferimento): 200 MB/s. [applicazione della formula generica]
+R: $100 \times 10^{6} \times 4\ \text{B} = 400\ \text{MB/s}$. Con 1 wait state (2 cicli per trasferimento): 200 MB/s. [applicazione della formula generica]
 
 ## 09 - Memoria e cache
 
@@ -525,7 +525,7 @@ D: Hit, miss, penalità di miss?
 R: Hit: parola già in cache. Miss: il blocco va caricato dalla memoria; il tempo extra è la penalità di miss.
 
 D: Formula della mappatura diretta?
-R: linea = (indirizzo del blocco) mod (numero di linee in cache).
+R: $\text{linea} = (\text{indirizzo del blocco}) \bmod (\text{numero di linee in cache})$.
 
 D: Scomposizione di un indirizzo in cache a mappatura diretta?
 R: [tag | indice | offset]: offset = log2(byte/blocco); indice = log2(n. linee); tag = resto. Con indirizzo a 32 bit, $2^n$ linee, blocco $2^m$ byte: tag = 32 - n - m.
