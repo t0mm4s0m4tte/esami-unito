@@ -89,7 +89,7 @@ Le slide introduttive del Moodle descrivono la **struttura della prova** (due es
 - Descrivere i livelli di macchina virtuale e il ruolo di compilatore/assemblatore/SO.
 - Spiegare il ciclo fetch-decode-execute e il ruolo di PC e IR.
 - Distinguere architettura/organizzazione; tempo di esecuzione/throughput.
-- Calcolare tempi/frequenze (es. frequenza = 1/periodo; tempo CPU con CPI) [formula dal libro].
+- Calcolare tempi/frequenze (es. frequenza $= 1/	ext{periodo}$; tempo CPU con CPI) [formula dal libro].
 
 ## Dubbi
 - Formula di prestazione e legge di Amdahl: non presenti nelle slide estratte; verificare se richieste.

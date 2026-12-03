@@ -20,13 +20,13 @@ I circuiti combinatori non ricordano nulla, ma un calcolatore deve conservare da
 
 ## Latch SR (porte NOR)
 Il latch SR si costruisce con due porte NOR collegate in retroazione. Ha ingressi S (set) e R (reset), uscite Q e Q̄ e due stati stabili, ed è così che "ricorda" un bit:
-- con S=R=0 mantiene lo stato (**hold**);
-- con S=1, R=0 va a **stato 1** (Q=1);
-- con S=0, R=1 va a **stato 0** (Q=0).
+- con $S=R=0$ mantiene lo stato (**hold**);
+- con $S=1, R=0$ va a **stato 1** ($Q=1$);
+- con $S=0, R=1$ va a **stato 0** ($Q=0$).
 
 Memorizza dunque l'ultimo tra S e R che è stato asserito.
 
-La combinazione **S=R=1 è vietata**: Q e Q̄ vanno entrambi a 0, e rilasciando insieme i due ingressi lo stato risultante è imprevedibile (oscillazione, anche nei transitori). Poiché in pratica S e R provengono da circuiti combinatori che hanno transitori, non si può garantire che non passino per quella combinazione, e per questo serve il **clock**.
+La combinazione **$S=R=1$ è vietata**: $Q$ e $\bar{Q}$ vanno entrambi a 0, e rilasciando insieme i due ingressi lo stato risultante è imprevedibile (oscillazione, anche nei transitori). Poiché in pratica S e R provengono da circuiti combinatori che hanno transitori, non si può garantire che non passino per quella combinazione, e per questo serve il **clock**.
 
 ## Clock
 Il clock è una serie di impulsi con larghezza e intermittenza specifiche. Il tempo di ciclo è l'intervallo tra fronti corrispondenti di due impulsi, e la frequenza è il suo inverso (500 MHz = 2 ns). Si parla di fronti di salita e di discesa. Per le unità: ms=$10^-3$ s, µs=$10^-6$, ns=$10^-9$; KHz=$10^3$, MHz=$10^6$, GHz=$10^9$ Hz.

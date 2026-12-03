@@ -35,16 +35,16 @@ D: Su quali tre fattori si può agire per ridurre il tempo di CPU?
 R: Meno istruzioni, meno cicli per istruzione (CPI), periodo di clock più breve.
 
 D: Un periodo di clock di 250 ps a che frequenza corrisponde?
-R: 1/250 ps = 4 GHz.
+R: $1/250\text{ ps} = 4$ GHz.
 
 D: Un programma ha $10^9$ istruzioni, CPI medio 1,5, clock 2 GHz. Tempo di CPU?
-R: $10^9$ x 1,5 / (2x10^9) = 0,75 s. [formula dal libro]
+R: $10^9 \times 1{,}5 / (2 \times 10^9) = 0{,}75$ s. [formula dal libro]
 
 D: Calcolo di speedup: macchina A esegue in 12 s, macchina B in 8 s. Di quanto B è più veloce?
-R: Speedup = 12/8 = 1,5 (B è 1,5 volte più veloce). [libro; la slide non lo tratta esplicitamente]
+R: Speedup $= 12/8 = 1{,}5$ (B è 1,5 volte più veloce). [libro; la slide non lo tratta esplicitamente]
 
 D: Legge di Amdahl: enunciato?
-R: Il miglioramento complessivo è limitato dalla frazione di tempo non migliorata: speedup = 1 / ((1-f) + f/s). [libro; non nelle slide, DA VERIFICARE se richiesta]
+R: Il miglioramento complessivo è limitato dalla frazione di tempo non migliorata: $speedup = 1 / ((1-f) + f/s)$. [libro; non nelle slide, DA VERIFICARE se richiesta]
 
 D: Perché dal 2002 si è passati ai multicore?
 R: Potenza assorbita, parallelismo implicito limitato e latenza della memoria hanno rallentato la crescita dei monoprocessori (~3,5%/anno).
@@ -246,12 +246,12 @@ D: Scrivi strlen in assembly (a0=stringa, risultato in a0).
 R: li t0,0 / sl: add t1,a0,t0 / lbu t2,0(t1) / beqz t2,se / addi t0,t0,1 / j sl / se: mv a0,t0 / ret
 
 D: Che cosa calcola l'hash djb2?
-R: hash = hash*33 + c, con valore iniziale 5381 (nel codice: slli t1,t0,5; add t0,t1,t0; add t0,t0,c).
+R: $hash = hash \cdot 33 + c$, con valore iniziale 5381 (nel codice: slli t1,t0,5; add t0,t1,t0; add t0,t0,c).
 
 D: MCD con sole sottrazioni: perché è una procedura foglia?
 R: Usa solo a0,a1 e non chiama altre procedure: niente sp, fp o registri s da salvare. 7 istruzioni (beq, bge, sub, j, sub, j, ret).
 
-D: In mcm = a*b/mcd(a,b) perché si salva ra? E il problema di s1 nella slide?
+D: In $mcm = a \cdot b / mcd(a,b)$ perché si salva ra? E il problema di s1 nella slide?
 R: `jal mcd` sovrascrive ra. La slide usa s1 senza salvarlo: per convenzione andrebbe salvato, o si usa un t* non toccato da mcd [osservazione negli appunti].
 
 ## 04 - Assembler, linker, loader

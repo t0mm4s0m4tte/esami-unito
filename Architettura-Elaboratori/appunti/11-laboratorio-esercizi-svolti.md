@@ -101,7 +101,7 @@ loop1: ble t0,zero,end1
        add t1,t2,t3 ; add t2,t3,zero ; add t3,t1,zero ; addi t0,t0,-1 ; j loop1
 end1:
 ```
-Istruzioni statiche: 9 (3 di setup + 6 del ciclo), 10 contando `li t0,N`. Eseguite per N=8: 3 + 8x6 + 1 = **52** (nella slide c'è anche `li t0,8` -> 53). [conteggio mio]. Idea di riduzione: ciclo con test in coda.
+Istruzioni statiche: 9 (3 di setup + 6 del ciclo), 10 contando `li t0,N`. Eseguite per $N=8$: $3 + 8\times6 + 1 =$ **52** (nella slide c'è anche `li t0,8` -> 53). [conteggio mio]. Idea di riduzione: ciclo con test in coda.
 
 **Es. 4 - somma dei primi N quadrati** (N in t0, risultato t1):
 ```
@@ -109,7 +109,7 @@ li t1,0 ; li t2,1
 loop: bgt t2,t0,end ; mul t3,t2,t2 ; add t1,t1,t3 ; addi t2,t2,1 ; j loop
 end:
 ```
-Eseguite per N=10: 2 + 10x5 + 1 = 53 [conteggio mio].
+Eseguite per $N=10$: $2 + 10\times5 + 1 = 53$ [conteggio mio].
 
 **Es. 5 - contauno** (slide pseudocodice: `M=1; R=0; i=32; do{R+=N&M; N>>=1; i--}while(i>0)`):
 ```
@@ -221,7 +221,7 @@ mcd_while: beq a0,a1,mcd_end
      mcd_end:   ret
 ```
 Ottimizzata: non usa sp/fp né registri s -> niente salvataggi (procedura foglia). Domande: istruzioni necessarie = 7 (beq, bge, sub, j, sub, j, ret); eseguite per a=24, b=30: **18** (misurate in RARS; per a=12, b=9 sono 14, e `mcm(12,9)` ne esegue 22).
-**MCM(a,b) = a*b / MCD(a,b)** (slide): 
+**$MCM(a,b) = a \cdot b / MCD(a,b)$** (slide): 
 ```
 mcm: addi sp,sp,-4 ; sw ra,0(sp)
      mul s1,a0,a1 ; jal ra,mcd ; div a0,s1,a0
