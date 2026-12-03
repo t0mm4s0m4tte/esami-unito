@@ -78,7 +78,7 @@ R: 1) Creare senso di urgenza; 2) Formare una coalizione guida; 3) Creare una vi
 
 ## 05 - Slide 2026/27 e Dinamiche dell'Innovazione
 
-D: Perché secondo Pironti la formula Technology x Value = 0 è fondamentale per i manager?
+D: Perché secondo Pironti la formula $	ext{Technology} 	imes 	ext{Value} = 0$ è fondamentale per i manager?
 R: Perché la sola introduzione di strumenti digitali senza trasformazione dell'organizzazione, dei processi e dei modelli di business non crea alcun valore economico.
 
 D: Quali sono le 5 condizioni che favoriscono la nascita dell'innovazione in impresa?
