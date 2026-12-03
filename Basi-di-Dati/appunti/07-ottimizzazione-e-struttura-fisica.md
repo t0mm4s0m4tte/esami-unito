@@ -31,11 +31,11 @@ Una query Q viene prima tradotta in un albero di parsificazione, poi passa per d
 L'idea guida dell'ottimizzazione logica, l'**euristica d'oro**, è ridurre presto il numero di tuple: si spingono le selezioni verso le foglie dell'albero, in modo che i join successivi lavorino su tabelle piccole. Questo è reso possibile dalle equivalenze algebriche viste nel file 02.
 
 **Algoritmo logico in 7 passi**
-1. **Decomporre gli AND**: σ_{p1∧p2} → σ_{p1}(σ_{p2}).
+1. **Decomporre gli AND**: $\sigma_{p_1 \land p_2} \to \sigma_{p_1}(\sigma_{p_2})$.
 2. **Spingere le selezioni** verso le foglie.
 3. **Spingere le proiezioni** verso le foglie (tuple più strette).
 4. **Ricombinare le selezioni** consecutive.
-5. **Riconoscere i join**: σ_Θ(r×s) → r ⋈_Θ s (il prodotto cartesiano è un "incubo").
+5. **Riconoscere i join**: $\sigma_\Theta (r \times s) \to r \bowtie_\Theta s$ (il prodotto cartesiano è un "incubo").
 6. **Ricombinare le proiezioni**.
 7. **Varianti associative** dei join: scegliere l'ordine che minimizza i risultati intermedi (join prima con la tabella più piccola/filtrata).
 
@@ -52,25 +52,25 @@ Da queste si ricava il **fattore di selettività $f_p^{*}$* di un predicato, cio
 | Predicato | f |
 |---|---|
 | A = v | 1 / VAL(A,r) |
-| A ≤ v | (v − MIN) / (MAX − MIN) |
-| p1 ∧ p2 | f1 · f2 |
-| ¬p | 1 − $f_p$ |
-| p1 ∨ p2 | 1 − (1−f1)(1−f2) |
+| $A \le v$ | (v − MIN) / (MAX − MIN) |
+| $p_1 \land p_2$ | f1 · f2 |
+| $\lnot p$ | 1 − $f_p$ |
+| $p_1 \lor p_2$ | 1 − (1−f1)(1−f2) |
 
-Per i **join**, con vincolo FK→PK la cardinalità è quella del lato FK: \|r⋈s\| = CARD del lato FK (es. CARD(RICOVERI)). Nel caso generale di equi-join A=B: \|r ⋈ s\| ≈ min(1/VAL(A,r), 1/VAL(B,s)) · CARD(r) · CARD(s). Dopo una selezione, il numero di valori distinti si aggiorna come VAL_nuovo = min{VAL_vecchio, CARD_risultato}.
+Per i **join**, con vincolo $FK\to PK$ la cardinalità è quella del lato FK: \|$r \bowtie s$\| = CARD del lato FK (es. CARD(RICOVERI)). Nel caso generale di equi-join A=B: \|$r \bowtie s$\| $\approx$ min(1/VAL(A,r), 1/VAL(B,s)) · CARD(r) · CARD(s). Dopo una selezione, il numero di valori distinti si aggiorna come VAL_nuovo = min{VAL_vecchio, CARD_risultato}.
 
-**Caso di studio** che mostra quanto contino i passi: Pazienti $10^{5}$ tuple, VAL(Residenza)=100 → f=1/100; Ricoveri $10^{5}$, VAL(Inizio)=10 → f=1/10; Medici $10^{2}$, con selezione su chiave MATR → 1 tupla.
+**Caso di studio** che mostra quanto contino i passi: Pazienti $10^{5}$ tuple, VAL(Residenza)=100 $\to f=1/100$; Ricoveri $10^{5}$, VAL(Inizio)=10 $\to f=1/10$; Medici $10^{2}$, con selezione su chiave $\mathrm{MATR} \to 1$ tupla.
 | Piano | Massa tuple | Motivo |
 |---|---|---|
-| Non ottimizzato (join su tabelle intere) | $10^{10}$ | prodotto $10^{5}$×$10^{5}$ |
-| Selezioni spinte (passi 1-6) | $10^{7}$ | $10^{3}$ pazienti × $10^{4}$ ricoveri |
+| Non ottimizzato (join su tabelle intere) | $10^{10}$ | prodotto $10^{5}$$\times$$10^{5}$ |
+| Selezioni spinte (passi 1-6) | $10^{7}$ | $10^{3}$ pazienti $\times$ $10^{4}$ ricoveri |
 | + associatività (Medici per primi) | $10^{6}$ | tabella con una sola tupla |
 
-Il miglioramento complessivo è di circa 10.000×.
+Il miglioramento complessivo è di circa $10.000\times$.
 
 ## 4. Organizzazione fisica
 
-La **pagina** (= blocco, 4-8 KB; i blocchi fisici sono 512 B-4 KB) è l'unità di trasferimento fra disco e memoria. Se è troppo piccola si fanno più I/O, se troppo grande si crea inefficienza nel buffer. Ogni pagina contiene un **PID**, un **array degli offset** (in testa), lo stack dei record e un bit di parità. Il gestore del buffer carica le pagine richieste (disco → cache periferica → RAM) e restituisce l'indirizzo in memoria.
+La **pagina** (= blocco, 4-8 KB; i blocchi fisici sono 512 B-4 KB) è l'unità di trasferimento fra disco e memoria. Se è troppo piccola si fanno più I/O, se troppo grande si crea inefficienza nel buffer. Ogni pagina contiene un **PID**, un **array degli offset** (in testa), lo stack dei record e un bit di parità. Il gestore del buffer carica le pagine richieste (disco $\to$ cache periferica $\to \mathrm{RAM}$) e restituisce l'indirizzo in memoria.
 
 Il record è indirizzato da un **RID = [PID, i]**, dove i è l'indice nell'array degli offset. Questa indirezione permette di compattare o riordinare i record dentro la pagina senza cambiare l'indirizzo visto dall'esterno: è la base dell'**indipendenza fisica**.
 
@@ -91,10 +91,10 @@ L'indice più usato è il B+ albero. Rispetto al B-albero le chiavi dei nodi int
 
 L'efficienza è logaritmica: con m=100 e altezza 3 si indicizzano $10^{6}$ chiavi; con riempimento al 70% bastano comunque 3-4 accessi a pagina.
 
-Indicizzare tutto non conviene, perché ogni indice appesantisce INSERT/UPDATE/DELETE ("più indici ≠ più velocità"). Le **8 euristiche di progettazione fisica** codificano il buon senso:
+Indicizzare tutto non conviene, perché ogni indice appesantisce INSERT/UPDATE/DELETE ("più indici $\neq$ più velocità"). Le **8 euristiche di progettazione fisica** codificano il buon senso:
 1. No indici su tabelle piccole (~10 pagine, già in RAM).
 2. No su attributi volatili (es. saldo).
-3. Solo se **fs < 20%**, fs = pagine restituite da σ_{k=c}(T) / pagine totali di T.
+3. Solo se **fs < 20%**, fs = pagine restituite da $\sigma_{k=c}$(T) / pagine totali di T.
 4. Evitare chiavi sbilanciate.
 5. Max 4-5 indici per relazione corposa.
 6. Privilegiare chiavi primarie/esterne (join).
@@ -103,7 +103,7 @@ Indicizzare tutto non conviene, perché ogni indice appesantisce INSERT/UPDATE/D
 
 ## 6. Ottimizzatore fisico
 
-Per le selezioni congiuntive σ_{p1∧p2∧…} ci sono due strategie:
+Per le selezioni congiuntive $\sigma_{p_1 \land p_2 \land …}$ ci sono due strategie:
 - fare l'**intersezione dei RID** restituiti dagli indici disponibili, in RAM;
 - usare l'indice **più selettivo** (min f) e verificare gli altri predicati sulle tuple caricate.
 
@@ -121,6 +121,6 @@ Sei esercizi (cinque appelli più la simulazione) applicano il §2 e il §3 e so
 - Scegliere indici motivando con le 8 euristiche; selezione multipla via RID-intersezione vs indice più selettivo.
 
 ## Dubbi
-- [DA VERIFICARE] Esponenti del caso di studio: nelle note sono appiattiti ("1010", "107", "106"); li ho ricostruiti come 10¹⁰, 10⁷, 10⁶ (coerenti col miglioramento di 10.000×).
+- [DA VERIFICARE] Esponenti del caso di studio: nelle note sono appiattiti ("1010", "107", "106"); li ho ricostruiti come 10¹⁰, 10⁷, 10⁶ (coerenti col miglioramento di $10.000\times$).
 - [DA VERIFICARE] Nelle note la formula del NOT è scritta "1 − f_{p2}" (probabile refuso per 1 − f_p).
 - Stima di join "min(1/VAL(A,r), 1/VAL(B,s))·CARD(r)·CARD(s)" (come nelle note): confrontare con la formula esatta delle slide.
