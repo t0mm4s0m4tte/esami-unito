@@ -72,7 +72,7 @@ L'idea è sfruttare l'ordinamento: si confronta l'elemento cercato con quello ce
 3. altrimenti, se arr[middle] < el, su arr[middle+1..dx];
 4. altrimenti si restituisce middle.
 
-Se la porzione si svuota si restituisce -1. Esempio svolto su A B C E G H I M cercando H: middle=3 (E<H) -> sn=4; middle=(4+7)/2=5 -> trovato.
+Se la porzione si svuota si restituisce -1. Esempio svolto su A B C E G H I M cercando H: $middle=3$ ($E<H$) $	o sn=4$; $middle=(4+7)/2=5$ $	o$ trovato.
 
 Implementazione (ricostruita dallo pseudocodice, l'esercizio era "implementare tu"):
 ```c

@@ -88,7 +88,7 @@ Esiste una variante in cui `top` è invece la cella in cima alla parte occupata 
 La coda è l'opposto della pila: si serve prima chi è arrivato per primo. Le operazioni sono enqueue (in fondo, alla tail), dequeue (dalla testa, head), empty, full, peek e init. Le applicazioni tipiche sono il buffer produttore-consumatore, lo scheduling della CPU (processi ready) e la **visita in ampiezza** (BFS) degli alberi.
 
 ### Array circolare
-Con un array semplice, togliendo dalla testa si libererebbero celle all'inizio che non si potrebbero più riusare. Per non sprecarle si "torna all'inizio" con il modulo: `succ(i) = (i+1) % MAX`. I campi sono `dato[MAX]`, `head` (da dove si toglie), `tail` (dove si aggiunge) e `num`, il numero di elementi presenti.
+Con un array semplice, togliendo dalla testa si libererebbero celle all'inizio che non si potrebbero più riusare. Per non sprecarle si "torna all'inizio" con il modulo: $succ(i) = (i+1) mod MAX$. I campi sono `dato[MAX]`, `head` (da dove si toglie), `tail` (dove si aggiunge) e `num`, il numero di elementi presenti.
 ```c
 #define MAX 5
 #define NOVALUE -10000

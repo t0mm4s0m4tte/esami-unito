@@ -64,7 +64,7 @@ D: Scrivi la ricerca binaria su array ordinato crescente.
 R: sn=0, dx=n-1; while(sn<=dx){ middle=(sn+dx)/2; if(el<arr[middle]) dx=middle-1; else if(arr[middle]<el) sn=middle+1; else return middle; } return -1;
 
 D: Ricerca binaria su A B C E G H I M cercando H: quali middle si visitano?
-R: middle=3 (E<H, sn=4), poi middle=(4+7)/2=5: trovato H.
+R: $middle=3$ ($E<H$, $sn=4$), poi $middle=(4+7)/2=5$: trovato H.
 
 D: Perché la ricerca binaria termina?
 R: La porzione [sn..dx] si restringe strettamente a ogni iterazione.
@@ -220,7 +220,7 @@ D: Interfaccia e ordine della queue.
 R: init, enqueue (in fondo, tail), dequeue (dalla testa, head), empty, full, peek. FIFO. Usi: buffer produttore-consumatore, scheduling CPU, BFS.
 
 D: Perché serve un array circolare e come si calcola il successore?
-R: Per riusare le celle liberate in testa: succ(i) = (i+1) % MAX.
+R: Per riusare le celle liberate in testa: $succ(i) = (i+1) mod MAX$.
 
 D: Perché la queue circolare ha il campo num?
 R: Con head == tail piena e vuota sarebbero ambigue; num conta gli elementi (empty: num==0, full: num==MAX).
