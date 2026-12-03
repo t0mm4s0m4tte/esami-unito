@@ -16,7 +16,7 @@ Appello: **2027-02-01**. Appunti condensati dal doc Drive "Basi di Dati - Appunt
 | [09-esercizi-ed-esami-svolti.md](09-esercizi-ed-esami-svolti.md) | Temi 2025-26 (9 appelli), simulazione, tema 2023, fogli di algebra/calcolo/SQL/normalizzazione/E-R, progetto di laboratorio | Moodle |
 
 ## Ordine di ripasso consigliato
-Si parte da 01 e 02, che fissano modello relazionale e algebra, poi si passa a 03 perché SQL è sempre in esame. Segue 05: la normalizzazione è fatta di esercizi meccanici e ha un'alta resa. Si chiude con 04, 06, 07 e infine 08, che riassume tutto in checklist e formulario. In sintesi: 01 → 02 → 03 → 05 → 04 → 06 → 07 → 08.
+Si parte da 01 e 02, che fissano modello relazionale e algebra, poi si passa a 03 perché SQL è sempre in esame. Segue 05: la normalizzazione è fatta di esercizi meccanici e ha un'alta resa. Si chiude con 04, 06, 07 e infine 08, che riassume tutto in checklist e formulario. In sintesi: $01 \to 02 \to 03 \to 05 \to 04 \to 06 \to 07 \to 08$.
 
 ## Note sulle fonti
 La fonte primaria è il doc "Basi di Dati - Appunti" (id 19dfwWGpXtrzWSpLGfzO-hx24z0WlOoYR3H522FJPnLU), generato a partire dalle slide. Le slide originali stanno in "Slide Decks - Teoria/Lab" e ne sono stati letti solo gli estratti iniziali di alcune (Lez. 10-14, per cross-check). Il doc "Argomenti dei Corsi - II Anno" non include Basi di Dati, quindi il programma ufficiale non è verificato. Gli esempi di query e algoritmi sono ricalcolati sui dati delle note quando indicato come "calcolati".
