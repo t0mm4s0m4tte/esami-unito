@@ -31,14 +31,14 @@ Per confrontare gli algoritmi si usano cinque criteri:
 - **waiting**: somma dei tempi passati nella ready queue, da minimizzare;
 - **response**: dalla sottomissione alla prima risposta, da minimizzare.
 
-Due relazioni tornano utili negli esercizi: `turnaround = completion - arrival` e `waiting = turnaround - burst` (senza I/O).
+Due relazioni tornano utili negli esercizi: $turnaround = completion - arrival$ e $waiting = turnaround - burst$ (senza I/O).
 
 ## Algoritmi
 **FCFS** è la coda FIFO, nonpreemptive. È semplice ma soffre del *convoy effect*: un processo CPU-bound davanti a tanti I/O-bound li fa aspettare tutti, e il waiting medio dipende molto dall'ordine di arrivo. Esempio della fonte: P1=24, P2=3, P3=3 (arrivo 0). Con ordine P1,P2,P3 i waiting sono 0,24,27 e la media è **17 ms**; con ordine P2,P3,P1 sono 0,3,6 e la media è **3 ms**.
 
 **SJF** sceglie il processo con il prossimo CPU burst più breve ed è **ottimo** per il waiting medio. Il problema è che la durata del burst non è nota e va stimata con una **media esponenziale**: [INT] `tau_{n+1} = alpha*t_n + (1-alpha)*tau_n`. La versione preemptive è **SRTF** (Shortest-Remaining-Time-First).
 
-Lo scheduling a **Priority** assegna la CPU al processo più prioritario (un numero minore indica priorità maggiore) ed è preemptive o no. SJF ne è un caso particolare (priorità = 1/burst previsto). Il difetto è la **starvation**, risolta con l'**aging**: la priorità cresce con il tempo di attesa.
+Lo scheduling a **Priority** assegna la CPU al processo più prioritario (un numero minore indica priorità maggiore) ed è preemptive o no. SJF ne è un caso particolare (priorità $= 1/\text{burst previsto}$). Il difetto è la **starvation**, risolta con l'**aging**: la priorità cresce con il tempo di attesa.
 
 **Round Robin** assegna a ciascun processo un time quantum q (10-100 ms) e, scaduto il tempo, lo mette a fine coda con preemption. Se q è molto grande degenera in FCFS; se è molto piccolo si hanno troppi context switch. Una regola pratica è scegliere q tale che circa l'80% dei burst sia più corto di q. Il turnaround medio è peggiore di SJF ma la **response** è migliore, ideale per il time-sharing.
 
@@ -67,7 +67,7 @@ Processi (arrivo, burst): P1(0,7) P2(2,4) P3(4,1) P4(5,4).
 | SJF nonpreemptive | P1 0-7, P3 7-8, P2 8-12, P4 12-16 | 0,6,3,7 | 4.00 |
 | SRTF | P1 0-2, P2 2-4, P3 4-5, P2 5-7, P4 7-11, P1 11-16 | 9,1,0,2 | 3.00 |
 | RR q=3 | P1 0-3, P2 3-6, P1 6-9, P3 9-10, P4 10-13, P2 13-14, P1 14-15, P4 15-16 | 8,8,5,7 | 7.00 |
-(RR: convenzione = i nuovi arrivi entrano in coda *prima* del processo appena preempted.) Waiting = completion - arrival - burst.
+(RR: convenzione = i nuovi arrivi entrano in coda *prima* del processo appena preempted.) $Waiting = completion - arrival - burst$.
 
 ## Esercizi svolti collegati
 

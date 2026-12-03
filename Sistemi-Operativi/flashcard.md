@@ -88,7 +88,7 @@ D: Shared memory vs message passing.
 R: Shared memory: piu veloce (dopo il setup niente syscall per scambiare dati), sincronizzazione esplicita a carico del programmatore, stessa macchina. Message passing: piu lento (kernel a ogni messaggio), sincronizzazione implicita (rendezvous), funziona anche in ambiente distribuito.
 
 D: Buffer circolare del produttore-consumatore: quando e pieno e quando vuoto?
-R: Indici `in` (primo posto libero) e `out` (primo posto pieno). Vuoto: in == out. Pieno: (in+1) % BUFFER_SIZE == out (si spreca uno slot).
+R: Indici `in` (primo posto libero) e `out` (primo posto pieno). Vuoto: in == out. Pieno: $(in+1) \bmod BUFFER\_SIZE = out$ (si spreca uno slot).
 
 D: Come si crea memoria condivisa POSIX?
 R: `shm_open()` crea l'oggetto e ritorna un fd; `ftruncate()` ne fissa la dimensione; `mmap()` ottiene un puntatore locale.
@@ -121,10 +121,10 @@ D: Legge di Amdahl.
 R: speedup <= 1/(S + (1-S)/N), con S frazione seriale e N core. Per N -> inf, speedup -> 1/S.
 
 D: Esercizio: S=0.25, N=2. Speedup e limite?
-R: 1/(0.25 + 0.75/2) = 1/0.625 = 1.6. Limite con N infinito: 1/0.25 = 4.
+R: $1/(0{,}25 + 0{,}75/2) = 1/0{,}625 = 1{,}6$. Limite con $N$ infinito: $1/0{,}25 = 4$.
 
 D: Esercizio [INT]: S=0.1, N=4.
-R: 1/(0.1 + 0.9/4) = 1/0.325 = 3.08 circa.
+R: $1/(0{,}1 + 0{,}9/4) = 1/0{,}325 \approx 3{,}08$.
 
 D: Modelli di thread: many-to-one, one-to-one, many-to-many, two-level.
 R: Many-to-one: molti user su 1 kernel; syscall bloccante blocca tutto, niente multicore (Green Threads). One-to-one: piu concorrenza e parallelismo, ma overhead e limite al numero di thread (Windows, Linux). Many-to-many: m user su n<=m kernel, compromesso. Two-level: many-to-many piu possibilita di legare un thread utente a un kernel thread (IRIX, HP-UX, Tru64, Solaris vecchio).
@@ -156,16 +156,16 @@ D: Preemptive vs nonpreemptive: quando avvengono le decisioni di scheduling?
 R: Casi: (1) running->waiting, (2) running->ready, (3) waiting->ready, (4) terminazione. Nonpreemptive: solo nei casi 1 e 4. Preemptive: in tutti e 4, con rischio di inconsistenza su dati condivisi e nel kernel.
 
 D: Criteri di valutazione dello scheduling e relazioni utili.
-R: CPU utilization e throughput (da massimizzare); turnaround, waiting, response (da minimizzare). turnaround = completion - arrival; waiting = turnaround - burst (senza I/O).
+R: CPU utilization e throughput (da massimizzare); turnaround, waiting, response (da minimizzare). $turnaround = completion - arrival$; $waiting = turnaround - burst$ (senza I/O).
 
 D: FCFS: pregi, difetti, esempio.
 R: Coda FIFO nonpreemptive; semplice ma convoy effect. P1=24, P2=3, P3=3: ordine P1,P2,P3 waiting 0,24,27 media 17 ms; ordine P2,P3,P1 waiting 0,3,6 media 3 ms.
 
 D: SJF: proprieta e problema?
-R: Sceglie il prossimo CPU burst piu breve; e ottimo per il waiting medio. Il burst non e noto: si stima con media esponenziale tau(n+1) = alpha*t(n) + (1-alpha)*tau(n) [INT]. Versione preemptive: SRTF.
+R: Sceglie il prossimo CPU burst piu breve; e ottimo per il waiting medio. Il burst non e noto: si stima con media esponenziale $\tau_{n+1} = \alpha t_n + (1-\alpha)\tau_n$ [INT]. Versione preemptive: SRTF.
 
 D: Priority scheduling: problema e rimedio?
-R: Starvation dei processi a bassa priorita; rimedio: aging (la priorita cresce con l'attesa). SJF e un caso particolare (priorita = 1/burst previsto).
+R: Starvation dei processi a bassa priorita; rimedio: aging (la priorita cresce con l'attesa). SJF e un caso particolare (priorita $= 1/\text{burst previsto}$).
 
 D: Round Robin: effetto del quantum q.
 R: q molto grande degenera in FCFS; q molto piccolo causa troppi context switch. Regola pratica: ~80% dei burst piu corti di q. Turnaround peggiore di SJF ma response migliore (time-sharing).
@@ -280,10 +280,10 @@ D: Evitamento con istanze singole?
 R: Grafo con claim edge (arco di pretesa tratteggiato): si concede una richiesta solo se la conversione in arco di assegnazione non crea ciclo. [DA VERIFICARE se esce all'esame]
 
 D: Algoritmo del Banchiere: strutture e Safety.
-R: Available[m], Max[n][m], Allocation[n][m], Need = Max - Allocation. Safety: Work=Available, Finish[i]=false; trova i con Finish[i]=false e Need_i <= Work; Work += Allocation_i, Finish[i]=true; ripeti. Sicuro se alla fine tutti Finish true.
+R: Available[m], Max[n][m], Allocation[n][m], $Need = Max - Allocation$. Safety: Work=Available, Finish[i]=false; trova i con Finish[i]=false e $Need_i \le Work$; Work += Allocation_i, Finish[i]=true; ripeti. Sicuro se alla fine tutti Finish true.
 
 D: Banchiere: algoritmo Resource-Request.
-R: Controlla Request_i <= Need_i e Request_i <= Available; simula (Available -= Request, Allocation_i += Request, Need_i -= Request); se lo stato risultante e sicuro concede, altrimenti Pi attende.
+R: Controlla $Request_i \le Need_i$ e $Request_i \le Available$; simula (Available -= Request, Allocation_i += Request, Need_i -= Request); se lo stato risultante e sicuro concede, altrimenti Pi attende.
 
 D: Esercizio: A=10,B=5,C=7; Available (3,3,2); Alloc/Max: P0 010/753, P1 200/322, P2 302/902, P3 211/222, P4 002/433. Need e sequenza sicura?
 R: Need: P0 743, P1 122, P2 600, P3 011, P4 431. Sequenza sicura <P1,P3,P4,P2,P0>; Work: 332 -> 532 -> 743 -> 745 -> 1047 -> 1057.
@@ -312,7 +312,7 @@ R: Falso: non sicuro significa che un deadlock e possibile, non certo.
 ## 06 - Memoria
 
 D: Come funzionano base e limit register?
-R: Indirizzo logico valido se 0 <= addr < limit; fisico = base + addr; violazione genera un trap al SO.
+R: Indirizzo logico valido se $0 \le addr < limit$; $fisico = base + addr$; violazione genera un trap al SO.
 
 D: Address binding: i tre momenti.
 R: Compile time (codice assoluto), load time (codice rilocabile, loader), execution time (il piu flessibile, serve hardware dedicato, il processo puo essere spostato mentre gira). L'hardware e la MMU (con registro di rilocazione nello schema semplice).
@@ -321,22 +321,22 @@ D: First-fit, best-fit, worst-fit.
 R: First: primo buco sufficiente. Best: il piu piccolo sufficiente (scansione completa). Worst: il piu grande. First e best-fit migliori di worst in velocita e utilizzo.
 
 D: Frammentazione esterna vs interna; regola del 50%; compattazione.
-R: Esterna: spazio libero totale sufficiente ma non contiguo. Interna: blocco allocato maggiore della richiesta. Regola del 50%: per N blocchi allocati se ne perdono circa 0.5N (fino a 1/3 della memoria). Compattazione: rimedio costoso che richiede rilocazione dinamica a execution time.
+R: Esterna: spazio libero totale sufficiente ma non contiguo. Interna: blocco allocato maggiore della richiesta. Regola del 50%: per N blocchi allocati se ne perdono circa $0{,}5N$ (fino a $1/3$ della memoria). Compattazione: rimedio costoso che richiede rilocazione dinamica a execution time.
 
 D: Traduzione con segmentazione.
-R: Indirizzo <s, offset>; segment table con base e limit; STBR (indirizzo tabella) e STLR (numero di segmenti): controllo s < STLR e offset < limit; fisico = base + offset. Bit di validita e permessi r/w/x, segmenti condivisibili; resta la frammentazione esterna.
+R: Indirizzo <s, offset>; segment table con base e limit; STBR (indirizzo tabella) e STLR (numero di segmenti): controllo s < STLR e offset < limit; $fisico = base + offset$. Bit di validita e permessi r/w/x, segmenti condivisibili; resta la frammentazione esterna.
 
 D: Paging: schema e frammentazione.
-R: Pagine logiche e frame fisici della stessa dimensione (potenza di 2), allocazione non contigua. Indirizzo (p,d): p indice nella page table (da cui il frame), d offset; fisico = frame*size + d. Elimina la frammentazione esterna, resta l'interna (ultima pagina). Pagine piccole = meno frammentazione ma tabella piu grande.
+R: Pagine logiche e frame fisici della stessa dimensione (potenza di 2), allocazione non contigua. Indirizzo (p,d): p indice nella page table (da cui il frame), d offset; $fisico = frame \cdot size + d$. Elimina la frammentazione esterna, resta l'interna (ultima pagina). Pagine piccole = meno frammentazione ma tabella piu grande.
 
 D: Esercizio: processo di 72.766 B, pagina da 2.048 B. Pagine e frammentazione interna?
 R: 35 pagine piene piu 1.086 B: 36 pagine. Frammentazione interna = 2.048 - 1.086 = 962 B.
 
 D: Esercizio: indirizzi a 32 bit, pagine da 4 KB, voce da 4 B. Dimensione della page table?
-R: Offset 12 bit, p 20 bit: $2^{20}$ pagine x 4 B = 4 MB per processo.
+R: Offset 12 bit, p 20 bit: $2^{20}$ pagine $\times$ 4 B = 4 MB per processo.
 
 D: Cos'e il TLB e formula dell'EAT.
-R: Cache associativa pagina->frame: hit evita l'accesso alla page table, miss richiede l'accesso e aggiorna il TLB. Con memoria a 100 ns e hit ratio a: EAT = a*100 + (1-a)*200 (a=80%: 120 ns; a=99%: 101 ns). [INT] Se il TLB ha costo non nullo, si somma il tempo di ricerca.
+R: Cache associativa pagina->frame: hit evita l'accesso alla page table, miss richiede l'accesso e aggiorna il TLB. Con memoria a 100 ns e hit ratio a: $EAT = a \cdot 100 + (1-a) \cdot 200$ ($a=80\%$: 120 ns; $a=99\%$: 101 ns). [INT] Se il TLB ha costo non nullo, si somma il tempo di ricerca.
 
 D: Come funziona la protezione nel paging? Cosa e il codice reentrant?
 R: Bit valid/invalid (trap), pagine read-only o execute-only. Il codice reentrant (read-only) si condivide mappando lo stesso frame in piu tabelle; i dati restano privati.
@@ -354,7 +354,7 @@ D: IA-32, PAE e x86-64 a confronto.
 R: IA-32: segmentazione (GDT/LDT) -> indirizzo lineare a 32 bit -> paging a 2 livelli (4 KB o 4 MB). PAE: paging a 3 livelli, fisici a 36 bit (64 GB). x86-64: 48 bit virtuali effettivi, paging a 4 livelli, pagine 4 KB/2 MB/1 GB, fisici fino a 52 bit.
 
 D: Demand paging e page fault.
-R: Demand paging (lazy): la pagina e caricata solo al primo riferimento. Page fault: riferimento a pagina non in memoria; se non ci sono frame liberi si fa page replacement scegliendo una vittima. [DA VERIFICARE] Gli appunti non coprono i passi della gestione del page fault, copy-on-write, EAT = (1-p)*ma + p*tempo_fault, slab/buddy.
+R: Demand paging (lazy): la pagina e caricata solo al primo riferimento. Page fault: riferimento a pagina non in memoria; se non ci sono frame liberi si fa page replacement scegliendo una vittima. [DA VERIFICARE] Gli appunti non coprono i passi della gestione del page fault, copy-on-write, $EAT = (1-p)\cdot ma + p\cdot t_{fault}$, slab/buddy.
 
 D: Stringa 7,0,1,2,0,3,0,4,2,3,0,3,0,3,2,1,2,0,1,7,0,1 con 3 frame: fault FIFO, LRU, OPT?
 R: FIFO 15, LRU 12, OPT 9.
@@ -439,7 +439,7 @@ R: Falso: SCAN non ha starvation (attesa non uniforme); SSTF si.
 ## 08 - File system e sicurezza
 
 D: Modello di protezione Unix e notazione ottale.
-R: 3 classi (owner, group, others) x 3 permessi (r=4, w=2, x=1). `chmod 761 game`: owner rwx (7), gruppo rw- (6), altri --x (1). Primo carattere di ls -l: `-` file, `d` directory, `p` FIFO. Comandi: chmod, chgrp, chown.
+R: 3 classi (owner, group, others) x 3 permessi ($r=4$, $w=2$, $x=1$). `chmod 761 game`: owner rwx (7), gruppo rw- (6), altri --x (1). Primo carattere di ls -l: `-` file, `d` directory, `p` FIFO. Comandi: chmod, chgrp, chown.
 
 D: Converti rwxr-x--x in ottale e chmod 640 in simbolico.
 R: rwxr-x--x = 751; chmod 640 = rw-r-----.
@@ -448,16 +448,16 @@ D: Limite del modello Unix rispetto alle ACL di Windows?
 R: Poco flessibile: niente deny esplicito per un singolo utente di un gruppo. Le ACL di Windows hanno colonne Allow e Deny e permessi granulari. (La mancanza di svantaggi delle ACL e un limite della fonte.)
 
 D: Confronta allocazione contigua, collegata (FAT), indicizzata.
-R: Contigua: directory = inizio + lunghezza, accesso casuale ottimo (fisico = start + LA/512), frammentazione esterna. Collegata: puntatore al primo blocco, accesso casuale scadente (percorre la lista), niente frammentazione esterna, un puntatore per blocco, puntatore perso = coda del file persa. Indicizzata: puntatore al blocco indice, accesso casuale buono (2 letture), niente frammentazione esterna, un blocco indice per file.
+R: Contigua: directory = inizio + lunghezza, accesso casuale ottimo ($fisico = start + LA/512$), frammentazione esterna. Collegata: puntatore al primo blocco, accesso casuale scadente (percorre la lista), niente frammentazione esterna, un puntatore per blocco, puntatore perso = coda del file persa. Indicizzata: puntatore al blocco indice, accesso casuale buono (2 letture), niente frammentazione esterna, un blocco indice per file.
 
 D: Cos'e un extent e come funziona la FAT?
 R: Extent: blocco contiguo di dischi; il file e una sequenza di extent. FAT: i puntatori stanno in una tabella centralizzata a inizio volume (una voce per blocco), in cache in RAM; fine file = -1. Piu veloce della lista collegata pura.
 
 D: Indicizzata con file grandi: come si gestisce?
-R: Blocchi indice collegati (Q1 = LA/(512*511)) oppure indice a piu livelli (Q1 = LA/(512*512)), con blocchi da 512 B.
+R: Blocchi indice collegati ($Q_1 = LA/(512 \cdot 511)$) oppure indice a piu livelli ($Q_1 = LA/(512 \cdot 512)$), con blocchi da 512 B.
 
 D: Inode UFS e dimensione massima del file [INT].
-R: Puntatori diretti (file piccoli), indiretto singolo, doppio, triplo. Massimo = n_dirette*B + (B/p)*B + (B/p)^2*B + (B/p)^3*B, con B dimensione del blocco e p del puntatore.
+R: Puntatori diretti (file piccoli), indiretto singolo, doppio, triplo. Massimo $= n_{dirette} B + (B/p) B + (B/p)^2 B + (B/p)^3 B$, con $B$ dimensione del blocco e $p$ del puntatore.
 
 D: Quale metodo di allocazione per quale uso?
 R: Contigua/extent: alte prestazioni (video editing, DB). Collegata/FAT: sistemi semplici. Indicizzata/UFS: uso generale.
@@ -483,8 +483,8 @@ R: DoS che invia molti SYN senza l'ACK finale dell'handshake TCP, lasciando conn
 D: Crittografia simmetrica vs asimmetrica.
 R: Simmetrica: stessa chiave (DES insicuro, 3DES, AES, RC4); veloce ma problema di distribuzione della chiave. Asimmetrica: coppia pubblica/privata (RSA, basato sulla difficolta di fattorizzare); si usa per scambiare chiavi simmetriche.
 
-D: Esercizio RSA: p=7, q=13, ke=5, kd=29, m=69.
-R: N=91, (p-1)(q-1)=72, 5*29=145=2*72+1. Cifratura: $69^5$ mod 91 = 62. Decifratura: $62^{29}$ mod 91 = 69.
+D: Esercizio RSA: $p=7$, $q=13$, $k_e=5$, $k_d=29$, $m=69$.
+R: $N=91$, $(p-1)(q-1)=72$, $5\cdot29=145=2\cdot72+1$. Cifratura: $69^5 \bmod 91 = 62$. Decifratura: $62^{29} \bmod 91 = 69$.
 
 D: MAC vs firma digitale vs certificato.
 R: MAC = H(msg + chiave segreta): integrita e autenticita. Firma digitale = hash cifrato con la chiave privata, verificabile con la pubblica: aggiunge non ripudio. Certificato firmato da una CA: lega un'identita a una chiave pubblica, difende dal man-in-the-middle.

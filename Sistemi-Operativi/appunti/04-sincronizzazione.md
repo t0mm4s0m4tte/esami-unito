@@ -17,7 +17,7 @@ Il capitolo parte dalla race condition e dal problema della sezione critica (con
 - [Dubbi](#dubbi)
 
 ## Race condition
-Quando più processi accedono a dati condivisi e il risultato dipende dall'ordine in cui le istruzioni si intrecciano, si ha una race condition. L'esempio base è `counter++` / `counter--`, che **non sono atomici**: ciascuno si compila in load, add e store sui registri. Esempio della fonte (counter=5): P esegue r1=counter; r1=r1+1; C esegue r2=counter; r2=r2-1; poi P fa counter=r1 (6) e C fa counter=r2 (**4**). Il risultato 4 è errato, perché ci si aspettava 5.
+Quando più processi accedono a dati condivisi e il risultato dipende dall'ordine in cui le istruzioni si intrecciano, si ha una race condition. L'esempio base è `counter++` / `counter--`, che **non sono atomici**: ciascuno si compila in load, add e store sui registri. Esempio della fonte (counter=5): P esegue `r1=counter; r1=r1+1;` C esegue `r2=counter; r2=r2-1;` poi P fa `counter=r1` (6) e C fa `counter=r2` (**4**). Il risultato 4 è errato, perché ci si aspettava 5.
 
 ## Sezione critica
 Il rimedio è racchiudere gli accessi ai dati condivisi in una sezione critica con struttura entry section / **critical section** / exit section / remainder section. Una soluzione corretta deve rispettare tre requisiti, nell'ipotesi che ogni processo abbia velocità non nulla e che non si faccia alcuna ipotesi sulla velocità relativa:

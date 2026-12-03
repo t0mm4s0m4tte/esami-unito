@@ -29,7 +29,7 @@ Quando i processi occupano blocchi contigui, per scegliere il buco in cui colloc
 
 First e best-fit sono migliori di worst in velocità e utilizzo.
 
-Il prezzo è la frammentazione. La **frammentazione esterna** si ha quando lo spazio libero totale basterebbe ma non è contiguo; quella **interna** quando il blocco allocato è maggiore della richiesta. La *regola del 50%* dice che per ogni N blocchi allocati se ne perdono circa 0.5N (fino a 1/3 della memoria). La **compattazione** rimedia ma è costosa e richiede rilocazione dinamica a execution time.
+Il prezzo è la frammentazione. La **frammentazione esterna** si ha quando lo spazio libero totale basterebbe ma non è contiguo; quella **interna** quando il blocco allocato è maggiore della richiesta. La *regola del 50%* dice che per ogni N blocchi allocati se ne perdono circa $0{,}5N$ (fino a $1/3$ della memoria). La **compattazione** rimedia ma è costosa e richiede rilocazione dinamica a execution time.
 
 ### Segmentazione
 Con la segmentazione l'indirizzo logico è `<segment-number, offset>`. Ogni processo ha una **segment table** con `base` e `limit` per segmento; i registri **STBR** (indirizzo della tabella) e **STLR** (numero di segmenti, con controllo `s < STLR`) permettono i controlli: s valido, `offset < limit`; l'indirizzo fisico è `base + offset`. Ogni segmento ha bit di validità e permessi (r/w/x) e può essere condiviso. Soffre ancora di frammentazione esterna.
@@ -39,7 +39,7 @@ Il paging divide la memoria logica in **pagine** e quella fisica in **frame** (s
 
 **Esempio della fonte**: un processo di 72.766 B con pagina di 2.048 B occupa 35 pagine piene più 1.086 B, cioè **36 pagine**, e la frammentazione interna è 2.048 - 1.086 = **962 B**. Pagine piccole significano meno frammentazione interna ma tabella più grande.
 
-Poiché la page table sta in RAM servono due accessi per ogni riferimento. La soluzione è il **TLB**, una cache associativa pagina->frame: un *hit* evita l'accesso alla tabella, un *miss* richiede l'accesso alla page table e l'aggiornamento del TLB. Il tempo medio di accesso è `EAT = a*100 + (1-a)*200` (con memoria a 100 ns e a = hit ratio): con a=80% si ottiene **120 ns**, con a=99% **101 ns**. [INT] Se il TLB ha un costo non nullo, si somma il tempo di ricerca.
+Poiché la page table sta in RAM servono due accessi per ogni riferimento. La soluzione è il **TLB**, una cache associativa pagina->frame: un *hit* evita l'accesso alla tabella, un *miss* richiede l'accesso alla page table e l'aggiornamento del TLB. Il tempo medio di accesso è $EAT = a \cdot 100 + (1-a) \cdot 200$ (con memoria a 100 ns e $a$ = hit ratio): con $a=80\%$ si ottiene **120 ns**, con $a=99\%$ **101 ns**. [INT] Se il TLB ha un costo non nullo, si somma il tempo di ricerca.
 
 La **protezione** si ottiene con bit *valid/invalid* (che causano un trap), pagine read-only o execute-only. Il codice *reentrant* (read-only) può essere condiviso mappando lo stesso frame in più tabelle, mentre i dati restano privati. Come esempio di dimensione della tabella, con indirizzi a 32 bit e pagine da 4 KB ci sono $2^{20}$ pagine e, con 4 B per voce, **4 MB** per processo.
 
@@ -80,12 +80,12 @@ L'esercizio 3 della prova scritta dimostrativa del 25/12/2024 ([file 11 §1](11-
 
 ## Cose da saper fare all'esame
 - Tradurre un indirizzo logico in fisico: base/limit, segmentazione (`<s,d>` con controlli), paging (p,d con page table data).
-- Calcolare frammentazione interna, numero pagine, dimensione page table (2^bit_pagine x byte per voce), EAT con TLB.
+- Calcolare frammentazione interna, numero pagine, dimensione page table ($2^{\text{bit pagine}} \times \text{byte per voce}$), EAT con TLB.
 - Applicare first/best/worst-fit a una lista di buchi.
 - **Eseguire FIFO / LRU / OPT** su una stringa di riferimento con n frame e contare i fault; riconoscere Belady.
 - Confrontare tabelle gerarchiche / hashed / invertite.
 - Spiegare thrashing e working set.
 
 ## Dubbi
-- [DA VERIFICARE] Il doc non copre: valid/invalid bit nel demand paging, passi della gestione del page fault, copy-on-write, `EAT = (1-p)*ma + p*tempo_fault`, allocazione proporzionale, kernel memory (slab/buddy). Chiedere se sono nel programma o controllare le slide "Slide Deck - Teoria".
+- [DA VERIFICARE] Il doc non copre: valid/invalid bit nel demand paging, passi della gestione del page fault, copy-on-write, $EAT = (1-p)\cdot ma + p\cdot t_{fault}$, allocazione proporzionale, kernel memory (slab/buddy). Chiedere se sono nel programma o controllare le slide "Slide Deck - Teoria".
 - Il valore 4 MB della tabella assume voci da 4 byte (esempio della fonte).

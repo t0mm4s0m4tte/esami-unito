@@ -13,7 +13,7 @@ Il capitolo ha tre blocchi. Il primo riguarda la protezione dei file: tipi di ac
 - [Dubbi](#dubbi)
 
 ## Protezione dei file
-Il proprietario di un file controlla *cosa* si può fare e *da chi*. I tipi di accesso sono read, write, execute, append, delete e list, e le identità sono **UID** (utente) e **GID** (gruppo). Il modello **Unix** distingue 3 classi (owner, group, others/public) e 3 permessi (r=4, w=2, x=1), da cui la notazione ottale. Per esempio `chmod 761 game` assegna all'owner 7 = rwx, al gruppo 6 = rw-, agli altri 1 = --x. Il primo carattere di `ls -l` indica il tipo (`-` file, `d` directory, `p` FIFO); i comandi sono `chmod`, `chgrp`, `chown`. Il modello è semplice e prevedibile, ma poco flessibile: non c'è un deny esplicito per un singolo utente di un gruppo.
+Il proprietario di un file controlla *cosa* si può fare e *da chi*. I tipi di accesso sono read, write, execute, append, delete e list, e le identità sono **UID** (utente) e **GID** (gruppo). Il modello **Unix** distingue 3 classi (owner, group, others/public) e 3 permessi ($r=4$, $w=2$, $x=1$), da cui la notazione ottale. Per esempio `chmod 761 game` assegna all'owner 7 = rwx, al gruppo 6 = rw-, agli altri 1 = --x. Il primo carattere di `ls -l` indica il tipo (`-` file, `d` directory, `p` FIFO); i comandi sono `chmod`, `chgrp`, `chown`. Il modello è semplice e prevedibile, ma poco flessibile: non c'è un deny esplicito per un singolo utente di un gruppo.
 
 Le **ACL di Windows** sono più flessibili: una lista di voci (utente/gruppo -> permessi) con colonne **Allow** e **Deny** esplicite e permessi granulari (Full control, Modify, Read & execute, Read, Write).
 
@@ -24,14 +24,14 @@ Il problema dell'allocazione è dove mettere sul disco i blocchi di un file. L'a
 |---|---|---|---|
 | Directory contiene | blocco iniziale + lunghezza | puntatore al primo blocco | puntatore al blocco indice |
 | Sequenziale | ottima | buona (seek se non adiacenti) | buona (+ lettura indice) |
-| Casuale | ottima: `fisico = start + LA/512` | scadente: percorre la lista (Q-1 puntatori) | buona (2 letture: indice + dato) |
+| Casuale | ottima: $fisico = start + LA/512$ | scadente: percorre la lista (Q-1 puntatori) | buona (2 letture: indice + dato) |
 | Frammentazione | esterna (-> compattazione) | nessuna esterna; interna con clustering | nessuna esterna |
 | Overhead spazio | minimo | un puntatore per blocco | un blocco indice per file (anche piccolo) |
 | Affidabilità | - | puntatore perso = coda del file persa | - |
 
-Un **extent** è un blocco contiguo di dischi; un file è una sequenza di extent e cresce aggiungendone altri. La **FAT** sposta i puntatori in una tabella centralizzata a inizio volume (una voce per blocco), tenuta in cache in RAM, il che la rende molto più veloce della lista collegata pura; la fine del file è marcata con -1. Nell'allocazione indicizzata i file grandi richiedono blocchi indice collegati (`Q1 = LA/(512*511)`) oppure un indice a più livelli (`Q1 = LA/(512*512)`, con blocchi da 512 B).
+Un **extent** è un blocco contiguo di dischi; un file è una sequenza di extent e cresce aggiungendone altri. La **FAT** sposta i puntatori in una tabella centralizzata a inizio volume (una voce per blocco), tenuta in cache in RAM, il che la rende molto più veloce della lista collegata pura; la fine del file è marcata con -1. Nell'allocazione indicizzata i file grandi richiedono blocchi indice collegati ($Q_1 = LA/(512 \cdot 511)$) oppure un indice a più livelli ($Q_1 = LA/(512 \cdot 512)$, con blocchi da 512 B).
 
-Il **UFS** (inode) combina i vantaggi usando puntatori **diretti** (per i file piccoli), **indiretto singolo**, **doppio** e **triplo**: ottimizza i file piccoli e consente file enormi. In pratica contigua/extent si sceglie per le alte prestazioni (video editing, DB), collegata/FAT per sistemi semplici e indicizzata/UFS per uso generale. [INT, esercizio tipo] Il file più grande raggiungibile con un inode è `n_dirette*B + (B/p)*B + (B/p)^2*B + (B/p)^3*B`, con B = dimensione del blocco e p = dimensione del puntatore (parametri non nelle fonti). Per gli ordini di grandezza: HDD ~250 IOPS (630 M istr. per I/O), SSD ~60.000 IOPS (2,65 M istr.).
+Il **UFS** (inode) combina i vantaggi usando puntatori **diretti** (per i file piccoli), **indiretto singolo**, **doppio** e **triplo**: ottimizza i file piccoli e consente file enormi. In pratica contigua/extent si sceglie per le alte prestazioni (video editing, DB), collegata/FAT per sistemi semplici e indicizzata/UFS per uso generale. [INT, esercizio tipo] Il file più grande raggiungibile con un inode è $n_{dirette} B + (B/p) B + (B/p)^2 B + (B/p)^3 B$, con $B$ = dimensione del blocco e $p$ = dimensione del puntatore (parametri non nelle fonti). Per gli ordini di grandezza: HDD ~250 IOPS (630 M istr. per I/O), SSD ~60.000 IOPS (2,65 M istr.).
 
 ## Sicurezza (Cap 16)
 La sicurezza assoluta è irraggiungibile, quindi si ragiona in termini di gestione del rischio. Una **threat** è una potenziale violazione, un **attack** un tentativo concreto, un **cracker** chi lo conduce. È più facile difendersi da errori accidentali che da attacchi mirati. Le **violazioni** si classificano in:
@@ -67,7 +67,7 @@ Il **worm** è autonomo e si replica in rete. L'Internet Worm del 1988 sfruttava
 ### Crittografia
 La crittografia **simmetrica** usa la stessa chiave: DES (insicuro), 3DES, AES (128/192/256), RC4 (stream, vulnerabile). È veloce ma pone il problema della distribuzione della chiave. Quella **asimmetrica** usa una coppia chiave pubblica/privata; l'algoritmo è **RSA**, la cui sicurezza si basa sulla difficoltà di fattorizzare, e si usa per scambiare chiavi simmetriche.
 
-**Esempio della fonte (verificato)**: p=7, q=13, N=91, (p-1)(q-1)=72, ke=5, kd=29 (5*29=145=2*72+1). Si cifra m=69: `69^5 mod 91 = 62`; si decifra: `62^29 mod 91 = 69`.
+**Esempio della fonte (verificato)**: $p=7$, $q=13$, $N=91$, $(p-1)(q-1)=72$, $k_e=5$, $k_d=29$ ($5\cdot29=145=2\cdot72+1$). Si cifra $m=69$: $69^5 \bmod 91 = 62$; si decifra: $62^{29} \bmod 91 = 69$.
 
 Gli altri strumenti crittografici sono:
 - le **funzioni hash** (MD5, SHA-1; resistenza alle collisioni), che producono un digest;

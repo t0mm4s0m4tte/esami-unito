@@ -24,7 +24,7 @@ I due modelli di IPC rispondono a un compromesso classico. Con la memoria condiv
 | Sincronizzazione | esplicita, a carico del programmatore | implicita (rendezvous) |
 | Uso | stessa macchina, molti dati | locale e distribuito |
 
-Il classico banco di prova è il **produttore-consumatore** con un buffer circolare limitato, gestito con due indici: `in` (primo posto libero) e `out` (primo posto pieno). Il buffer è pieno quando `(in+1)%BUFFER_SIZE == out` (si spreca quindi uno slot) ed è vuoto quando `in == out`. In POSIX la memoria condivisa si crea in tre passi:
+Il classico banco di prova è il **produttore-consumatore** con un buffer circolare limitato, gestito con due indici: `in` (primo posto libero) e `out` (primo posto pieno). Il buffer è pieno quando $(in+1) \bmod BUFFER\_SIZE = out$ (si spreca quindi uno slot) ed è vuoto quando `in == out`. In POSIX la memoria condivisa si crea in tre passi:
 1. `shm_open()` crea l'oggetto e ritorna un fd;
 2. `ftruncate()` ne fissa la dimensione;
 3. `mmap()` ne ottiene un puntatore locale.
@@ -44,7 +44,7 @@ Tre strumenti concreti completano il quadro:
 ## Thread
 Un **thread** è l'unità di utilizzo della CPU e condivide con gli altri thread dello stesso processo codice, dati e file aperti. I benefici sono la condivisione delle risorse, l'economia (creazione e context switch più leggeri di quelli di un processo), la scalabilità sui multicore e la reattività. Due termini vanno distinti con cura: la **concorrenza** significa che più task fanno progressi (anche su un solo core, con interleaving), il **parallelismo** significa esecuzione realmente simultanea (multicore). Il parallelismo si divide in *data parallelism* (stessa operazione su sottoinsiemi di dati) e *task parallelism* (thread diversi con operazioni diverse).
 
-Il guadagno ottenibile dal parallelismo ha un limite, espresso dalla **legge di Amdahl**: `speedup <= 1 / (S + (1-S)/N)`, dove S è la frazione seriale del programma e N il numero di core. Per N che tende a infinito lo speedup tende a `1/S`: la parte seriale domina. Esempio della fonte: S=0.25, N=2 dà 1/(0.25+0.375) = **1.6**, con limite 1/0.25 = **4**.
+Il guadagno ottenibile dal parallelismo ha un limite, espresso dalla **legge di Amdahl**: $speedup \le \dfrac{1}{S + (1-S)/N}$, dove S è la frazione seriale del programma e N il numero di core. Per N che tende a infinito lo speedup tende a $1/S$: la parte seriale domina. Esempio della fonte: $S=0{,}25$, $N=2$ dà $1/(0{,}25+0{,}375) =$ **1.6**, con limite $1/0{,}25 =$ **4**.
 
 ### Modelli di thread
 Il modo in cui i thread utente si mappano su quelli kernel definisce concorrenza e costi. Nel many-to-one una syscall bloccante blocca tutto e non si sfruttano i multicore; l'one-to-one dà più concorrenza e parallelismo ma ha overhead e un limite al numero di thread; il many-to-many è un compromesso; il two-level aggiunge la possibilità di legare un thread utente a un kernel thread.

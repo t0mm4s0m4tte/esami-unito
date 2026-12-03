@@ -27,7 +27,7 @@ Il tempo di accesso al disco è la somma del **seek time** (muovere il braccio, 
 | C-LOOK | come C-SCAN ma si ferma all'ultima richiesta | **322** [INT]* | più efficiente di C-SCAN |
 (* la fonte non fornisce il valore.)
 
-Verifica [INT]: FCFS = 45+85+146+85+108+110+59+2 = 640. SSTF: 53->65->67->37->14->98->122->124->183 = 12+2+30+23+84+24+2+59 = 236. SCAN: 53->0 (53) + 0->183 (183) = 236. C-SCAN (verso 199): 53->199 (146) + salto 199->0 (199) + 0->37 (37) = 382 (180 se non si conta il salto). C-LOOK: 53->183 (130) + salto a 14 (169) + 14->37 (23) = 322. LOOK (SCAN che inverte all'ultima richiesta, verso 0 prima) = 53->14 (39) + 14->183 (169) = 208.
+Verifica [INT]: FCFS $= 45+85+146+85+108+110+59+2 = 640$. SSTF: 53->65->67->37->14->98->122->124->183 $= 12+2+30+23+84+24+2+59 = 236$. SCAN: 53->0 (53) + 0->183 (183) $= 236$. C-SCAN (verso 199): 53->199 (146) + salto 199->0 (199) + 0->37 (37) = 382 (180 se non si conta il salto). C-LOOK: 53->183 (130) + salto a 14 (169) + 14->37 (23) = 322. LOOK (SCAN che inverte all'ultima richiesta, verso 0 prima) = 53->14 (39) + 14->183 (169) = 208.
 
 Come scelta pratica, con carico pesante conviene SCAN/C-SCAN; come default generico SSTF o LOOK; in ogni caso l'algoritmo deve essere un **modulo sostituibile** del SO.
 

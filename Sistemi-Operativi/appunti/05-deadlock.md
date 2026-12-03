@@ -42,9 +42,9 @@ Prevenire significa fare in modo che almeno una delle quattro condizioni non pos
 ## Evitamento
 L'evitamento è meno restrittivo ma richiede che ogni processo dichiari a priori il **massimo** fabbisogno. Uno **stato sicuro** è uno stato in cui esiste una sequenza `<P1..Pn>` tale che il fabbisogno di ogni Pi sia soddisfatto dalle risorse disponibili più quelle dei Pj precedenti. Stato sicuro implica nessun deadlock; stato non sicuro significa che un deadlock è possibile (non certo). Con **istanze singole** basta il grafo con *arco di pretesa* (claim edge tratteggiato): si concede una richiesta solo se la conversione in arco di assegnazione **non crea ciclo**.
 
-Per istanze multiple serve l'**algoritmo del Banchiere** (n processi, m risorse), che usa `Available[m]`, `Max[n][m]`, `Allocation[n][m]` e `Need = Max - Allocation`. Ha due componenti:
-- **Safety**: `Work=Available`, `Finish[i]=false`; trova `i` con `Finish[i]=false` e `Need_i <= Work`; `Work += Allocation_i`, `Finish[i]=true`; ripeti. Lo stato è sicuro se alla fine tutti i Finish sono true.
-- **Resource-Request**: controlla `Request_i <= Need_i` e `<= Available`; simula (Available-=Request, Allocation_i+=Request, Need_i-=Request); se lo stato risultante è sicuro concede, altrimenti Pi attende.
+Per istanze multiple serve l'**algoritmo del Banchiere** (n processi, m risorse), che usa `Available[m]`, `Max[n][m]`, `Allocation[n][m]` e $Need = Max - Allocation$. Ha due componenti:
+- **Safety**: `Work=Available`, `Finish[i]=false`; trova `i` con `Finish[i]=false` e $Need_i \le Work$; `Work += Allocation_i`, `Finish[i]=true`; ripeti. Lo stato è sicuro se alla fine tutti i Finish sono true.
+- **Resource-Request**: controlla $Request_i \le Need_i$ e `<= Available`; simula (Available-=Request, Allocation_i+=Request, Need_i-=Request); se lo stato risultante è sicuro concede, altrimenti Pi attende.
 
 **Esempio della fonte** (A=10, B=5, C=7; Available=(3,3,2)):
 | | Alloc | Max | Need |
