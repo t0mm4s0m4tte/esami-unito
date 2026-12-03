@@ -40,7 +40,7 @@ Nelle applicazioni aritmetiche i numeri $\le N$ divisibili per $k$ sono $\lfloor
 
 **Esempio svolto** (Mori): quanti $n \le 180$ non sono divisibili né per 3 né per 5? $\lvert D_3\rvert=60$, $\lvert D_5\rvert=36$, $\lvert D_{15}\rvert=12 \Rightarrow \lvert D_3\cup D_5\rvert=84 \Rightarrow 180-84 = \mathbf{96}$.
 **Esempio** (3 insiemi): quanti $n$ in $[1,660]$ sono divisibili per 5, 6 o 11? $132+110+60-22-12-10+2 = \mathbf{260}$ (intersezioni: $D_{30}=22$, $D_{55}=12$, $D_{66}=10$, $D_{330}=2$).
-**Esempio** (ricavare l'incognita): 129 biglietti, spettatori 109, 76, 55; film1∩2 = 52, film2∩3 = 44, film1∩3 = 28 $\Rightarrow 129 = 109+76+55-52-44-28+x \Rightarrow 129 = 116 + x \Rightarrow x = \mathbf{13}$ persone hanno visto tutti e tre (calcolo verificato; il testo di Mori, cap. 3, Esercizi es. 1, conclude invece 23, ma con i suoi stessi dati il conto dà 13: incoerenza nel testo di Mori (fonte: Mori, cap. 3, Esercizi); una versione precedente degli appunti riportava 23 ricopiando Mori).
+**Esempio** (ricavare l'incognita): 129 biglietti, spettatori 109, 76, 55; $\mathrm{film1}\cap 2 = 52, \mathrm{film2}\cap 3 = 44, \mathrm{film1}\cap 3 = 28 \Rightarrow 129 = 109+76+55-52-44-28+x \Rightarrow 129 = 116 + x \Rightarrow x = \mathbf{13}$ persone hanno visto tutti e tre (calcolo verificato; il testo di Mori, cap. 3, Esercizi es. 1, conclude invece 23, ma con i suoi stessi dati il conto dà 13: incoerenza nel testo di Mori (fonte: Mori, cap. 3, Esercizi); una versione precedente degli appunti riportava 23 ricopiando Mori).
 
 ## 3. Metodo delle scelte successive
 
@@ -55,7 +55,7 @@ Applicata alle funzioni, la regola dà $\boldsymbol{\lvert F_{A,B}\rvert = n^m}$
 <tr>
 <td valign="top">
 
-Quanti modi ci sono di mettere in fila degli oggetti? Un **ordinamento** di $A$ ($\lvert A\rvert=n$) è una biezione $I_n\to A$, e il loro numero è $\boldsymbol{n!}$ ($n\cdot(n-1)\cdot\ldots\cdot 1$, con $0!=1$). Se la lista ha elementi ripetuti, gli ordinamenti che differiscono solo per lo scambio di simboli uguali vanno identificati: il numero di **anagrammi** di una lista di lunghezza $n$ in cui il simbolo $i$ compare $r_i$ volte è $\boldsymbol{n!/(r_1!\cdot r_2!\cdot\ldots\cdot r_k!)}$. MATEMATICA: $10!/(3!\cdot 2!\cdot 2!) = 151.200$ (M×2, A×3, T×2). ORO: $3!/2! = 3$.
+Quanti modi ci sono di mettere in fila degli oggetti? Un **ordinamento** di $A$ ($\lvert A\rvert=n$) è una biezione $I_n\to A$, e il loro numero è $\boldsymbol{n!}$ ($n\cdot(n-1)\cdot\ldots\cdot 1$, con $0!=1$). Se la lista ha elementi ripetuti, gli ordinamenti che differiscono solo per lo scambio di simboli uguali vanno identificati: il numero di **anagrammi** di una lista di lunghezza $n$ in cui il simbolo $i$ compare $r_i$ volte è $\boldsymbol{n!/(r_1!\cdot r_2!\cdot\ldots\cdot r_k!)}$. MATEMATICA: $10!/(3!\cdot 2!\cdot 2!) = 151.200 (M\times 2, A\times 3, T\times 2)$. ORO: $3!/2! = 3$.
 
 Se si scelgono $k$ elementi di $A$ ($\lvert A\rvert=n$) tenendo conto dell'ordine, i casi sono due:
 - la **disposizione con ripetizione** di ordine $k$ è una $k$-pla di $A^k$, ovvero una funzione $I_k\to A$, e ce ne sono $\boldsymbol{n^k}$;
@@ -84,7 +84,7 @@ I coefficienti binomiali hanno proprietà che si dimostrano con argomenti di con
 
 Stiefel genera il **triangolo di Pascal-Tartaglia** (riga $n$: $1, n, \dots, n, 1$).
 
-Il **binomio di Newton** $(x+y)^n = \sum_{k=0}^{n}\binom{n}{k}\,x^{n-k}\,y^k$ spiega il nome "coefficiente binomiale": nell'espansione del prodotto di $n$ fattori, il termine in $y^k$ si ottiene scegliendo la $y$ in $k$ dei $n$ fattori, e questo si può fare in $\binom{n}{k}$ modi. Lo si può dimostrare anche per induzione usando Stiefel. Ponendo $x=y=1$ si ottiene $\boldsymbol{\sum_{k=0}^{n}\binom{n}{k} = 2^n}$, che è anche il conteggio $\lvert\mathcal{P}(A)\rvert = \sum_k \lvert\mathcal{P}_k(A)\rvert$ con $\mathcal{P}_k$ = sottoinsiemi di cardinalità $k$. Es. 3.19: per $n$ dispari $\sum_{k\ \text{pari}}\binom{n}{k} = \sum_{k\ \text{dispari}}\binom{n}{k} = 2^{n-1}$; per $x=1,\ y=-1$ Newton dà 0 se $n\ge 1$, quindi $\sum$ pari $=$ $\sum$ dispari anche per $n$ pari.
+Il **binomio di Newton** $(x+y)^n = \sum_{k=0}^{n}\binom{n}{k}\,x^{n-k}\,y^k$ spiega il nome "coefficiente binomiale": nell'espansione del prodotto di $n$ fattori, il termine in $y^k$ si ottiene scegliendo la $y$ in $k$ dei $n$ fattori, e questo si può fare in $\binom{n}{k}$ modi. Lo si può dimostrare anche per induzione usando Stiefel. Ponendo $x=y=1$ si ottiene $\boldsymbol{\sum_{k=0}^{n}\binom{n}{k} = 2^n}$, che è anche il conteggio $\lvert\mathcal{P}(A)\rvert = \sum_k \lvert\mathcal{P}_k(A)\rvert$ con $\mathcal{P}_k =$ sottoinsiemi di cardinalità $k$. Es. 3.19: per $n$ dispari $\sum_{k\ \text{pari}}\binom{n}{k} = \sum_{k\ \text{dispari}}\binom{n}{k} = 2^{n-1}$; per $x=1,\ y=-1$ Newton dà 0 se $n\ge 1$, quindi $\sum$ pari $=$ $\sum$ dispari anche per $n$ pari.
 
 Nei problemi misti le scelte indipendenti si moltiplicano. Es. (Mori) scegliere 5 ballerini su 9 e 3 ballerine su 11: $\binom{9}{5}\binom{11}{3} = 126\cdot 165 = 20790$ (calcolo verificato; Mori, cap. 3, Esercizi es. 1, scrive $\binom{9}{5}=\binom{9}{4}=84$ e riporta $13860 = 84\cdot 165$, ma $\binom{9}{5}=\binom{9}{4}=126$ mentre 84 è $\binom{9}{3}$: errore nel testo di Mori) (fonte: Mori, cap. 3, Esercizi). Formazione calcio: $3\cdot 126\cdot 35\cdot 6 = 79.380$.
 
@@ -111,13 +111,13 @@ La scelta della formula dipende da due domande, se l'ordine conta e se sono amme
 ## Esercizi tipo (soluzioni controllate)
 1. (Es. 3.4a) Da 1 a 1680, quanti divisibili per almeno uno tra 2, 6, 7? Poiché 6 è multiplo di 2: $\lvert D_2\cup D_7\rvert = 840+240-120 = \mathbf{960}$.
 2. (Es. 3.4b) Da 1 a 2160 né per 5, né 9, né 12: $\lvert D_5\rvert=432$, $\lvert D_9\rvert=240$, $\lvert D_{12}\rvert=180$, $\lvert D_{45}\rvert=48$, $\lvert D_{60}\rvert=36$, $\lvert D_{36}\rvert=60$, $\lvert D_{180}\rvert=12 \Rightarrow$ unione $= 432+240+180-48-36-60+12 = 720 \Rightarrow \mathbf{1440}$.
-3. (Es. 3.5) Monete: A=argento 25, E=europee 170, T=tonde 415, $A\cap T=22$, $E\cap T=152$, $A\cap E\subseteq T$. Unione $= 25+170+415-\lvert A\cap E\rvert-22-152+\lvert A\cap E\rvert = \mathbf{436}$ ($\lvert A\cap E\rvert$ si semplifica perché $A\cap E=A\cap E\cap T$).
+3. (Es. 3.5) Monete: $A=\mathrm{argento} 25, E=\mathrm{europee} 170, T=\mathrm{tonde} 415, A\cap T=22, E\cap T=152, A\cap E\subseteq T$. Unione $= 25+170+415-\lvert A\cap E\rvert-22-152+\lvert A\cap E\rvert = \mathbf{436}$ ($\lvert A\cap E\rvert$ si semplifica perché $A\cap E=A\cap E\cap T$).
 4. (Es. 3.6) Biondi 20, neri 18 (disgiunti), occhi azzurri 15, verdi 12 (disgiunti); $B\cap Az=12$, $B\cap V=4$, $N\cap Az=1$, $N\cap V=7$, triple vuote: totale $= 20+18+15+12 - (12+4+1+7) = \mathbf{41}$.
 5. (Es. 3.9) Sei amici in fila: a) $6!=720$; b) Carlo e Franco al centro: $2\cdot 4! = 48$; c) Bruno e Daniele vicini: $2\cdot 5! = 240$.
 6. (Es. 3.10) 11 uomini, 9 donne: a) coppie uomo-donna: $11\cdot 9=99$; b) 5 uomini e 5 donne: $\binom{11}{5}\binom{9}{5} = 462\cdot 126 = 58.212$.
 7. (Es. 3.11) b) 16 informatici in 4 nazionalità con $\ge 1$ per nazione: 1 per nazione + 12 liberi: $\binom{12+4-1}{3}=\binom{15}{3}=455$; c) 7 al sottoprogetto 1, 6 al 2, 3 ruoli distinti ai 3 rimasti: $\binom{16}{7}\binom{9}{6}\cdot 3! = 11440\cdot 84\cdot 6 = 5.765.760$.
 8. (Es. 3.12) a) mazzi bicolore: $\binom{5}{2}=10$; b) per avere $\ge 5$ rose uguali (principio dei piccioni): $5\cdot 4+1 = 21$; c) 12 rose con tutti i 5 colori: $\binom{11}{4}=330$.
-9. (Es. 3.14) Anagrammi: ALGORITMO (O×2) $9!/2! = 181.440$; INFORMATICA (I×2, A×2) $11!/(2!\cdot 2!) = 9.979.200$; TORINO (O×2) $6!/2! = 360$; DISPOSIZIONI (I×4, S×2, O×2) $12!/(4!\cdot 2!\cdot 2!) = 4.989.600$; COROLLARIO (O×3, R×2, L×2) $10!/(3!\cdot 2!\cdot 2!) = 151.200$.
+9. (Es. 3.14) Anagrammi: ALGORITMO $(O\times 2) 9!/2! = 181.440$; INFORMATICA $(I\times 2, A\times 2) 11!/(2!\cdot 2!) = 9.979.200$; TORINO $(O\times 2) 6!/2! = 360$; DISPOSIZIONI $(I\times 4, S\times 2, O\times 2) 12!/(4!\cdot 2!\cdot 2!) = 4.989.600$; COROLLARIO $(O\times 3, R\times 2, L\times 2) 10!/(3!\cdot 2!\cdot 2!) = 151.200$.
 10. (Es. 3.18) $\binom{n}{k} = \binom{n-2}{k}+2\binom{n-2}{k-1}+\binom{n-2}{k-2}$: applicare due volte Stiefel.
 
 ## Esercizi svolti collegati
