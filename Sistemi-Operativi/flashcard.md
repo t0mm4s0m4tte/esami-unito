@@ -120,10 +120,10 @@ R: Concorrenza: piu task fanno progressi (anche su un core, interleaving). Paral
 D: Legge di Amdahl.
 R: speedup <= 1/(S + (1-S)/N), con S frazione seriale e N core. Per N -> inf, speedup -> 1/S.
 
-D: Esercizio: S=0.25, N=2. Speedup e limite?
+D: Esercizio: $S = 0{,}25$, $N = 2$. Speedup e limite?
 R: $1/(0{,}25 + 0{,}75/2) = 1/0{,}625 = 1{,}6$. Limite con $N$ infinito: $1/0{,}25 = 4$.
 
-D: Esercizio [INT]: S=0.1, N=4.
+D: Esercizio [INT]: $S = 0{,}1$, $N = 4$.
 R: $1/(0{,}1 + 0{,}9/4) = 1/0{,}325 \approx 3{,}08$.
 
 D: Modelli di thread: many-to-one, one-to-one, many-to-many, two-level.
@@ -285,7 +285,7 @@ R: Available[m], Max[n][m], Allocation[n][m], $Need = Max - Allocation$. Safety:
 D: Banchiere: algoritmo Resource-Request.
 R: Controlla $Request_i \le Need_i$ e $Request_i \le Available$; simula (Available -= Request, Allocation_i += Request, Need_i -= Request); se lo stato risultante e sicuro concede, altrimenti Pi attende.
 
-D: Esercizio: A=10,B=5,C=7; Available (3,3,2); Alloc/Max: P0 010/753, P1 200/322, P2 302/902, P3 211/222, P4 002/433. Need e sequenza sicura?
+D: Esercizio: $A=10$, $B=5$, $C=7$; Available $(3,3,2)$; Alloc/Max: P0 010/753, P1 200/322, P2 302/902, P3 211/222, P4 002/433. Need e sequenza sicura?
 R: Need: P0 743, P1 122, P2 600, P3 011, P4 431. Sequenza sicura <P1,P3,P4,P2,P0>; Work: 332 -> 532 -> 743 -> 745 -> 1047 -> 1057.
 
 D: Stesso stato: P1 richiede (1,0,2). Si concede?
