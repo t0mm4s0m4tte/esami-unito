@@ -123,10 +123,10 @@ Le prime domande del quiz di Matematica Discreta sono su appartenenza e inclusio
 - Dimostrare uguaglianze fra insiemi con la doppia inclusione; applicare De Morgan e distributività.
 - Negare enunciati con quantificatori.
 - Dire se una famiglia è ricoprimento / partizione e scrivere l'insieme quoziente; stabilire se una funzione definita sui rappresentanti è ben definita.
-- Per una funzione data: determinare iniettività, suriettività, immagine, controimmagini (Es. 2.1-2.3); modificare dominio/codominio per renderla biettiva e scrivere l'inversa (Es. 2.8: $f(n)=3n$; $f(x)=x^2+2x$ -> restringere a $x\ge -1$ con codominio $[-1,\infty)$, inversa $-1+\sqrt{y+1}$; $f(x,y)=(x^2,\ x^2+y^2)$).
+- Per una funzione data: determinare iniettività, suriettività, immagine, controimmagini (Es. 2.1-2.3); modificare dominio/codominio per renderla biettiva e scrivere l'inversa (Es. 2.8: $f(n)=3n$; $f(x)=x^2+2x \to$ restringere a $x\ge -1$ con codominio $[-1,\infty)$, inversa $-1+\sqrt{y+1}$; $f(x,y)=(x^2,\ x^2+y^2)$).
 - Stabilire associatività/commutatività/neutro/invertibili di una operazione (Es. 2.16: $m*n = m+n+1$ su $\mathbb{N}$, $a*b$ su $\mathbb{Z}$...).
 - Dimostrare: unicità di neutro e di inverso; $(g\circ f)^{-1} = f^{-1}\circ g^{-1}$; $g\circ f$ iniettiva $\Rightarrow$ $f$ iniettiva.
 
 ## Dubbi
-- Il libro tratta relazioni di equivalenza solo tramite partizioni/quozienti; il legame partizione <-> relazione di equivalenza ("$a\sim b$ se stesso blocco") e le classi di equivalenza compaiono altrove (aritmetica modulare, similitudine di matrici in Algebra Lineare). [DA VERIFICARE se a lezione si introduce esplicitamente "relazione di equivalenza" e "relazione d'ordine": non presenti in Mori cap. 1-2.]
+- Il libro tratta relazioni di equivalenza solo tramite partizioni/quozienti; il legame partizione $<\to$ relazione di equivalenza ("$a\sim b$ se stesso blocco") e le classi di equivalenza compaiono altrove (aritmetica modulare, similitudine di matrici in Algebra Lineare). [DA VERIFICARE se a lezione si introduce esplicitamente "relazione di equivalenza" e "relazione d'ordine": non presenti in Mori cap. 1-2.]
 - Cardinalità infinite (numerabilità, Cantor) sono in cap. 3 (vedi file 02).
