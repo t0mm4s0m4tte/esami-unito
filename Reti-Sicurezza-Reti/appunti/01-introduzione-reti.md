@@ -92,7 +92,7 @@ Le trasmissioni **radio** non hanno un filo fisico: il segnale è in bande dello
 
 Il **network core** è una maglia di router interconnessi. Con il **packet switching** gli host spezzano i messaggi applicativi in pacchetti e la rete li inoltra di router in router lungo il percorso dalla sorgente alla destinazione. Per questo ogni router ha due funzioni distinte: il **forwarding** (detto anche *switching*) è un'azione *locale*, che sposta un pacchetto dal link d'ingresso al link d'uscita appropriato guardando l'indirizzo di destinazione nell'header e consultando la *forwarding table*; il **routing** è un'azione *globale* che determina i percorsi sorgente-destinazione, calcolati dagli algoritmi di routing, e riempie le forwarding table.
 
-Il router lavora in modalità **store-and-forward**: l'intero pacchetto deve essere arrivato prima che possa iniziare la trasmissione sul link successivo. *Esempio svolto dalle slide*: con L = 10 kbit e R = 100 Mbps, il ritardo di trasmissione a un salto è 10 000 / 100 000 000 s = 0,1 ms. `[INT]` Con N link in serie (N-1 router) dello stesso rate e un solo pacchetto, il ritardo end-to-end di sola trasmissione è `N·L/R`.
+Il router lavora in modalità **store-and-forward**: l'intero pacchetto deve essere arrivato prima che possa iniziare la trasmissione sul link successivo. *Esempio svolto dalle slide*: con $L = 10$ kbit e $R = 100$ Mbps, il ritardo di trasmissione a un salto è $10\,000 / 100\,000\,000\text{ s} = 0{,}1$ ms. `[INT]` Con $N$ link in serie ($N-1$ router) dello stesso rate e un solo pacchetto, il ritardo end-to-end di sola trasmissione è $N\cdot L/R$.
 
 </td>
 <td valign="top" align="center">
@@ -157,7 +157,7 @@ Al centro sta un piccolo numero di grandi reti ben connesse: gli ISP **tier-1** 
 
 Un pacchetto subisce ritardo a ogni nodo, e il **ritardo nodale** è la somma di quattro componenti:
 
-`d_nodal = d_proc + d_queue + d_trans + d_prop`
+$$d_{nodal} = d_{proc} + d_{queue} + d_{trans} + d_{prop}$$
 
 <p align="center">
 <img src="img/01-ritardo-nodale.png" width="600" alt="Due host A e B inviano a un router: sono indicati elaborazione (nodal processing), accodamento (queueing), trasmissione e propagazione sul link verso il router successivo"><br>
@@ -166,31 +166,31 @@ Un pacchetto subisce ritardo a ogni nodo, e il **ritardo nodale** è la somma di
 
 | Componente | Significato | Formula/ordine di grandezza |
 |---|---|---|
-| `d_proc` | elaborazione: controllo errori sui bit, scelta del link d'uscita | tipicamente < microsecondi |
-| `d_queue` | attesa nel buffer d'uscita | dipende dalla congestione |
-| `d_trans` | spingere tutti i bit sul link | `L/R` (L bit, R bps) |
-| `d_prop` | propagazione nel mezzo | `d/s` (d = lunghezza del link, s ≈ 2·$10^{8}$ m/s) |
+| $d_{proc}$ | elaborazione: controllo errori sui bit, scelta del link d'uscita | tipicamente < microsecondi |
+| $d_{queue}$ | attesa nel buffer d'uscita | dipende dalla congestione |
+| $d_{trans}$ | spingere tutti i bit sul link | $L/R$ ($L$ bit, $R$ bps) |
+| $d_{prop}$ | propagazione nel mezzo | $d/s$ ($d$ = lunghezza del link, $s \approx 2\cdot10^{8}$ m/s) |
 
-La differenza concettuale più importante è tra `d_trans` e `d_prop`: la trasmissione dipende dalla lunghezza del pacchetto e dalla velocità del link, la propagazione dalla lunghezza fisica del link e dalla velocità del segnale.
+La differenza concettuale più importante è tra $d_{trans}$ e $d_{prop}$: la trasmissione dipende dalla lunghezza del pacchetto e dalla velocità del link, la propagazione dalla lunghezza fisica del link e dalla velocità del segnale.
 
 <p align="center">
 <img src="img/01-carovana.png" width="680" alt="Carovana di dieci auto davanti a un casello; altri due caselli distanti 100 km l'uno dall'altro"><br>
 <sub><i>Figura: l'analogia della carovana (slide 1-50).</i></sub>
 </p>
 
-*Analogia della carovana (esempio svolto dalle slide).* Un'auto è un bit, una carovana di 10 auto è un pacchetto, un casello è un link. Il casello serve un'auto in 12 s, quindi spingere la carovana sull'autostrada costa 12 · 10 = 120 s; le auto "propagano" a 100 km/h su 100 km, quindi l'ultima auto impiega 1 ora a raggiungere il secondo casello. La carovana è tutta in fila davanti al secondo casello dopo **62 minuti**. Se le auto viaggiano a 1000 km/h e il casello impiega 1 minuto per auto, la prima auto arriva al secondo casello dopo 7 minuti, quando tre auto sono ancora al primo: i primi bit possono arrivare al nodo successivo prima che il pacchetto sia stato trasmesso per intero (a differenza di quanto avviene con store-and-forward, dove il router non inizia a ritrasmettere fino all'arrivo dell'ultimo bit).
+*Analogia della carovana (esempio svolto dalle slide).* Un'auto è un bit, una carovana di 10 auto è un pacchetto, un casello è un link. Il casello serve un'auto in 12 s, quindi spingere la carovana sull'autostrada costa $12 \cdot 10 = 120$ s; le auto "propagano" a 100 km/h su 100 km, quindi l'ultima auto impiega 1 ora a raggiungere il secondo casello. La carovana è tutta in fila davanti al secondo casello dopo **62 minuti**. Se le auto viaggiano a 1000 km/h e il casello impiega 1 minuto per auto, la prima auto arriva al secondo casello dopo 7 minuti, quando tre auto sono ancora al primo: i primi bit possono arrivare al nodo successivo prima che il pacchetto sia stato trasmesso per intero (a differenza di quanto avviene con store-and-forward, dove il router non inizia a ritrasmettere fino all'arrivo dell'ultimo bit).
 
 <table>
 <tr>
 <td valign="top">
 
-**Ritardo di accodamento.** Sia `a` il tasso medio di arrivo dei pacchetti (pacchetti/s), `L` la lunghezza in bit, `R` la velocità del link: l'**intensità di traffico** è `La/R`. Se `La/R` è vicino a 0 il ritardo medio di coda è piccolo, se tende a 1 diventa grande, se `La/R > 1` arriva più lavoro di quello che si riesce a servire e il ritardo medio diventa infinito.
+**Ritardo di accodamento.** Sia $a$ il tasso medio di arrivo dei pacchetti (pacchetti/s), $L$ la lunghezza in bit, $R$ la velocità del link: l'**intensità di traffico** è $La/R$. Se $La/R$ è vicino a 0 il ritardo medio di coda è piccolo, se tende a 1 diventa grande, se $La/R > 1$ arriva più lavoro di quello che si riesce a servire e il ritardo medio diventa infinito.
 
 La **perdita** avviene quando un pacchetto trova pieno il buffer che precede il link; il pacchetto può essere ritrasmesso dal nodo precedente, dall'end system sorgente o non essere ritrasmesso affatto.
 
 **Traceroute** misura ritardo e percorso verso una destinazione. Per ogni router `i` sul cammino invia tre pacchetti con TTL `i`; il router `i` scarta il pacchetto e rimanda un messaggio al mittente, che misura il tempo fra invio e risposta. Un asterisco `*` indica nessuna risposta (probe perso o router che non risponde).
 
-Il **throughput** è la velocità (bit/unità di tempo) a cui i bit vengono trasferiti dal mittente al destinatario, istantaneo se misurato in un dato momento e medio se su un periodo lungo. Se un server con rate `Rs` è collegato a un client con rate `Rc` il throughput medio end-to-end è `min(Rs, Rc)`, e il link che ne fissa il valore è detto **bottleneck link**. In uno scenario con 10 connessioni che condividono equamente un link di backbone da `R` bps, il throughput per connessione è `min(Rc, Rs, R/10)`, anche se in pratica il collo di bottiglia è spesso `Rc` o `Rs`.
+Il **throughput** è la velocità (bit/unità di tempo) a cui i bit vengono trasferiti dal mittente al destinatario, istantaneo se misurato in un dato momento e medio se su un periodo lungo. Se un server con rate $R_s$ è collegato a un client con rate $R_c$ il throughput medio end-to-end è $\min(R_s, R_c)$, e il link che ne fissa il valore è detto **bottleneck link**. In uno scenario con 10 connessioni che condividono equamente un link di backbone da $R$ bps, il throughput per connessione è $\min(R_c, R_s, R/10)$, anche se in pratica il collo di bottiglia è spesso $R_c$ o $R_s$.
 
 </td>
 <td valign="top" align="center">
@@ -258,7 +258,7 @@ Fra il **1980 e il 1990** si ha la proliferazione di reti e protocolli: TCP/IP (
 
 ## Esercizi svolti collegati
 
-La formula del ritardo di coda con intensità di traffico β = a·L/R, e il suo uso nel tempo di risposta con cache, hanno un esercizio numerico in [08-esercizi-cap2.md](08-esercizi-cap2.md#esercizio-4-effetto-di-una-cache-web).
+La formula del ritardo di coda con intensità di traffico $\beta = a L/R$, e il suo uso nel tempo di risposta con cache, hanno un esercizio numerico in [08-esercizi-cap2.md](08-esercizi-cap2.md#esercizio-4-effetto-di-una-cache-web).
 I ritardi di trasmissione, propagazione, store-and-forward su catene di router, multiplexing statistico e colli di bottiglia sono svolti in:
 - [12 - Esercizi di Sereno (Capitoli 1 e 2)](12-esercizi-sereno-cap1-cap2.md#capitolo-1);
 - [17 - Esercizi numerici stile esame](17-esercizi-numerici-esame.md) (Esercizi 1, 2, 3, 4).
