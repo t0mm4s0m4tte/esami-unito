@@ -50,11 +50,11 @@ Gli **identificatori** sono interni (formati da attributi propri) o esterni (ott
 
 Le **generalizzazioni (ISA)** modellano che un'entità genitore ha entità figlie e vengono classificate lungo due assi: **totale** (t, ogni occorrenza del genitore appartiene a una figlia) o **parziale** (p); **esclusiva** (e) o **sovrapposta** (s). Le figlie ereditano attributi e relazioni del genitore. Una generalizzazione (p,s) si può rendere (p,e) aggiungendo un'entità "intersezione" (Studente-Lavoratore).
 
-Lo schema E-R si completa con la **documentazione**: un dizionario dei dati (entità e relazioni) e le **regole aziendali**, che sono o asserzioni, cioè vincoli ("il direttore afferisce al suo dipartimento"), o derivazioni ("budget = 3 × somma stipendi"), che il diagramma non riesce a esprimere. Come controllo finale vale il **vademecum**:
+Lo schema E-R si completa con la **documentazione**: un dizionario dei dati (entità e relazioni) e le **regole aziendali**, che sono o asserzioni, cioè vincoli ("il direttore afferisce al suo dipartimento"), o derivazioni ("budget = 3 $\times$ somma stipendi"), che il diagramma non riesce a esprimere. Come controllo finale vale il **vademecum**:
 - ogni entità ha un identificatore;
 - gli identificatori esterni sono (1,1);
 - niente cicli esterni né cicli ISA;
-- min ≤ max;
+- min $\le$ max;
 - gli attributi composti servono a raggruppare;
 - niente identificatori sulle relazioni.
 
@@ -79,12 +79,12 @@ Quanto alla **strategia** di costruzione dello schema, si può procedere top-dow
 
 Il prodotto della fase logica è lo schema relazionale; i passi sono la **ristrutturazione dello schema E-R** e la successiva traduzione. Il motivo della ristrutturazione è che lo schema concettuale non è ancora direttamente implementabile (il modello relazionale è "piatto") né ottimizzato; l'obiettivo è garantire l'integrità minimizzando il degrado prestazionale.
 
-Per valutare le prestazioni si considerano lo **spazio** (volume delle occorrenze) e il **tempo** (numero di occorrenze visitate). Le operazioni si dividono in **interattive** (frequenti e puntuali) e **batch** (rare e massive), con la regola **80-20** che dice che poche operazioni generano la gran parte del carico. Negli accessi, quelli in **scrittura pesano 2×** la lettura.
+Per valutare le prestazioni si considerano lo **spazio** (volume delle occorrenze) e il **tempo** (numero di occorrenze visitate). Le operazioni si dividono in **interattive** (frequenti e puntuali) e **batch** (rare e massive), con la regola **80-20** che dice che poche operazioni generano la gran parte del carico. Negli accessi, quelli in **scrittura pesano $2\times$** la lettura.
 
 L'**analisi di ridondanza** confronta il costo di mantenere un dato derivato con quello di ricalcolarlo. Esempio con Città (200 occorrenze) e Persona (1.000.000) e l'attributo derivato "n° abitanti" in Città:
 - Op1: 500 inserimenti persona/giorno. Senza ridondanza 500 S = 1000. Con: 500 S + 500 L + 500 S (Città) = 1000+500+1000 = 2500.
 - Op2: stampa città con abitanti, 2/giorno. Senza: 2 L + 10.000 L (residenze) = 10.002. Con: 2.
-- Totale (calcolo mio): senza ≈ 11.000, con ≈ 2.500. La ridondanza conviene (costo memoria < 1KB).
+- Totale (calcolo mio): senza $\approx 11.000$, con $\approx 2.500$. La ridondanza conviene (costo memoria < 1KB).
 
 Il bilancio qualitativo è riassunto in tabella:
 
@@ -135,6 +135,6 @@ Gli esercizi di progettazione non compaiono nello scritto ma nel **progetto di l
 - Derivare le dipendenze funzionali da uno schema E-R (vedi file 05).
 
 ## Dubbi
-- [DA VERIFICARE] Il calcolo ridondanza nelle note riporta "circa 3.500 vs 12.000 accessi/giorno"; coi dati dell'esempio io ottengo ≈2.500 vs ≈11.000 (stesso verdetto). Controllare sulle slide.
+- [DA VERIFICARE] Il calcolo ridondanza nelle note riporta "circa 3.500 vs 12.000 accessi/giorno"; coi dati dell'esempio io ottengo $\approx 2.500$ vs $\approx 11.000$ (stesso verdetto). Controllare sulle slide.
 - [DA VERIFICARE] Notazione grafica E-R (simboli per ISA, cardinalità, identificatori esterni): le note sono testuali, non ho i diagrammi.
 - [DA VERIFICARE] Lab 02 e Lab 06 non compaiono nelle note (numerazione salta): verificare se esistono nelle slide Lab.
