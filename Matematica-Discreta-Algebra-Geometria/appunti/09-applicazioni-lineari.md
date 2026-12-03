@@ -49,7 +49,7 @@ La procedura di calcolo, da usare sempre, è la seguente.
 **Esempi svolti (Es. 14.15)**, correggendo il testo estratto ($f_1: \mathbb{R}^3\to\mathbb{R}^2$, $f_1(x,y,z)=(x+y+z,\ 2x+3y+4z)$):
 - $f_1$: $A=\begin{pmatrix}1&1&1\\2&3&4\end{pmatrix}$; Ker: $x+y+z=0$, $y+2z=0 \Rightarrow (z,-2z,z) \Rightarrow$ base $(1,-2,1)$, dim 1; Im: rk 2 $\Rightarrow \text{Im}=\mathbb{R}^2$ (suriettiva); $1+2=3$ ✓.
 - $f_2: \mathbb{R}_2[x]\to\mathbb{R}$, $f_2(p)=p(1)+p(-1)$: su $a+bx+cx^2$ vale $2a+2c \Rightarrow \text{Ker}=\lbrace a=-c\rbrace$: base $\lbrace x,\ 1-x^2\rbrace$, dim 2; $\text{Im}=\mathbb{R}$ (dim 1); $2+1=3$ ✓.
-- $f_3: M_2(\mathbb{R})\to M_2(\mathbb{R})$, $f_3(A)=A-{}^tA$: Ker = matrici simmetriche (dim 3), Im = antisimmetriche (dim 1, generata da $\begin{pmatrix}0&1\\-1&0\end{pmatrix}$); $3+1=4$ ✓.
+- $f_3: M_2(\mathbb{R})\to M_2(\mathbb{R})$, $f_3(A)=A-{}^tA$: Ker $=$ matrici simmetriche (dim 3), Im $=$ antisimmetriche (dim 1, generata da $\begin{pmatrix}0&1\\-1&0\end{pmatrix}$); $3+1=4$ ✓.
 
 ## 3. Isomorfismi
 
@@ -66,7 +66,7 @@ Con base di arrivo $C'=\lbrace(1,-1),(0,1)\rbrace$ (segni ricostruiti dal risult
 
 Cambiare base significa riscrivere le stesse coordinate in un altro sistema di riferimento, e lo si fa con una matrice. La **matrice di cambiamento di base** da $B$ a $C$ è $M=[\text{id}]_B^C$, la cui colonna $j$ contiene le coordinate del vettore $v_j$ della vecchia base $B$ rispetto a $C$; essa soddisfa $[v]_C = M[v]_B$, e l'inversa $M^{-1}=[\text{id}]_C^B$ ha per colonne le coordinate dei vettori di $C$ rispetto a $B$.
 
-**Esempio 16.3**: $A$ = base canonica di $\mathbb{R}^3$, $B=\lbrace w_1=(1,2,3),\ w_2=(0,2,1),\ w_3=(0,1,1)\rbrace$ (colonne): $[\text{id}]_B^A = (w_1\mid w_2\mid w_3) = \begin{pmatrix}1&0&0\\2&2&1\\3&1&1\end{pmatrix}$; la matrice richiesta $[\text{id}]_A^B$ (da canonica a $B$) è la sua inversa: $\boldsymbol{\begin{pmatrix}1&0&0\\1&1&-1\\-4&-1&2\end{pmatrix}}$ (verificata).
+**Esempio 16.3**: $A =$ base canonica di $\mathbb{R}^3$, $B=\lbrace w_1=(1,2,3),\ w_2=(0,2,1),\ w_3=(0,1,1)\rbrace$ (colonne): $[\text{id}]_B^A = (w_1\mid w_2\mid w_3) = \begin{pmatrix}1&0&0\\2&2&1\\3&1&1\end{pmatrix}$; la matrice richiesta $[\text{id}]_A^B$ (da canonica a $B$) è la sua inversa: $\boldsymbol{\begin{pmatrix}1&0&0\\1&1&-1\\-4&-1&2\end{pmatrix}}$ (verificata).
 
 Sulla **composizione**, $f\circ g$ è lineare, $L_A\circ L_B = L_{AB}$ e $\boldsymbol{[g\circ f]_B^D = [g]_C^D\,[f]_B^C}$: il prodotto di matrici riflette esattamente la composizione di funzioni, ed è questa la vera ragione per cui il prodotto riga per colonna ha quella forma. Ne segue che $f$ è un isomorfismo $\iff [f]$ è invertibile, e allora $[f^{-1}]=[f]^{-1}$. Quando si cambiano contemporaneamente le basi di partenza e di arrivo vale il Cor 16.8: $[f]_{B_2}^{C_2} = [\text{id}_W]_{C_1}^{C_2}\cdot[f]_{B_1}^{C_1}\cdot[\text{id}_V]_{B_2}^{B_1}$.
 
@@ -87,8 +87,8 @@ Nucleo e immagine di endomorfismi di $\mathbb{R}_2[x]$, composizione, rango, cam
 - Scrivere $[f]_B^C$ con basi qualsiasi (calcolare le coordinate delle immagini con sistemi lineari); calcolare $f(v)$ tramite $[f(v)]_C=[f]\cdot[v]_B$.
 - Calcolare matrici di cambiamento di base e usarle per cambiare la matrice di un endomorfismo.
 - Dimostrare: Ker e Im sottospazi; iniettiva $\iff$ Ker$=0$; inversa lineare; composizione $\leftrightarrow$ prodotto; similitudine è equivalenza; matrici simili hanno stesso det e rango.
-- Quiz tipici: $f: \mathbb{R}^3\to\mathbb{R}^2$, $f(x,y,z)=(x+y,\ x+y)$ $\Rightarrow$ non iniettiva, non suriettiva (Im = retta); $(x+4y,\ x-2y)$ $\Rightarrow$ suriettiva (rk 2), Ker generato da $(0,0,1)$.
+- Quiz tipici: $f: \mathbb{R}^3\to\mathbb{R}^2$, $f(x,y,z)=(x+y,\ x+y)$ $\Rightarrow$ non iniettiva, non suriettiva (Im $=$ retta); $(x+4y,\ x-2y)$ $\Rightarrow$ suriettiva (rk 2), Ker generato da $(0,0,1)$.
 
 ## Dubbi
-- Il teorema della dimensione è enunciato senza dimostrazione nelle lezioni estratte (14.13): idea standard = completare una base di Ker a base di $V$ e mostrare che le immagini dei vettori aggiunti sono base di Im. [DA VERIFICARE se va dimostrato.]
+- Il teorema della dimensione è enunciato senza dimostrazione nelle lezioni estratte (14.13): idea standard $=$ completare una base di Ker a base di $V$ e mostrare che le immagini dei vettori aggiunti sono base di Im. [DA VERIFICARE se va dimostrato.]
 - Es. 15.14: matrice di $f: \mathbb{C}^2\to\mathbb{C}^3$ rispetto a basi non canoniche: l'enunciato di $f$ ha segni persi, risultato nel PDF $\begin{pmatrix}1/2&5/2\\3/2&-1/2\\-1/2&-1/2\end{pmatrix}$ non verificato qui.
