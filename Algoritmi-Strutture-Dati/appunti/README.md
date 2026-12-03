@@ -58,7 +58,7 @@ Le dimostrazioni ricorrenti da saper rifare sono:
 All'orale contano soprattutto definizioni, confronti e "perché". Sul versante delle definizioni: algoritmo, correttezza parziale e totale, Θ come relazione di equivalenza e O come pre-ordine, limiti superiore e inferiore e gap, algoritmo ottimo, e la distinzione fra sottostruttura ottima con sottoproblemi ripetuti (programmazione dinamica) e greedy. Sul versante dei confronti: Merge vs Quick vs Heap (casi e spazio), array vs liste, concatenamento vs indirizzamento aperto, BST vs R-N, BFS vs DFS, Kruskal vs Prim, matrice vs liste di adiacenza.
 
 Le domande "perché" attese sono queste:
-- perché Counting sort non viola il limite n log n;
+- perché Counting sort non viola il limite $n \log n$;
 - perché si inserisce rosso;
 - perché la rotazione preserva il BST;
 - perché un back edge è un ciclo;

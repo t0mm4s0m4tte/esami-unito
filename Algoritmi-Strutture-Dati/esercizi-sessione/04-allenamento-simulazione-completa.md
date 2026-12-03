@@ -25,7 +25,7 @@ Stabilire se ciascuna delle seguenti affermazioni è **VERA** o **FALSA**, giust
    Determinare l'ordine di grandezza asintotico esatto $\Theta(\cdot)$ e verificare perché il Teorema Master nella forma base a 3 casi richiede attenzione sul gap polinomiale.
 2. **(2 pt)** Sia $T$ un **albero binario semicompleto** (*nearly complete binary tree*, come un Heap binario) con $n$ nodi e altezza $h = \lfloor \log_2 n \rfloor$:
    - Dimostrare che in un albero binario completo di altezza $h$ il numero totale di nodi è $2^{h+1} - 1$ e il numero di foglie è $2^h$.
-   - Dimostrare che in un heap di $n$ elementi memorizzato in un array `H[0..n-1]` (indicizzazione 0-based: `left(i) = 2i+1`, `right(i) = 2i+2`), le foglie occupano esattamente le posizioni da $\lfloor n/2 \rfloor$ a $n - 1$.
+   - Dimostrare che in un heap di $n$ elementi memorizzato in un array `H[0..n-1]` (indicizzazione 0-based: $left(i) = 2i+1$, $right(i) = 2i+2$), le foglie occupano esattamente le posizioni da $\lfloor n/2 \rfloor$ a $n - 1$.
 
 ---
 

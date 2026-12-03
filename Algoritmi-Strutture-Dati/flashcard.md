@@ -93,7 +93,7 @@ R: Con hardware 1000 volte più veloce $2^{D'}/1000=2^D \Rightarrow D'=D+\log_2(
 D: Definizioni formali di O, Ω, Θ, o.
 R: $O$: $\exists c\gt 0,\ n_0\ \forall n\gt n_0:\ f\le c\cdot g$. $\Omega$: $c\cdot g\le f$. $\Theta$: $c_1\cdot g\le f\le c_2\cdot g$, cioè $\Theta=O\cap\Omega$. $o$: $\lim f/g=0$ (allora $f\in O(g)$ e $g\notin O(f)$).
 
-D: Criterio del limite: lim f/g = a.
+D: Criterio del limite: $\lim f/g = a$.
 R: $0\le a\lt \infty \Rightarrow O$; $0\lt a\le\infty \Rightarrow \Omega$; $0\lt a\lt \infty \Rightarrow \Theta$.
 
 D: Relazione tra O e Ω?
@@ -226,7 +226,7 @@ R: Non ordinato: $O(1)$, $O(N)$, $O(N)$. Ordinato: insert $O(N)$ (scambi all'ind
 D: Array ridimensionabile: costo ammortizzato con incremento +1 vs raddoppio?
 R: $+1$: copia a ogni insert su array pieno, $O(m)$ ammortizzato per insert. Raddoppio: l'$i$-esima insert costa $i$ se $i-1$ è potenza di 2, altrimenti 1; totale di $m$ insert $\lt 3m \Rightarrow O(1)$ ammortizzato (fonte: slide 08, aggregazione, $\sum \le m + 2m = 3m$).
 
-D: Perché contrarre l'array a 1/4 e non a 1/2?
+D: Perché contrarre l'array a $1/4$ e non a $1/2$?
 R: Contraendo (dimezzando) a $1/4$ di riempimento si evita che una sequenza di insert/delete a cavallo della soglia causi copie continue.
 
 D: Analisi ammortizzata vs caso medio?

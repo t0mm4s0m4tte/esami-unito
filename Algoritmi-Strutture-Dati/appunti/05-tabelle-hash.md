@@ -29,7 +29,7 @@ Un esempio mostra quanto sia grave: con 20.000 studenti e matricola a 6 cifre ($
 
 ## Hashing
 
-Si introduce una funzione $\boldsymbol{h: U \to \lbrace 0,\dots,m-1\rbrace}$ con $m \ll \lvert U\rvert$, che assegna a ogni chiave una cella (valore hash). Perdendo la corrispondenza uno-a-uno tra chiave e posizione, due chiavi diverse possono finire nella stessa cella: sono le **collisioni** ($k_1\ne k_2$, $h(k_1)=h(k_2)$), inevitabili per il principio dei cassetti. Solo con un insieme di chiavi statico e noto si può avere un hash perfetto. Per questo una buona h deve ripartire le chiavi in modo uniforme: con $U=\lbrace 00..99\rbrace$ e $m=10$, $k \bmod 10$ mette 10 chiavi in ogni cella, mentre (somma delle cifre) mod 10 è sbilanciata (la cella 0 contiene solo 00, la cella 9 ne contiene 10). Formalmente l'**uniformità semplice** richiede $\lvert h^{-1}(i)\rvert = \lvert h^{-1}(j)\rvert$ per ogni $i,j$, cioè ogni cella ugualmente probabile.
+Si introduce una funzione $\boldsymbol{h: U \to \lbrace 0,\dots,m-1\rbrace}$ con $m \ll \lvert U\rvert$, che assegna a ogni chiave una cella (valore hash). Perdendo la corrispondenza uno-a-uno tra chiave e posizione, due chiavi diverse possono finire nella stessa cella: sono le **collisioni** ($k_1\ne k_2$, $h(k_1)=h(k_2)$), inevitabili per il principio dei cassetti. Solo con un insieme di chiavi statico e noto si può avere un hash perfetto. Per questo una buona h deve ripartire le chiavi in modo uniforme: con $U=\lbrace 00..99\rbrace$ e $m=10$, $k \bmod 10$ mette 10 chiavi in ogni cella, mentre (somma delle cifre) $\bmod 10$ è sbilanciata (la cella 0 contiene solo 00, la cella 9 ne contiene 10). Formalmente l'**uniformità semplice** richiede $\lvert h^{-1}(i)\rvert = \lvert h^{-1}(j)\rvert$ per ogni $i,j$, cioè ogni cella ugualmente probabile.
 
 <p align="center">
 <img src="img/05-funzione-hash.png" width="560" alt="Universo U con le chiavi presenti e una funzione h(k) = k mod 5 che le assegna alle celle di una tavola hash T"><br>
@@ -64,7 +64,7 @@ Nell'ipotesi di hashing uniforme, le ispezioni attese sono $\boldsymbol{\le \fra
 
 ## Analisi del concatenamento (slide 11)
 
-Il caso peggiore si realizza, per esempio, con m=200 e h(k)=k mod 200 se le chiavi 000123, 100323, 123723, 343123, 333123... cadono tutte nella stessa cella: $\Theta(n)$.
+Il caso peggiore si realizza, per esempio, con $m=200$ e $h(k)=k \bmod 200$ se le chiavi 000123, 100323, 123723, 343123, 333123... cadono tutte nella stessa cella: $\Theta(n)$.
 
 Per la **ricerca senza successo** si paga $\Theta(1)$ per calcolare h e poi si percorre una lista di lunghezza media $\bar{n} = (n_0+\dots+n_{m-1})/m = n/m = \alpha$, in totale $\Theta(1+\alpha)$.
 

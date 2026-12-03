@@ -59,7 +59,7 @@ La correttezza discende dal teorema del taglio: l'arco $(u,w)$ tra le componenti
 
 
 ### Prim (basato sui vertici)
-Prim ha invece una visione locale: cresce un solo albero a partire da un vertice arbitrario e a ogni passo aggiunge l'arco più leggero tra l'albero e il resto del grafo. Si usa una coda di **min-priorità** (heap) in cui v.key è il peso del più leggero arco che collega v all'albero (∞ se non ce ne sono), con le operazioni **Extract-Min** e **Decrease-Key**. La correttezza è la stessa: Extract-Min seleziona l'arco leggero del taglio $(A, V\setminus A)$, che rispetta $A$, quindi sicuro.
+Prim ha invece una visione locale: cresce un solo albero a partire da un vertice arbitrario e a ogni passo aggiunge l'arco più leggero tra l'albero e il resto del grafo. Si usa una coda di **min-priorità** (heap) in cui v.key è il peso del più leggero arco che collega v all'albero ($\infty$ se non ce ne sono), con le operazioni **Extract-Min** e **Decrease-Key**. La correttezza è la stessa: Extract-Min seleziona l'arco leggero del taglio $(A, V\setminus A)$, che rispetta $A$, quindi sicuro.
 
 Con un heap min il costo è: BuildHeap $O(n \log n)$ nel doc (in realtà $O(n)$, vedi 08), n Extract-Min per $O(n \log n)$ e al più m Decrease-Key per $O(m \log n)$, cioè $O(m \log n)$. In sintesi la complessità è la stessa di Kruskal; cambia l'approccio: Kruskal ordina tutti gli archi e usa Union-Find, Prim lavora sulla frontiera con una coda di priorità.
 
@@ -103,7 +103,7 @@ Dijkstra(G,w,s)
     for all v in Adj[u]: if v.d > u.d + w(u,v): v.d<-u.d+w(u,v); v.π<-u; Decrease-Key(v,v.d,Q)
 ```
 
-Esempio del doc (5 vertici): le estrazioni avvengono con d = 0, 5, 7, 8, 9, con aggiornamenti 10->8, ∞->14->13, ∞->7, 8+1=9. [DA VERIFICARE: il grafo non è riportato nel testo, solo la traccia.]
+Esempio del doc (5 vertici): le estrazioni avvengono con $d = 0, 5, 7, 8, 9$, con aggiornamenti $10\to8$, $\infty\to14\to13$, $\infty\to7$, $8+1=9$. [DA VERIFICARE: il grafo non è riportato nel testo, solo la traccia.]
 
 <div align="center">
 
@@ -134,7 +134,7 @@ Esempio del doc (5 vertici): le estrazioni avvengono con d = 0, 5, 7, 8, 9, con 
 ### Teorema del taglio e greedy
 La **dimostrazione del teorema del taglio** è questa. Sia $T$ un MST con $A\subseteq T$ e $(u,v)$ un arco leggero non in $T$. Aggiungere $(u,v)$ a $T$ crea un ciclo, che attraversa il taglio con un altro arco $(x,y)$. Il nuovo albero $T' = T \setminus \lbrace(x,y)\rbrace \cup \lbrace(u,v)\rbrace$ ha $w(T') = w(T) - w(x,y) + w(u,v) \le w(T) \le w(T')$, quindi $T'$ è un MST e contiene $A\cup\lbrace(u,v)\rbrace$. Il **corollario** è che se $C$ è una componente (un albero) della foresta $G_A=(V,A)$ e $(u,v)$ è leggero per $(V_C, V\setminus V_C)$, allora $(u,v)$ è sicuro.
 
-Per quanto riguarda il greedy in generale, servono una scelta greedy (un criterio di appetibilità tale che ogni soluzione ottima si possa modificare in un'altra ottima che lo rispetta) e una sottostruttura ottima. L'esempio didattico è il resto. Per 72 centesimi con monete da 50, 10, 1 il greedy dà 50+10+10+1+1 ed è ottimo. Introducendo una moneta da 11c, la slide 18 (livello 1) mostra per 15 centesimi il greedy 11+4×1 (5 monete), ma nel testo estratto non riporta alcuna soluzione migliore: e infatti con tagli 50, 10, 11, 1 quella soluzione è ottima (l'alternativa 10+5×1 ne usa 6), quindi l'esempio del 15 non è un controesempio (possibile errore della slide, o parte grafica non estraibile). Un vero controesempio, verificato a mano da me (livello 4), è 20 centesimi: il greedy dà 11+9×1 (10 monete) mentre 10+10 ne usa 2. [ASSUNZIONE: da verificare: la scelta del 20 come controesempio non proviene dalla slide] In ogni caso il greedy non è sempre ottimo.
+Per quanto riguarda il greedy in generale, servono una scelta greedy (un criterio di appetibilità tale che ogni soluzione ottima si possa modificare in un'altra ottima che lo rispetta) e una sottostruttura ottima. L'esempio didattico è il resto. Per 72 centesimi con monete da 50, 10, 1 il greedy dà $50+10+10+1+1$ ed è ottimo. Introducendo una moneta da 11c, la slide 18 (livello 1) mostra per 15 centesimi il greedy $11+4\times1$ (5 monete), ma nel testo estratto non riporta alcuna soluzione migliore: e infatti con tagli 50, 10, 11, 1 quella soluzione è ottima (l'alternativa $10+5\times1$ ne usa 6), quindi l'esempio del 15 non è un controesempio (possibile errore della slide, o parte grafica non estraibile). Un vero controesempio, verificato a mano da me (livello 4), è 20 centesimi: il greedy dà $11+9\times1$ (10 monete) mentre $10+10$ ne usa 2. [ASSUNZIONE: da verificare: la scelta del 20 come controesempio non proviene dalla slide] In ogni caso il greedy non è sempre ottimo.
 
 ### Kruskal e Union-Find
 Lo pseudocodice di **MST-Kruskal** usa A (lista degli archi scelti), L (archi ordinati per peso) e P (partizione, cioè Union-Find): `while L≠nil: (u,w)=Head(L); if Find(u,P)≠Find(w,P) then A:=A∪{(u,w)}; Union(u,w,P)`; L:=Tail(L). L'**invariante** ha quattro punti:

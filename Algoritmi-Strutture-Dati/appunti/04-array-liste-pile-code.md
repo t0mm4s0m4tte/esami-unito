@@ -14,7 +14,7 @@ Il file confronta le due strutture di base con cui si realizza un insieme dinami
 
 ## Array
 
-L'array ha un grande vantaggio, l'accesso per indice in $O(1)$, e un limite, la capacità fissa M. Quanto costano le operazioni dipende da se si mantiene l'ordine. In un array non ordinato l'inserimento è banale (si scrive in posizione N+1 e si incrementa N), mentre cercare o cancellare costa $O(N)$ perché bisogna scorrere. In un array ordinato la ricerca diventa logaritmica grazie alla ricerca binaria, ma si paga l'inserimento, perché il nuovo elemento va portato al suo posto con scambi successivi all'indietro, e anche la cancellazione, perché dopo aver trovato l'elemento in log N occorre compattare l'array in tempo lineare.
+L'array ha un grande vantaggio, l'accesso per indice in $O(1)$, e un limite, la capacità fissa $M$. Quanto costano le operazioni dipende da se si mantiene l'ordine. In un array non ordinato l'inserimento è banale (si scrive in posizione $N+1$ e si incrementa $N$), mentre cercare o cancellare costa $O(N)$ perché bisogna scorrere. In un array ordinato la ricerca diventa logaritmica grazie alla ricerca binaria, ma si paga l'inserimento, perché il nuovo elemento va portato al suo posto con scambi successivi all'indietro, e anche la cancellazione, perché dopo aver trovato l'elemento in $\log N$ occorre compattare l'array in tempo lineare.
 
 <p align="center">
 <img src="img/04-array-indirizzo.png" width="560" alt="Array di caratteri con l'indirizzo base e la formula per calcolare l'indirizzo dell'elemento i"><br>
@@ -32,7 +32,7 @@ L'array ha un grande vantaggio, l'accesso per indice in $O(1)$, e un limite, la 
 |---|---|---|
 | insert | $O(1)$ (scrivi in posizione N+1, N++) | $O(N)$ (aggiungi in coda e fai "scendere" con scambi) |
 | search | $O(N)$ | $O(\log N)$ (binary search) |
-| delete | $O(N)$ (un passaggio: sposta A[i] in A[i-deleted]) | $O(N)$ (trovi in log N ma il compattamento è lineare) |
+| delete | $O(N)$ (un passaggio: sposta A[i] in A[i-deleted]) | $O(N)$ (trovi in $\log N$ ma il compattamento è lineare) |
 
 Il limite di capacità si supera con un **array ridimensionabile**: quando è pieno si alloca un nuovo blocco e si copiano gli N elementi (costo $O(N)$). La politica con cui si sceglie la nuova dimensione è decisiva. Con un incremento unitario (+1) ogni inserimento su array pieno copia tutto, quindi il costo ammortizzato è $O(m)$ per inserimento: non scala. Con il **raddoppio** ($M \to 2M$) la i-esima insert costa $i$ solo se $i-1$ è una potenza di 2 e 1 altrimenti, cosicché il costo totale di $m$ inserimenti è $\boldsymbol{\lt  3m}$, cioè $O(1)$ ammortizzato. Il risparmio viene dal fatto che le copie costose sono rare e sempre più distanziate. Per non sprecare memoria anche in discesa, si contrae (dimezza) quando gli elementi scendono a $\boldsymbol{1/4}$ della capacità: scegliere $1/4$ e non $1/2$ evita che una sequenza di insert e delete a cavallo della soglia faccia copiare continuamente.
 
@@ -169,7 +169,7 @@ Gli esercizi su liste (Multiples, Rank, Reverse, Palindrome, OddEven, operazioni
 - Implementare pila/coda su array circolare (condizioni piena/vuota con modulo).
 
 **Orale**
-- Confronto array/lista per ogni operazione; perché la contrazione a 1/4 e non a 1/2; perché SLOW-REVERSE è quadratico; split lento/veloce.
+- Confronto array/lista per ogni operazione; perché la contrazione a $1/4$ e non a $1/2$; perché SLOW-REVERSE è quadratico; split lento/veloce.
 
 ## Dubbi
 - Nel doc l'inserimento in array ordinato è chiamato "bubble down/risalire" in modo ambiguo (idea: scambi successivi all'indietro).
