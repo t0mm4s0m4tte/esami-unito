@@ -58,7 +58,7 @@ Una riga (o colonna) nulla, o due righe uguali, forzano $\det=0$, e più in gene
 
 Il **metodo pratico** è dunque ridurre a scalini con Gauss tenendo il conto di come cambia il determinante (scambio $\Rightarrow\times(-1)$, moltiplicazione di una riga per $c\Rightarrow\times c$) e infine moltiplicare i pivot.
 
-**Esempio svolto** (Es. 10.2): $A=\begin{pmatrix}1&2&3\\4&5&6\\7&8&9\end{pmatrix}$; si toglie la riga 1 dalle righe 2 e 3 (mossa del 3° tipo, $\det$ invariato): $\begin{pmatrix}1&2&3\\3&3&3\\6&6&6\end{pmatrix}$; poi $R_3\to R_3-2R_2 \Rightarrow$ riga nulla $\Rightarrow$ $\boldsymbol{\det A=0}$ (rango 2: nullspace generato da $(1,-2,1)$).
+**Esempio svolto** (Es. 10.2): $A=\begin{pmatrix}1&2&3\\4&5&6\\7&8&9\end{pmatrix}$; si toglie la riga 1 dalle righe 2 e 3 (mossa del $3^{\circ}$ tipo, $\det$ invariato): $\begin{pmatrix}1&2&3\\3&3&3\\6&6&6\end{pmatrix}$; poi $R_3\to R_3-2R_2 \Rightarrow$ riga nulla $\Rightarrow$ $\boldsymbol{\det A=0}$ (rango 2: nullspace generato da $(1,-2,1)$).
 
 **Esempio**: $M=\begin{pmatrix}1&2&3\\4&5&6\\7&8&10\end{pmatrix}$: $\det = \mathbf{-3}$ (Gauss: pivot $1$, $-3$, e dopo l'ultima riduzione $1$: $1\cdot(-3)\cdot 1 = -3$), rango 3.
 
