@@ -88,7 +88,7 @@ Le connessioni sono di due tipi. In HTTP **non persistente** si apre una conness
 
 Il **RTT** (*round-trip time*) è il tempo per un piccolo pacchetto per andare dal client al server e tornare. Per ogni oggetto in HTTP non persistente servono 1 RTT per aprire la connessione TCP, 1 RTT per la richiesta HTTP e i primi byte di risposta e il tempo di trasmissione del file:
 
-`tempo di risposta non persistente = 2·RTT + tempo di trasmissione del file`
+$$\text{tempo di risposta non persistente} = 2\,RTT + \text{tempo di trasmissione del file}$$
 
 </td>
 <td valign="top" align="center">
@@ -100,7 +100,7 @@ Il **RTT** (*round-trip time*) è il tempo per un piccolo pacchetto per andare d
 </table>
 
 
-Questo costa 2 RTT per oggetto e overhead di sistema operativo per ogni connessione, e i browser reagiscono aprendo più connessioni parallele. Con HTTP persistente il server lascia aperta la connessione e il client manda le richieste appena incontra un oggetto referenziato: può bastare un solo RTT per tutti gli oggetti referenziati, dimezzando il tempo di risposta. `[INT]` Per la pagina dell'esempio (1 file base + 10 immagini, ignorando i tempi di trasmissione): non persistente seriale 11 · 2 = 22 RTT; persistente con richieste in pipeline 2 RTT per il file base (connessione + richiesta) più 1 RTT per tutte le immagini, cioè circa 3 RTT.
+Questo costa 2 RTT per oggetto e overhead di sistema operativo per ogni connessione, e i browser reagiscono aprendo più connessioni parallele. Con HTTP persistente il server lascia aperta la connessione e il client manda le richieste appena incontra un oggetto referenziato: può bastare un solo RTT per tutti gli oggetti referenziati, dimezzando il tempo di risposta. `[INT]` Per la pagina dell'esempio (1 file base + 10 immagini, ignorando i tempi di trasmissione): non persistente seriale $11 \cdot 2 = 22$ RTT; persistente con richieste in pipeline 2 RTT per il file base (connessione + richiesta) più 1 RTT per tutte le immagini, cioè circa 3 RTT.
 
 Un **messaggio di richiesta** HTTP è in formato ASCII leggibile: una *request line* (metodo, URL, versione, per esempio `GET /index.html HTTP/1.1`), poi righe di header (`Host`, `User-Agent`, `Accept`, `Accept-Language`, `Accept-Encoding`, `Connection: keep-alive`), e una riga vuota (CR LF) che chiude gli header; nelle POST segue il corpo. Ogni riga termina con CR e LF. I metodi sono:
 
@@ -154,7 +154,7 @@ Il rischio riguarda la **privacy**. I cookie di *prima parte* vengono dal sito s
 
 Una **web cache** (o *proxy server*) soddisfa le richieste senza coinvolgere il server di origine. Il browser è configurato per mandare tutte le richieste alla cache: se l'oggetto è presente, lo restituisce; altrimenti lo chiede all'origine, lo salva e lo inoltra al client. La cache è quindi server per il client originario e client per l'origine, e il server di origine indica nell'header quali oggetti possono essere messi in cache. I vantaggi sono la riduzione del tempo di risposta (la cache è vicina al client), la riduzione del traffico sul link d'accesso dell'istituzione e, dato che Internet è piena di cache, la possibilità anche per content provider "poveri" di distribuire contenuti efficacemente.
 
-*Esempio svolto dalle slide.* Un'istituzione ha un link d'accesso da 1,54 Mbps verso Internet e una LAN da 1 Gbps; l'RTT dal router istituzionale ai server di origine è 2 s; gli oggetti sono da 100 kbit e le richieste dei browser sono 15 al secondo, quindi il traffico verso i browser è 15 · 100 kbit = 1,50 Mbps. Allora l'utilizzazione del link d'accesso è 1,50 / 1,54 = **0,97** (ritardo di coda dell'ordine dei minuti), l'utilizzazione della LAN è **0,0015**, e il ritardo end-to-end è ritardo Internet + ritardo d'accesso + ritardo LAN = 2 s + minuti + microsecondi.
+*Esempio svolto dalle slide.* Un'istituzione ha un link d'accesso da 1,54 Mbps verso Internet e una LAN da 1 Gbps; l'RTT dal router istituzionale ai server di origine è 2 s; gli oggetti sono da 100 kbit e le richieste dei browser sono 15 al secondo, quindi il traffico verso i browser è $15 \cdot 100\text{ kbit} = 1{,}50$ Mbps. Allora l'utilizzazione del link d'accesso è $1{,}50 / 1{,}54 =$ **0,97** (ritardo di coda dell'ordine dei minuti), l'utilizzazione della LAN è **0,0015**, e il ritardo end-to-end è ritardo Internet + ritardo d'accesso + ritardo LAN = 2 s + minuti + microsecondi.
 
 </td>
 <td valign="top" align="center">
@@ -167,7 +167,7 @@ Una **web cache** (o *proxy server*) soddisfa le richieste senza coinvolgere il 
 
 
 - *Opzione 1:* comprare un link d'accesso da 154 Mbps. L'utilizzazione scende a **0,0097** e il ritardo di accesso a millisecondi, ma è costoso.
-- *Opzione 2:* installare una cache locale (economica). Con **hit rate 0,4** il 40% delle richieste è servito dalla cache in pochi ms e il 60% va all'origine. Il traffico sul link d'accesso è 0,6 · 1,50 = **0,9 Mbps**, utilizzazione 0,9 / 1,54 = **0,58**, con ritardo di coda in ms. Il ritardo medio è `0,6 · 2,01 + 0,4 · (~ms) ≈ 1,2 s`: inferiore al link da 154 Mbps e più economico.
+- *Opzione 2:* installare una cache locale (economica). Con **hit rate 0,4** il 40% delle richieste è servito dalla cache in pochi ms e il 60% va all'origine. Il traffico sul link d'accesso è $0{,}6 \cdot 1{,}50 =$ **0,9 Mbps**, utilizzazione $0{,}9 / 1{,}54 =$ **0,58**, con ritardo di coda in ms. Il ritardo medio è $0{,}6 \cdot 2{,}01 + 0{,}4 \cdot (\sim\text{ms}) \approx 1{,}2$ s: inferiore al link da 154 Mbps e più economico.
 
 
 <table>
@@ -313,13 +313,13 @@ Sulla **sicurezza** del DNS, gli attacchi **DDoS** ai root server (bombardamento
 
 ## Distribuzione di file: client-server contro P2P
 
-Il problema posto è: quanto tempo serve per distribuire un file di dimensione `F` da un server a `N` peer? La risorsa limitata è la capacità di upload e download: `u_s` è la capacità di upload del server, `u_i` e `d_i` quella di upload e download del peer `i`, e la rete è supposta con banda abbondante.
+Il problema posto è: quanto tempo serve per distribuire un file di dimensione $F$ da un server a $N$ peer? La risorsa limitata è la capacità di upload e download: $u_s$ è la capacità di upload del server, $u_i$ e $d_i$ quella di upload e download del peer $i$, e la rete è supposta con banda abbondante.
 
-Nel modello **client-server** il server deve inviare in sequenza `N` copie, e inviarne una richiede `F/u_s`, quindi `N·F/u_s` in totale; inoltre ogni client deve scaricare una copia, e il più lento impiega `F/d_min`, con `d_min` la minima velocità di download fra i client. Il tempo di distribuzione è quindi limitato inferiormente da:
+Nel modello **client-server** il server deve inviare in sequenza $N$ copie, e inviarne una richiede $F/u_s$, quindi $N F/u_s$ in totale; inoltre ogni client deve scaricare una copia, e il più lento impiega $F/d_{min}$, con $d_{min}$ la minima velocità di download fra i client. Il tempo di distribuzione è quindi limitato inferiormente da:
 
-`D_c-s ≥ max{ N·F/u_s , F/d_min }`
+$$D_{cs} \ge \max\left\{ \frac{N F}{u_s},\ \frac{F}{d_{min}} \right\}$$
 
-Cresce **linearmente** con `N`. Le slide disponibili finiscono qui: il caso P2P, il video streaming con le CDN e il socket programming mancano ancora.
+Cresce **linearmente** con $N$. Le slide disponibili finiscono qui: il caso P2P, il video streaming con le CDN e il socket programming mancano ancora.
 
 ## Esercizi svolti collegati
 
@@ -336,7 +336,7 @@ Per gli esercizi:
 2. fare i conti dell'esempio della cache: utilizzazione del link di accesso con un certo hit rate, e ritardo medio come media pesata fra origine e cache;
 3. scrivere o leggere una richiesta e una risposta HTTP (metodi, header, codici di stato) e una sessione SMTP (`HELO`, `MAIL FROM`, `RCPT TO`, `DATA`, `.`, `QUIT`);
 4. seguire una risoluzione DNS indicando quali server vengono interrogati e quali record (A, NS, CNAME, MX) vengono restituiti, in versione iterativa e ricorsiva;
-5. calcolare il limite inferiore `D_c-s` per la distribuzione di un file.
+5. calcolare il limite inferiore $D_{cs}$ per la distribuzione di un file.
 
 Per la teoria bisogna saper spiegare:
 
