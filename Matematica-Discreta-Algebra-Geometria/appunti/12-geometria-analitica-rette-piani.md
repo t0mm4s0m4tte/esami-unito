@@ -52,9 +52,9 @@ $\boldsymbol{v\times w = (v_2w_3-v_3w_2,\ v_3w_1-v_1w_3,\ v_1w_2-v_2w_1)}$
 
 
 Le proprietà da sapere, con la dimostrazione che il docente può chiedere:
-- **$v\times w$ è ortogonale sia a $v$ che a $w$** (Prop 22.15). Basta calcolare $\langle v\times w,v\rangle$ = sviluppo di Laplace sull'ultima colonna del determinante con due colonne uguali $(v,w,v)$ $=0$; analogamente per $w$.
+- **$v\times w$ è ortogonale sia a $v$ che a $w$** (Prop 22.15). Basta calcolare $\langle v\times w,v\rangle =$ sviluppo di Laplace sull'ultima colonna del determinante con due colonne uguali $(v,w,v)$ $=0$; analogamente per $w$.
 - **$v\times w=0 \iff v$ e $w$ sono dipendenti** (Prop 22.16): il vettore è nullo $\iff$ i tre minori $2\times 2$ sono nulli $\iff \text{rk}(v\mid w)\le 1$. Se $v,w$ sono indipendenti, la terna $(v,w,v\times w)$ è una base di $\mathbb{R}^3$ (Cor 22.17).
-- $\boldsymbol{\lVert v\times w\rVert^2+\langle v,w\rangle^2 = \lVert v\rVert^2\lVert w\rVert^2}$ (identità di Lagrange, Prop 23.1, si prova sviluppando i quadrati in coordinate). Da qui, con $\langle v,w\rangle=\lVert v\rVert\lVert w\rVert\cos\theta$, si ottiene $\boldsymbol{\lVert v\times w\rVert = \lVert v\rVert\lVert w\rVert\sin\theta}$ = area del parallelogramma di lati $v,w$ (Cor 23.3 e Prop 23.2, base per altezza).
+- $\boldsymbol{\lVert v\times w\rVert^2+\langle v,w\rangle^2 = \lVert v\rVert^2\lVert w\rVert^2}$ (identità di Lagrange, Prop 23.1, si prova sviluppando i quadrati in coordinate). Da qui, con $\langle v,w\rangle=\lVert v\rVert\lVert w\rVert\cos\theta$, si ottiene $\boldsymbol{\lVert v\times w\rVert = \lVert v\rVert\lVert w\rVert\sin\theta} =$ area del parallelogramma di lati $v,w$ (Cor 23.3 e Prop 23.2, base per altezza).
 - La terna $(v,w,v\times w)$ è una **base positiva**: $\det(v\mid w\mid v\times w) = d_1^2+d_2^2+d_3^2 \gt 0$ (Prop 23.4, sviluppo sull'ultima colonna). È la "regola della mano destra". Quindi $v\times w$ si può definire geometricamente come l'unico vettore ortogonale a $v$ e $w$, di lunghezza pari all'area del parallelogramma e orientato positivamente.
 - Il prodotto è **antisimmetrico** ($v\times w = -w\times v$) e **bilineare**, ma **non associativo**: $(e_1\times e_2)\times e_2 = e_3\times e_2 = -e_1$ mentre $e_1\times(e_2\times e_2)=0$. Nel testo estratto il segno è perso: con la definizione si ha $e_3\times e_2=-e_1$ [ricostruito].
 
