@@ -40,7 +40,7 @@ $$
 A^{100} = M D^{100} M^{-1} = \begin{pmatrix}3^{100} & -4\,(3^{100}-2^{100})\\ 0 & 2^{100}\end{pmatrix}
 $$
 
-(controllo per $k=2$: $A^2=\begin{pmatrix}9&-20\\0&4\end{pmatrix}$ = formula con $3^2=9$, $-4(9-4)=-20$ ✓).
+(controllo per $k=2$: $A^2=\begin{pmatrix}9&-20\\0&4\end{pmatrix} =$ formula con $3^2=9$, $-4(9-4)=-20$ ✓).
 
 ## 3. Polinomio caratteristico
 
@@ -103,7 +103,7 @@ La matrice con parametro $k$ (autovalori, molteplicità algebrica e geometrica, 
 ## Cose da saper fare all'esame
 - Calcolare $p_A$, autovalori (con le molteplicità), autospazi con basi, decidere la diagonalizzabilità su $\mathbb{R}$ (e su $\mathbb{C}$), trovare $M$ e $D$ (verificando $AM=MD$), calcolare $A^k$.
 - Discutere la diagonalizzabilità al variare di un parametro (casi critici: autovalori che coincidono $\Rightarrow$ calcolare $m_g$).
-- Dimostrare: Prop 17.13 (autovalori = radici), invarianza di $p_A$ per similitudine, Prop 18.1 (indipendenza di autovettori con autovalori distinti), Cor 18.2, Teo 18.10, Cor 18.6.
+- Dimostrare: Prop 17.13 (autovalori $=$ radici), invarianza di $p_A$ per similitudine, Prop 18.1 (indipendenza di autovettori con autovalori distinti), Cor 18.2, Teo 18.10, Cor 18.6.
 - Usare le informazioni su $p_T$ e sul nucleo per rispondere a quiz (suriettività, dimensione di Ker/Im, autospazi).
 - Per endomorfismi $f(x,y,z)=\dots$ dei compiti: matrice, Ker, Im, autovalori e autospazi, diagonalizzabilità (esercizi risolti nel file 15).
 
