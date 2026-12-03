@@ -47,7 +47,7 @@ D: RICOVERI(PAZ, Inizio, Fine, Reparto): {PAZ,Inizio,Fine} e {PAZ,Inizio} cosa s
 R: {PAZ,Inizio,Fine} è superchiave non minimale; {PAZ,Inizio} è chiave candidata (minimale: un paziente può avere più ricoveri e in una data iniziano molti ricoveri).
 
 D: Formula dell'integrità referenziale?
-R: ∀ t ∈ r(Rs) ∃ t' ∈ r(Rh) con t[B]=t'[PK], domini compatibili: ogni valore della FK compare come chiave nella relazione referenziata.
+R: $\forall t \in$ r(Rs) $\exists$ t' $\in$ r(Rh) con t[B]=t'[PK], domini compatibili: ogni valore della FK compare come chiave nella relazione referenziata.
 
 D: Cosa sono i vincoli locali (intra-relazionali)?
 R: Vincoli su una sola relazione: dominio (atomicità = 1NF), NOT NULL, restrizioni e confronti (Inizio < Fine, età < 120).
@@ -63,47 +63,47 @@ R: Si descrive come ottenere il risultato componendo operatori; le relazioni son
 D: Quali requisiti per unione, intersezione e differenza? Quale non è commutativa?
 R: Schemi identici (compatibili). La differenza non è commutativa.
 
-D: A cosa serve la ridenominazione ρ?
+D: A cosa serve la ridenominazione $\rho$?
 R: Cambia i nomi degli attributi senza toccare i dati: rende compatibili due schemi e permette il self-join.
 
 D: Definisci theta-join, equi-join, natural join.
-R: Theta-join r ⋈_Θ s = σ_Θ(r×s). Equi-join: Θ è uguaglianza. Natural join: equi-join sugli attributi omonimi, con colonne duplicate rimosse.
+R: Theta-join $r \bowtie_\Theta s = \sigma_\Theta (r \times s)$. Equi-join: Θ è uguaglianza. Natural join: equi-join sugli attributi omonimi, con colonne duplicate rimosse.
 
 D: Cos'è il semi-join r ⋉ s?
 R: Le tuple di r con almeno una corrispondenza in s, senza colonne di s.
 
-D: Quando π_X(r) ha la stessa cardinalità di r?
+D: Quando $\pi_X(r)$ ha la stessa cardinalità di r?
 R: Quando X contiene una superchiave; altrimenti la cardinalità può scendere (duplicati eliminati).
 
-D: Perché π_{COD,Nome} seguita da σ_{Residenza='TO'} è sbagliata?
-R: Dopo la proiezione Residenza non esiste più: il predicato di σ deve usare attributi presenti nell'argomento.
+D: Perché $\pi_{\mathrm{COD},\mathrm{Nome}}$ seguita da $\sigma_{\mathrm{Residenza}=\text{'TO'}}$ è sbagliata?
+R: Dopo la proiezione Residenza non esiste più: il predicato di $\sigma$ deve usare attributi presenti nell'argomento.
 
 D: Algebra: codice e nome dei pazienti residenti a TO o VC.
-R: π_{COD,Nome}(σ_{Residenza='TO' ∨ Residenza='VC'}(PAZIENTI))
+R: $\pi_{\mathrm{COD},\mathrm{Nome}}(\sigma_{\mathrm{Residenza}=\text{'TO'} \lor \mathrm{Residenza}=\text{'VC'}}(\mathrm{PAZIENTI}))$
 
 D: Algebra: medici che non sono primari.
-R: π_MATR(MEDICI) − ρ_{MATR←Primario}(π_Primario(REPARTI)). Sui dati: 461, 501.
+R: $\pi_\mathrm{MATR}(\mathrm{MEDICI}) - \rho_{\mathrm{MATR} \leftarrow \mathrm{Primario}}(\pi_\mathrm{Primario}(\mathrm{REPARTI}))$. Sui dati: 461, 501.
 
 D: Algebra: pazienti con almeno due ricoveri.
-R: Self-join: π_{R1.PAZ}(σ_{R1.PAZ=R2.PAZ ∧ R1.Inizio<R2.Inizio}(ρ_R1(RICOVERI) × ρ_R2(RICOVERI))). L'algebra non sa contare.
+R: Self-join: $\pi_{\mathrm{R1.PAZ}}(\sigma_{\mathrm{R1.PAZ}=\mathrm{R2.PAZ} \land \mathrm{R1.Inizio}<\mathrm{R2.Inizio}}(\rho_\mathrm{R1}(\mathrm{RICOVERI}) \times \rho_\mathrm{R2}(\mathrm{RICOVERI})))$. L'algebra non sa contare.
 
 D: Algebra: pazienti con un solo ricovero.
-R: π_PAZ(RICOVERI) − π_{R1.PAZ}(σ_{R1.PAZ=R2.PAZ ∧ R1.Inizio≠R2.Inizio}(ρ_R1(RICOVERI)×ρ_R2(RICOVERI))) ("almeno 1" meno "almeno 2"). Sui dati: B444.
+R: $\pi_\mathrm{PAZ}(\mathrm{RICOVERI}) - \pi_{\mathrm{R1.PAZ}}(\sigma_{\mathrm{R1.PAZ}=\mathrm{R2.PAZ} \land \mathrm{R1.Inizio} \neq \mathrm{R2.Inizio}}(\rho_\mathrm{R1}(\mathrm{RICOVERI}) \times \rho_\mathrm{R2}(\mathrm{RICOVERI})))$ ("almeno 1" meno "almeno 2"). Sui dati: B444.
 
 D: Differenza tra negazione inessenziale ed essenziale?
-R: Inessenziale: basta un confronto ≠ (non residenti a TO). Essenziale: riguarda l'appartenenza a una relazione (non sono primari) e serve la differenza (Closed World Assumption).
+R: Inessenziale: basta un confronto $\neq$ (non residenti a TO). Essenziale: riguarda l'appartenenza a una relazione (non sono primari) e serve la differenza (Closed World Assumption).
 
 D: Metodo U − P per la negazione essenziale?
 R: Calcola l'universo U, calcola P (chi soddisfa la condizione positiva), risultato R = U − P. Gli schemi di U e P devono coincidere (stessa proiezione).
 
 D: Algebra: come si ottiene il massimo di r(N) senza operatore MAX?
-R: r − π_{N1}(σ_{N1<N2}(ρ_{N1}(r) × ρ_{N2}(r))): si tolgono gli elementi che hanno qualcuno più grande. Con {3,5,2} si ottiene {5}.
+R: $r - \pi_{\mathrm{N1}}(\sigma_{\mathrm{N1}<\mathrm{N2}}(\rho_{\mathrm{N1}}(r) \times \rho_{\mathrm{N2}}(r)))$: si tolgono gli elementi che hanno qualcuno più grande. Con {3,5,2} si ottiene {5}.
 
-D: Formula del quoziente r(A,B) ÷ s(B)?
-R: π_A(r) − π_A((π_A(r) × s) − r). Costruisco ciò che dovrebbe esistere, sottraggo l'esistente per avere i mancanti, tolgo dall'universo gli A con almeno un mancante.
+D: Formula del quoziente $r(A,B) \div s(B)$?
+R: $\pi_A(r) - \pi_A((\pi_A(r) \times s) - r)$. Costruisco ciò che dovrebbe esistere, sottraggo l'esistente per avere i mancanti, tolgo dall'universo gli A con almeno un mancante.
 
 D: Algebra: studenti che hanno superato tutti i corsi del PIANO.
-R: π_MATR(ESAMI) − π_MATR((π_MATR(ESAMI)×PIANO) − π_{MATR,Corso}(ESAMI)).
+R: $\pi_\mathrm{MATR}(\mathrm{ESAMI}) - \pi_\mathrm{MATR}((\pi_\mathrm{MATR}(\mathrm{ESAMI}) \times \mathrm{PIANO}) - \pi_{\mathrm{MATR},\mathrm{Corso}}(\mathrm{ESAMI}))$.
 
 D: Tabelle di verità 3VL: T AND U, F AND U, T OR U, F OR U, NOT U?
 R: T AND U = U; F AND U = F; T OR U = T; F OR U = U; NOT U = U.
@@ -118,25 +118,25 @@ D: Cosa fanno left, right e full outer join?
 R: Conservano tutta la tabella sinistra / destra / entrambe, riempiendo con NULL i campi mancanti (le dangling tuples dell'inner join non spariscono).
 
 D: Equivalenza: selezione e join.
-R: σ_p(r ⋈_Θ s) ≡ σ_p(r) ⋈_Θ s solo se gli attributi di p appartengono a r. Anche σ_{p∧q}(r) ≡ σ_p(σ_q(r)) e σ_p(r−s) ≡ σ_p(r) − σ_p(s).
+R: $\sigma_p(r \bowtie_\Theta s) \equiv \sigma_p(r) \bowtie_\Theta s$ solo se gli attributi di p appartengono a r. Anche $\sigma_{p \land q}(r) \equiv \sigma_p(\sigma_q(r))$ e $\sigma_p(r - s) \equiv \sigma_p(r) - \sigma_p(s)$.
 
 D: La proiezione si distribuisce su unione e differenza?
-R: Sull'unione sì: π_X(r∪s) ≡ π_X(r) ∪ π_X(s). Sulla differenza NO.
+R: Sull'unione sì: $\pi_X(r \cup s) \equiv \pi_X(r) \cup \pi_X(s)$. Sulla differenza NO.
 
-D: Controesempio per π_A(R−S) ≠ π_A(R) − π_A(S)?
-R: R={(a,b1)}, S={(a,b2)}: π_A(R−S)={a}, mentre π_A(R)−π_A(S)=∅.
+D: Controesempio per $\pi_A(R - S) \neq \pi_A(R) - \pi_A(S)$?
+R: R={(a,b1)}, S={(a,b2)}: $\pi_A(R - S)$={a}, mentre $\pi_A(R) - \pi_A(S)= \varnothing$.
 
 D: Forma di una espressione del calcolo su tuple (TRC) e corrispondenza con SQL?
-R: { T | L | F }: Target list, Range list, Formula. Corrispondono a SELECT, FROM, WHERE (join come uguaglianze nel WHERE).
+R: $\{T \mid L \mid F\}$: Target list, Range list, Formula. Corrispondono a SELECT, FROM, WHERE (join come uguaglianze nel WHERE).
 
 D: TRC: medici (cognome, nome) del reparto in cui è stato ricoverato A102.
-R: {m.(Cognome,Nome) | m(MEDICI) | ∃r(RICOVERI)(r.Reparto=m.Reparto ∧ r.PAZ='A102')}
+R: $\{m.(\mathrm{Cognome},\mathrm{Nome}) \mid m(\mathrm{MEDICI}) \mid \exists r(\mathrm{RICOVERI})(r.\mathrm{Reparto}=m.\mathrm{Reparto} \land r.\mathrm{PAZ}=\text{'A102'})\}$
 
 D: TRC: pazienti ricoverati in ogni reparto.
-R: {p.* | p(PAZIENTI) | ∀r(REPARTI)(∃r'(RICOVERI)(r.COD=r'.Reparto ∧ p.COD=r'.PAZ))}. In SQL: doppio NOT EXISTS.
+R: $\{p.* \mid p(\mathrm{PAZIENTI}) \mid \forall r(\mathrm{REPARTI})(\exists r{}'(\mathrm{RICOVERI})(r.\mathrm{COD}=r{}'.\mathrm{Reparto} \land p.\mathrm{COD}=r{}'.\mathrm{PAZ}))\}$. In SQL: doppio NOT EXISTS.
 
-D: A cosa serve l'implicazione → nel TRC?
-R: A restringere l'universo nei ∀, grazie a α → β ≡ ¬α ∨ β.
+D: A cosa serve l'implicazione $\to$ nel TRC?
+R: A restringere l'universo nei $\forall$, grazie a α $\to$ β ≡ $\lnot α \lor$ β.
 
 D: Limiti di TRC e algebra?
 R: Il TRC non esprime l'unione in una sola espressione; né TRC né algebra esprimono la ricorsione (chiusura transitiva, es. antenati). Rimedio: CTE ricorsive di SQL moderno.
@@ -272,10 +272,10 @@ D: Classificazione delle generalizzazioni (ISA)?
 R: Totale (t) o parziale (p); esclusiva (e) o sovrapposta (s). Le figlie ereditano attributi e relazioni. Una (p,s) si rende (p,e) aggiungendo l'entità intersezione.
 
 D: Cosa non esprime il diagramma E-R e come si documenta?
-R: Regole aziendali: asserzioni (vincoli) e derivazioni (es. budget = 3 × somma stipendi); si documentano nel dizionario dei dati e nelle regole.
+R: Regole aziendali: asserzioni (vincoli) e derivazioni (es. budget = 3 $\times$ somma stipendi); si documentano nel dizionario dei dati e nelle regole.
 
 D: Punti del vademecum per controllare uno schema E-R?
-R: Ogni entità ha un identificatore; identificatori esterni (1,1); niente cicli esterni né ISA; min ≤ max; attributi composti per raggruppare; niente identificatori sulle relazioni.
+R: Ogni entità ha un identificatore; identificatori esterni (1,1); niente cicli esterni né ISA; min $\le$ max; attributi composti per raggruppare; niente identificatori sulle relazioni.
 
 D: Pattern part-of e instance-of?
 R: Part-of: dipendenza esistenziale (Cinema -(1,N)- Sala(1,1)). Instance-of: concetto astratto e istanze concrete (Volo -(1,N)- Volo Reale con data e orario).
@@ -290,7 +290,7 @@ D: Strategie di costruzione dello schema e criteri di qualità?
 R: Top-down, bottom-up, inside-out, mista (standard industriale, scheletro da raffinare). Qualità: correttezza, completezza, leggibilità, minimalità.
 
 D: Cosa si considera nel valutare le prestazioni della progettazione logica?
-R: Spazio (volume) e tempo (occorrenze visitate); operazioni interattive (frequenti, puntuali) e batch (rare, massive); regola 80-20; accessi in scrittura pesano 2× la lettura.
+R: Spazio (volume) e tempo (occorrenze visitate); operazioni interattive (frequenti, puntuali) e batch (rare, massive); regola 80-20; accessi in scrittura pesano $2\times$ la lettura.
 
 D: Analisi di ridondanza: attributo derivato "n° abitanti" in Città (200) da Persona ($10^6$); op1 500 inserimenti/giorno, op2 stampa città con abitanti 2/giorno. Conviene? [DA VERIFICARE]
 R: Senza: op1 500 S = 1000; op2 2L + 10.000L = 10.002 -> circa 11.000. Con: op1 500S+500L+500S = 2500; op2 = 2 -> circa 2.500. Conviene (le note dicono 3.500 vs 12.000, stesso verdetto).
@@ -318,65 +318,65 @@ R: Dipartimento(Nome, Sede, Telefono, Direttore) con PK (Nome,Sede); FK Sede -> 
 D: Le tre anomalie di una tabella non normalizzata?
 R: Inserzione (non posso inserire uno studente senza esami), cancellazione (cancellare un esame perde l'anagrafica del docente), update (la modifica va replicata in tutte le tuple, rischio di incoerenza).
 
-D: Definizione di dipendenza funzionale X → Y?
-R: Per ogni coppia di tuple t1,t2 di r: t1[X]=t2[X] ⇒ t1[Y]=t2[Y]. Le DF sono scelte semantiche del progettista, non si deducono dai dati.
+D: Definizione di dipendenza funzionale $X \to  Y$?
+R: Per ogni coppia di tuple t1,t2 di r: $t_1[X]=t_2[X] \Rightarrow t_1[Y]=t_2[Y]$. Le DF sono scelte semantiche del progettista, non si deducono dai dati.
 
 D: Assiomi di Armstrong usati nel corso e regole derivate?
-R: Riflessività (Y⊆X ⇒ X→Y), unione, transitività. Derivate: espansione (X→Y ⇒ WX→WY), decomposizione, pseudo-transitività (X→Y, WY→Z ⇒ WX→Z), prodotto.
+R: Riflessività ($Y \subseteq X \Rightarrow X\to Y$), unione, transitività. Derivate: espansione ($X\to Y \Rightarrow  WX\to WY$), decomposizione, pseudo-transitività ($X\to Y, WY\to Z \Rightarrow  WX\to Z$), prodotto.
 
 D: Quando due insiemi di DF sono equivalenti?
-R: Quando $F^{+}$ = $G^{+}$, cioè F ⊦ G e G ⊦ F.
+R: Quando $F^{+}$ = $G^{+}$, cioè $F \vdash G$ e $G \vdash F$.
 
 D: Cos'è un attributo estraneo? Esempio.
-R: Attributo la cui rimozione da una DF non cambia la chiusura. F={ABCD→E, B→C}: C è estraneo in ABCD→E perché ABD→B→C; F ≡ {ABD→E, B→C}.
+R: Attributo la cui rimozione da una DF non cambia la chiusura. F=$\{ABCD\to E, B\to C\}$: C è estraneo in $ABCD\to E$ perché $ABD\to B\to C$; F ≡ $\{ABD\to E, B\to C\}$.
 
 D: Algoritmo di chiusura $X^{+}$ e test di membership?
-R: C:=X; finché esiste Y→Z in F con Y⊆C, C:=C∪Z. X→Y ∈ $F^{+}$ ⇔ Y ⊆ $X^{+}$. Polinomiale ($F^{+}$ è esponenziale).
+R: C:=X; finché esiste $Y\to Z$ in F con $Y \subseteq C, C:=C \cup Z$. $X\to Y \in F^{+} \Leftrightarrow Y \subseteq X^{+}$. Polinomiale ($F^{+}$ è esponenziale).
 
 D: Come si riconosce una superchiave e una chiave con la chiusura?
-R: K è superchiave ⇔ $K^{+}$ = tutti gli attributi; chiave = superchiave minimale. Gli attributi che non compaiono mai a destra stanno in ogni chiave.
+R: K è superchiave $\Leftrightarrow K^{+} =$ tutti gli attributi; chiave = superchiave minimale. Gli attributi che non compaiono mai a destra stanno in ogni chiave.
 
-D: ESAMI: MATR→NS,IS,CF,DN; CF→MATR; IS→CAP; MATR,Co→Vo,DE,CP; CP→NP,Q; Q→TU; CP→Co. Chiavi?
-R: {MATR,Co} è chiave ({MATR,Co,NS} è superchiave non minimale). Con CP→Co anche {MATR,CP}, {CF,Co}, {CF,CP}.
+D: ESAMI: $\mathrm{MATR}\to \mathrm{NS},\mathrm{IS},\mathrm{CF},\mathrm{DN}$; $\mathrm{CF}\to \mathrm{MATR}$; $\mathrm{IS}\to \mathrm{CAP}$; $\mathrm{MATR},\mathrm{Co}\to \mathrm{Vo},\mathrm{DE},\mathrm{CP}$; $\mathrm{CP}\to \mathrm{NP},Q$; $Q\to \mathrm{TU}$; $\mathrm{CP}\to \mathrm{Co}$. Chiavi?
+R: {MATR,Co} è chiave ({MATR,Co,NS} è superchiave non minimale). Con $\mathrm{CP}\to \mathrm{Co}$ anche {MATR,CP}, {CF,Co}, {CF,CP}.
 
 D: Cosa sono le tuple spurie e quale relazione vale tra r e il join delle parti?
-R: Tuple inventate dal join di una scomposizione errata; vale r ⊆ r1 ⋈ r2, si possono solo guadagnare tuple.
+R: Tuple inventate dal join di una scomposizione errata; vale $r \subseteq r_1 \bowtie r_2$, si possono solo guadagnare tuple.
 
 D: Condizione di lossless join per R1(A1), R2(A2)?
-R: (A1∩A2 → A1) ∨ (A1∩A2 → A2): l'intersezione è superchiave di almeno una delle due.
+R: ($\mathrm{A1} \capA2 \to  A1$) $\lor (\mathrm{A1} \capA2 \to  A2$): l'intersezione è superchiave di almeno una delle due.
 
 D: Cosa significa preservare le DF e come si formalizza?
-R: Le DF originarie si verificano sulle singole relazioni senza join. Restrizione Fi = {X→Y ∈ $F^{+}$ : XY ⊆ Ri}; conservativa se (F1∪F2)^{+} = $F^{+}$ (calcolo esponenziale).
+R: Le DF originarie si verificano sulle singole relazioni senza join. Restrizione Fi $= \{X\to Y \in F^{+}$ : $\mathrm{XY} \subseteq \mathrm{Ri}\}$; conservativa se ($\mathrm{F1} \cup \mathrm{F2})^\{+\} = F^{+}$ (calcolo esponenziale).
 
-D: R(A,B,C), F={A→B}: sono lossless {AB,AC} e {AB,BC}?
-R: {AB,AC}: sì, A→AB. {AB,BC}: no, B non determina né AB né BC, possibili tuple spurie.
+D: R(A,B,C), F=$\{A\to B\}$: sono lossless {AB,AC} e {AB,BC}?
+R: {AB,AC}: sì, $A\to AB$. {AB,BC}: no, B non determina né AB né BC, possibili tuple spurie.
 
 D: Definizione di BCNF.
-R: Per ogni X→Y non banale (Y⊄X), X è superchiave. "Dalla chiave, da tutta la chiave, nient'altro che dalla chiave". Più chiavi candidate non violano la BCNF; BCNF implica 3NF.
+R: Per ogni $X\to Y$ non banale ($Y \not\subseteq X), X$ è superchiave. "Dalla chiave, da tutta la chiave, nient'altro che dalla chiave". Più chiavi candidate non violano la BCNF; BCNF implica 3NF.
 
 D: Algoritmo di scomposizione in BCNF?
-R: Finché c'è X→Y violante in Ri: sostituire Ri con R1(Ai−Y) e R2(XY), ricontrollare entrambe. È sempre lossless (X è chiave di R2) ma può perdere DF.
+R: Finché c'è $X\to Y$ violante in Ri: sostituire Ri con R1(Ai−Y) e R2(XY), ricontrollare entrambe. È sempre lossless (X è chiave di R2) ma può perdere DF.
 
 D: Limite della BCNF e rimedio?
 R: Può perdere DF (es. AGENZIE); in tal caso si ripiega sulla 3NF.
 
 D: Definizione di 3NF.
-R: Per ogni X→Y vale almeno una: Y⊆X, X superchiave, oppure Y sono attributi primi (appartengono ad almeno una chiave). Garantisce sempre una scomposizione lossless che preserva le DF.
+R: Per ogni $X\to Y$ vale almeno una: $Y \subseteq X, X$ superchiave, oppure Y sono attributi primi (appartengono ad almeno una chiave). Garantisce sempre una scomposizione lossless che preserva le DF.
 
-D: ESAMI(MATR,Co,Vo,CP) con F={MATR,Co→Vo,CP; CP→Co}: BCNF o 3NF?
-R: CP→Co viola la BCNF (CP non superchiave) ma è 3NF perché Co è primo. Chiavi {MATR,Co}, {MATR,CP}.
+D: ESAMI(MATR,Co,Vo,CP) con F=$\{\mathrm{MATR},\mathrm{Co}\to \mathrm{Vo},\mathrm{CP}$; $\mathrm{CP}\to \mathrm{Co}\}$: BCNF o 3NF?
+R: $\mathrm{CP}\to \mathrm{Co}$ viola la BCNF (CP non superchiave) ma è 3NF perché Co è primo. Chiavi {MATR,Co}, {MATR,CP}.
 
-D: AGENZIE(NAgenzia,CittaAgenzia,Direttore) con {NAgenzia,CittaAgenzia}→Direttore e Direttore→CittaAgenzia: forma normale?
+D: AGENZIE(NAgenzia,CittaAgenzia,Direttore) con $\{\mathrm{NAgenzia},\mathrm{CittaAgenzia}\} \to \mathrm{Direttore}$ e $\mathrm{Direttore}\to \mathrm{CittaAgenzia}$: forma normale?
 R: 3NF ma non BCNF (CittaAgenzia è primo); scomporla ancora farebbe perdere la località.
 
 D: ESAMI(MATR,Co,Vo,DE,CP) è BCNF come dicono le note? [DA VERIFICARE]
-R: Se vale CP→Co (docente con un solo corso) NON è BCNF, solo 3NF. Occorre verificare quali DF usa la Lez. 09.
+R: Se vale $\mathrm{CP}\to \mathrm{Co}$ (docente con un solo corso) NON è BCNF, solo 3NF. Occorre verificare quali DF usa la Lez. 09.
 
 D: Requisiti di una copertura minimale F'?
 R: F'≡F; un solo attributo a destra; nessun attributo estraneo a sinistra; nessuna DF ridondante.
 
 D: Ordine tassativo per la copertura minimale e controesempio?
-R: 1) RHS singoli, 2) togli estranei, 3) togli ridondanti. F={AB→C, C→A, B→A}: tolto A estraneo in AB→C si ha {B→C, C→A, B→A} e B→A è ridondante (B→C→A), invisibile cercando prima le ridondanze.
+R: 1) RHS singoli, 2) togli estranei, 3) togli ridondanti. F=$\{AB\to C, C\to A, B\to A\}$: tolto A estraneo in $AB\to C$ si ha $\{B\to C, C\to A, B\to A\}$ e $B\to A$ è ridondante ($B\to C\to A$), invisibile cercando prima le ridondanze.
 
 D: Algoritmo di sintesi 3NF?
 R: 1) copertura minimale F'; 2) raggruppa DF con stesso antecedente; 3) una relazione per gruppo; 4) se nessuna contiene una chiave dell'originale, aggiungine una con gli attributi di una chiave; 5) fondi relazioni con stessa chiave ed elimina le contenute. Polinomiale, lossless, preserva le DF.
@@ -384,29 +384,29 @@ R: 1) copertura minimale F'; 2) raggruppa DF con stesso antecedente; 3) una rela
 D: Perché il passo 4 della sintesi (relazione con la chiave)?
 R: Senza di esso si può perdere il legame tra gli attributi (es. CC senza $R_{key}$(Titolare,NConto) perde il legame con il titolare).
 
-D: Esercizio: R(A,B,C,D,E,F,G), F={AB→EF, B→G, A→CDG, C→B, E→F}. Chiave?
-R: A non compare mai a destra, $A^{+}$ = A→CDG, C→B, AB→EF = tutti: A è l'unica chiave.
+D: Esercizio: R(A,B,C,D,E,F,G), F=$\{AB\to EF, B\to G, A\to CDG, C\to B, E\to F\}$. Chiave?
+R: A non compare mai a destra, $A^{+}$ = $A\to CDG, C\to B, AB\to EF$ = tutti: A è l'unica chiave.
 
 D: Stesso esercizio: copertura minimale?
-R: Fmin = {A→C, A→D, A→E, B→G, C→B, E→F} (B estraneo in AB→E/F; ridondanti A→F e A→G).
+R: Fmin = $\{A\to C, A\to D, A\to E, B\to G, C\to B, E\to F\}$ (B estraneo in $AB\to E$/F; ridondanti $A\to F$ e $A\to G$).
 
 D: Stesso esercizio: è in 3NF? Scomposizione.
-R: No: B→G, C→B, E→F con sinistra non superchiave e destra non prima. Sintesi: R1(A,C,D,E), R2(C,B), R3(B,G), R4(E,F); R1 contiene la chiave A.
+R: No: $B\to G, C\to B, E\to F$ con sinistra non superchiave e destra non prima. Sintesi: R1(A,C,D,E), R2(C,B), R3(B,G), R4(E,F); R1 contiene la chiave A.
 
 D: PARTITA(SC,SO,DP,PSC,PSO,A,C,S): chiave e perché non 3NF?
-R: SC e DP mai a destra; {SC,DP}^{+} = tutto, chiave {SC,DP}. Non 3NF: dipendenza parziale SC→S e transitiva A→C.
+R: SC e DP mai a destra; {SC,DP}^{+} = tutto, chiave {SC,DP}. Non 3NF: dipendenza parziale $SC\to S$ e transitiva $A\to C$.
 
 D: PARTITA: scomposizione delle note e punto dubbio. [DA VERIFICARE]
-R: RPartita(SC,DP,SO,PSC,PSO), RStadio(SC,S), RArbitro(A,C), RDesignazione(C,DP,A). La sintesi standard aggiunge R(SC,SO,C) per preservare SC,SO→C, assente nelle note.
+R: RPartita(SC,DP,SO,PSC,PSO), RStadio(SC,S), RArbitro(A,C), RDesignazione(C,DP,A). La sintesi standard aggiunge R(SC,SO,C) per preservare $SC,SO\to C$, assente nelle note.
 
-D: COMUNE(Co,No,NA,Pr,Re) con No→Pr, Pr→Re: copertura e 3NF? [DA VERIFICARE]
-R: F' = {Co→No, Co→NA, No→Pr, Pr→Re}; 3NF: R1(Co,No,NA), R2(No,Pr), R3(Pr,Re). Dubbio: No→Pr implica nomi unici, in contrasto con la motivazione sulle omonimie.
+D: COMUNE(Co,No,NA,Pr,Re) con $No\to Pr, Pr\to Re$: copertura e 3NF? [DA VERIFICARE]
+R: F' = $\{\mathrm{Co}\to No, \mathrm{Co}\to NA, No\to Pr, Pr\to Re\}$; 3NF: R1(Co,No,NA), R2(No,Pr), R3(Pr,Re). Dubbio: $No\to Pr$ implica nomi unici, in contrasto con la motivazione sulle omonimie.
 
 D: Da ER a DF: come si traducono entità, 1:N, N:M, entità debole?
-R: Entità K→A; 1:N: chiave del lato (1,1) dipende da quella del lato (1,N) (FK); N:M: {K1,K2}→attributi in relazione separata; entità debole {Kid,A}→B.
+R: Entità $K\to A$; 1:N: chiave del lato (1,1) dipende da quella del lato (1,N) (FK); N:M: $\{\mathrm{K1},\mathrm{K2}\} \to \mathrm{attributi}$ in relazione separata; entità debole $\{\mathrm{Kid},A\} \to B$.
 
 D: Cosa non emerge dall'E-R ma dalla normalizzazione?
-R: Gli intrecci di vincoli (es. CP→Co, ogni docente ha un solo corso): richiedono una regola aziendale e la normalizzazione come test ex-post.
+R: Gli intrecci di vincoli (es. $\mathrm{CP}\to \mathrm{Co}$, ogni docente ha un solo corso): richiedono una regola aziendale e la normalizzazione come test ex-post.
 
 D: Cos'è la de-normalizzazione e la frammentazione?
 R: De-normalizzazione: ridondanza voluta (es. CAP in STUDENTI per evitare il join), accettando le anomalie. Frammentazione: separare dati con ritmi di aggiornamento diversi (ANAGRAFECC statica, STATOCC con saldo).
@@ -414,7 +414,7 @@ R: De-normalizzazione: ridondanza voluta (es. CAP in STUDENTI per evitare il joi
 ## 06 - Transazioni, concorrenza, ripristino
 
 D: Cos'è una transazione e come termina?
-R: Unità di programma che porta la BD da uno stato coerente a un altro. COMMIT WORK verifica i vincoli e rende definitive le modifiche (S1→S2); ROLLBACK WORK le annulla (S1→S1).
+R: Unità di programma che porta la BD da uno stato coerente a un altro. COMMIT WORK verifica i vincoli e rende definitive le modifiche ($S1\to S2$); ROLLBACK WORK le annulla ($S1\to S1$).
 
 D: Cos'è la verifica differita dei vincoli?
 R: I vincoli sono controllati al COMMIT: le istruzioni intermedie possono violarli temporaneamente (es. cliente e titolare di conto inseriti in ordine qualsiasi).
@@ -447,7 +447,7 @@ D: Tipi di lock e matrice di compatibilità?
 R: LS (shared, lettura), LX (exclusive, scrittura), UN (rilascio). LS-LS concesso; LS-LX, LX-LS, LX-LX negati.
 
 D: Cosa succede a un lock negato e cos'è l'upgrade?
-R: La transazione va in WAIT con coda FIFO (niente starvation). Upgrade LS→LX possibile solo se la transazione è l'unica con LS su X.
+R: La transazione va in WAIT con coda FIFO (niente starvation). Upgrade $LS\to LX$ possibile solo se la transazione è l'unica con LS su X.
 
 D: Cos'è il 2PL e cosa garantisce?
 R: Two-Phase Locking: fase di crescita (solo lock), punto di lock, fase di rilascio (solo unlock, nessun nuovo lock). Garantisce la serializzabilità delle storie generate.
@@ -500,22 +500,22 @@ D: Euristica d'oro dell'ottimizzazione logica?
 R: Ridurre presto il numero di tuple: spingere le selezioni verso le foglie, così i join lavorano su tabelle piccole.
 
 D: I 7 passi dell'algoritmo logico?
-R: 1) decomporre gli AND; 2) spingere le selezioni; 3) spingere le proiezioni; 4) ricombinare le selezioni; 5) riconoscere i join (σ_Θ(r×s) → r⋈_Θ s); 6) ricombinare le proiezioni; 7) varianti associative dei join (minimizzare i risultati intermedi).
+R: 1) decomporre gli AND; 2) spingere le selezioni; 3) spingere le proiezioni; 4) ricombinare le selezioni; 5) riconoscere i join ($\sigma_\Theta (r \times s) \to r \bowtie_\Theta s$); 6) ricombinare le proiezioni; 7) varianti associative dei join (minimizzare i risultati intermedi).
 
 D: Statistiche del dizionario dati?
 R: CARD(r) numero di tuple; SIZE(t) ampiezza media; VAL(A,r) valori distinti di A; NPAGE(r) = CARD(r)/fattore di bloccaggio.
 
 D: Fattore di selettività dei predicati?
-R: A=v: 1/VAL(A,r); A≤v: (v−MIN)/(MAX−MIN); AND: f1·f2; NOT: 1−$f_p$; OR: 1−(1−f1)(1−f2). Distribuzione uniforme.
+R: A=v: 1/VAL(A,r); $A \le v$: (v−MIN)/(MAX−MIN); AND: f1·f2; NOT: 1−$f_p$; OR: 1−(1−f1)(1−f2). Distribuzione uniforme.
 
 D: La formula del NOT nelle note è "1 − $f_{p2}$". [DA VERIFICARE]
 R: Probabile refuso: la formula corretta è 1 − $f_p$.
 
 D: Stima della cardinalità di un join?
-R: FK→PK: cardinalità del lato FK (es. CARD(RICOVERI)). Equi-join generale: ≈ min(1/VAL(A,r), 1/VAL(B,s))·CARD(r)·CARD(s) [formula da confrontare con le slide]. Dopo una selezione VAL_nuovo = min{VAL_vecchio, CARD_risultato}.
+R: $FK\to PK$: cardinalità del lato FK (es. CARD(RICOVERI)). Equi-join generale: $\approx$ min(1/VAL(A,r), 1/VAL(B,s))·CARD(r)·CARD(s) [formula da confrontare con le slide]. Dopo una selezione VAL_nuovo = min{VAL_vecchio, CARD_risultato}.
 
 D: Pazienti $10^5$ (VAL Residenza=100), Ricoveri $10^5$ (VAL Inizio=10): massa di tuple dei piani non ottimizzato, con selezioni spinte, con associatività? [DA VERIFICARE]
-R: $10^{10}$ (prodotto $10^5$×$10^5$); $10^7$ ($10^3$ pazienti × $10^4$ ricoveri); $10^6$ (Medici per primi, una tupla): miglioramento ~10.000×. Esponenti ricostruiti, appiattiti nelle note.
+R: $10^{10}$ (prodotto $10^5$$\times$$10^5$); $10^7$ ($10^3$ pazienti $\times$ $10^4$ ricoveri); $10^6$ (Medici per primi, una tupla): miglioramento ~$10.000\times$. Esponenti ricostruiti, appiattiti nelle note.
 
 D: Cosa contiene una pagina e cos'è il RID?
 R: PID, array degli offset (in testa), stack dei record, bit di parità. RID = [PID, i], i indice nell'array: permette di spostare i record nella pagina senza cambiare l'indirizzo, base dell'indipendenza fisica.
@@ -533,9 +533,9 @@ D: Le 8 euristiche di progettazione fisica degli indici?
 R: 1) no su tabelle piccole (~10 pagine); 2) no su attributi volatili; 3) solo se fs < 20%; 4) evitare chiavi sbilanciate; 5) max 4-5 indici per relazione; 6) privilegiare PK/FK; 7) utili per ORDER BY; 8) conoscere il DBMS.
 
 D: Come si definisce fs nell'euristica del 20%?
-R: fs = pagine restituite da σ_{k=c}(T) / pagine totali di T. L'indice conviene se fs < 20%.
+R: fs = pagine restituite da $\sigma_{k=c}$(T) / pagine totali di T. L'indice conviene se fs < 20%.
 
-D: Due strategie per selezioni congiuntive σ_{p1∧p2∧...}?
+D: Due strategie per selezioni congiuntive $\sigma_{p_1 \land p_2 \land ...}$?
 R: (a) intersezione in RAM dei RID restituiti dagli indici disponibili; (b) usare l'indice più selettivo (min f) e verificare gli altri predicati sulle tuple caricate.
 
 D: Algoritmi di join e perché non simulare il join nell'applicazione?
@@ -544,10 +544,10 @@ R: Nested Loop, Merge Join (input ordinati), Hash Join, scelti da DBMS in base a
 ## 08 - Checklist d'esame e formulario
 
 D: Formulario: formule da ricordare per la divisione e la selettività.
-R: r÷s = π_A(r) − π_A((π_A(r)×s) − r). Selettività: eq 1/VAL; AND f1·f2; OR 1−(1−f1)(1−f2); NOT 1−f.
+R: $r \div s = \pi_A(r) - \pi_A((\pi_A(r) \times s) - r)$. Selettività: eq 1/VAL; AND f1·f2; OR 1−(1−f1)(1−f2); NOT 1−f.
 
 D: Formulario: lossless, BCNF, 3NF, copertura minimale.
-R: Lossless (A1∩A2→A1) ∨ (A1∩A2→A2). BCNF: X superchiave per ogni X→Y non banale. 3NF: X superchiave o Y primi. Copertura: RHS singolo, togli estranei, togli ridondanti.
+R: Lossless ($\mathrm{A1} \capA2\to A1$) $\lor (\mathrm{A1} \capA2\to A2$). BCNF: X superchiave per ogni $X\to Y$ non banale. 3NF: X superchiave o Y primi. Copertura: RHS singolo, togli estranei, togli ridondanti.
 
 D: Formulario: lock, recovery, costi.
 R: LS-LS compatibili, tutto il resto no; 2PL prima solo lock poi solo unlock. Recovery: REDO(LC) in avanti, UNDO(LA) a ritroso, abort ignorati. Accesso seriale (N+1)/2 successo, N insuccesso; B+ m=100, h=3 -> $10^6$ chiavi.
@@ -556,7 +556,7 @@ D: Esercizio: query con AND di selettività su VAL=100 e VAL=10, come si stima i
 R: f = 1/100 · 1/10 = 1/1000; risultato = CARD · f.
 
 D: Esame: da cosa si riconosce quale strumento algebrico usare?
-R: Negazione essenziale -> U−P; "almeno due" -> self-join; "tutti" -> ÷ / doppia negazione; "massimo" -> r − (esiste uno maggiore).
+R: Negazione essenziale -> U−P; "almeno due" -> self-join; "tutti" $-> \div /$ doppia negazione; "massimo" -> r − (esiste uno maggiore).
 
 D: Qual è la data dell'appello e cosa manca nelle fonti? [DA VERIFICARE]
 R: Appello 2027-02-01. Mancano Lab 02 e Lab 06, i diagrammi E-R e il programma ufficiale d'esame di Basi di Dati non è verificato.
