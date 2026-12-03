@@ -84,11 +84,11 @@ Il DML modifica il contenuto delle tabelle:
 
 ## 3. Query base
 
-La forma base è `SELECT [DISTINCT] target FROM tabelle [WHERE cond] [ORDER BY ...]`. Per capire cosa produce, conviene seguire l'**ordine logico** di valutazione: prodotto cartesiano (FROM), selezione (WHERE), proiezione (SELECT); il DBMS poi lo ottimizza ma il risultato deve essere quello. Rispetto all'algebra, SQL **tiene i duplicati**, per cui serve DISTINCT quando si vuole il rigore insiemistico. Nel SELECT si possono usare espressioni (`Weight*1000`). Il confronto fra stringhe con `LIKE` usa `_` per esattamente un carattere e `%` per una sequenza qualunque, anche vuota; per questo `'%a_k%'` ≠ `'%a%k%'`. L'ordinamento si ottiene con `ORDER BY Status DESC, SName ASC`; i commenti sono `-- riga` e `/* blocco */`.
+La forma base è `SELECT [DISTINCT] target FROM tabelle [WHERE cond] [ORDER BY ...]`. Per capire cosa produce, conviene seguire l'**ordine logico** di valutazione: prodotto cartesiano (FROM), selezione (WHERE), proiezione (SELECT); il DBMS poi lo ottimizza ma il risultato deve essere quello. Rispetto all'algebra, SQL **tiene i duplicati**, per cui serve DISTINCT quando si vuole il rigore insiemistico. Nel SELECT si possono usare espressioni (`Weight*1000`). Il confronto fra stringhe con `LIKE` usa `_` per esattamente un carattere e `%` per una sequenza qualunque, anche vuota; per questo `'%a_k%'` $\neq$ `'%a%k%'`. L'ordinamento si ottiene con `ORDER BY Status DESC, SName ASC`; i commenti sono `-- riga` e `/* blocco */`.
 
 Sul **NULL** valgono le regole della logica a tre valori (file 02): il confronto con NULL dà Unknown, quindi `WHERE Status=10 OR Status<>10` perde i NULL e per cercarli si usa `IS NULL`. Per mostrarli con un valore sostitutivo c'è `COALESCE(Status,0)`.
 
-Il join implicito (`FROM S, SP WHERE S.SNum=SP.SNum`) è la traduzione diretta di prodotto più selezione, e la trappola è evidente: **dimenticare la condizione produce un prodotto cartesiano**. Si possono dare alias alle tabelle (`FROM S F, P P, SP FT`). Il legame con l'algebra è immediato: `SELECT SName,City FROM S` è una π; `SELECT SName FROM S WHERE Status>20` è π(σ(S)).
+Il join implicito (`FROM S, SP WHERE S.SNum=SP.SNum`) è la traduzione diretta di prodotto più selezione, e la trappola è evidente: **dimenticare la condizione produce un prodotto cartesiano**. Si possono dare alias alle tabelle (`FROM S F, P P, SP FT`). Il legame con l'algebra è immediato: `SELECT SName,City FROM S` è una $\pi$; `SELECT SName FROM S WHERE Status>20` è $\pi (\sigma (S))$.
 
 ## 4. Join (sintassi esplicita)
 
