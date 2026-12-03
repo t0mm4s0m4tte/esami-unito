@@ -64,7 +64,7 @@ Si dice allora che $S$ è un **sottospazio affine**, cioè un insieme del tipo $
 
 ## 5. Teorema di Rouché-Capelli
 
-Il teorema dice quando un sistema ha soluzioni e quante. **Teo 12.6**: $Ax=b$ ha soluzioni $\iff \boldsymbol{\text{rk}(A) = \text{rk}(A\mid b)}$, e in tal caso $S$ è sottospazio affine di dimensione $\boldsymbol{n - \text{rk}(A)}$ ($n$ = numero di incognite). Il perché è naturale: $Ax=b$ ha soluzione se e solo se $b\in\text{Span}(\text{colonne di } A)$, cioè $\text{Span}(A^1..A^n,b)=\text{Span}(A^1..A^n)$, cioè $\text{rk}(A\mid b)=\text{rk}(A)$; la dimensione è poi $\dim S=\dim S_0 = n - (\text{numero di pivot})$.
+Il teorema dice quando un sistema ha soluzioni e quante. **Teo 12.6**: $Ax=b$ ha soluzioni $\iff \boldsymbol{\text{rk}(A) = \text{rk}(A\mid b)}$, e in tal caso $S$ è sottospazio affine di dimensione $\boldsymbol{n - \text{rk}(A)}$ ($n =$ numero di incognite). Il perché è naturale: $Ax=b$ ha soluzione se e solo se $b\in\text{Span}(\text{colonne di } A)$, cioè $\text{Span}(A^1..A^n,b)=\text{Span}(A^1..A^n)$, cioè $\text{rk}(A\mid b)=\text{rk}(A)$; la dimensione è poi $\dim S=\dim S_0 = n - (\text{numero di pivot})$.
 
 Su un campo infinito ne segue il **Cor 12.7**: le soluzioni sono 0, 1 oppure infinite, secondo questo schema.
 - $\text{rk}(A\mid b) > \text{rk}\,A \Rightarrow$ nessuna soluzione;
