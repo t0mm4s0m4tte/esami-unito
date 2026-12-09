@@ -506,7 +506,7 @@
 | Utilizzazione Stop-and-Wait ⚡ | $U_{sender} = \frac{L/R}{RTT + L/R}$ | Con pipeline $N$: $N \cdot U_{sender}$ |
 | Finestra SR vs GBN ⚡ | SR: $W \le 2^{k-1}$ `[INT]` \| GBN: $W \le 2^k - 1$ | $k$ = bit numero sequenza |
 | EstimatedRTT ⚡ | $(1-\alpha)\cdot EstRTT + \alpha \cdot SampleRTT$ | $\alpha = 0{,}125$ |
-| DevRTT ⚡ | $(1-\beta)\cdot DevRTT + \beta \cdot |SampleRTT - EstRTT|$ | $\beta = 0{,}25$ |
+| DevRTT ⚡ | $(1-\beta)\cdot DevRTT + \beta \cdot \lvert SampleRTT - EstRTT \rvert$ | $\beta = 0{,}25$ |
 | TimeoutInterval ⚡ | $EstimatedRTT + 4 \cdot DevRTT$ | Margine sicurezza |
 | Throughput medio TCP ⚡ | $\approx \frac{3}{4}\frac{W}{RTT} \approx \frac{1{,}22 \cdot MSS}{RTT \cdot \sqrt{L}}$ | $L$ = prob. perdita (Mathis) |
 

@@ -414,7 +414,7 @@
 
 ### 1. 🧭 Mappa & Flusso Logico
 - **Grafo** $G=(V,E)$: orientato (coppie ordinate, cappi ammessi) vs non orientato (insiemi $\{u,v\}$, no cappi)
-  - Rappresentazioni: **Matrice** $\Theta(|V|^2)$ (arco in $O(1)$) vs **Liste di adiacenza** $\Theta(|V|+|E|)$ (grafi sparsi)
+  - Rappresentazioni: **Matrice** $\Theta(\lvert V \rvert^2)$ (arco in $O(1)$) vs **Liste di adiacenza** $\Theta(\lvert V \rvert + \lvert E \rvert)$ (grafi sparsi)
 - **Visite** ($O(|V|+|E|)$, colori bianco/grigio/nero):
   - **BFS** (coda FIFO): visita per livelli $L_0, L_1, \dots$ → trova cammini minimi $\delta(s,v)$ in numero di archi
   - **DFS temporizzata** (pila/ricorsione): registra scoperta `u.d` (grigio) e fine `u.f` (nero) → foresta DFS
@@ -422,17 +422,17 @@
   - **Teorema delle parentesi**: intervalli $[u.d, u.f]$ e $[v.d, v.f]$ sono disgiunti oppure uno contenuto nell'altro
   - **Teorema cammino bianco**: $v$ discendente di $u \iff$ al tempo $u.d$ esiste cammino tutto bianco $u \leadsto v$
   - **Classificazione archi $(u,v)$**: albero ($v$ bianco), **all'indietro** ($v$ grigio $\iff$ **ciclo** ⚡), in avanti ($v$ nero disc.), trasversale ($v$ nero altrove)
-- **Ordinamento Topologico** (solo su **DAG**): DFS → inserisci `u` **in testa** a `L` quando finisce (`u.f` decrescente) ⇒ $\Theta(|V|+|E|)$
-- **Componenti Fortemente Connesse (Kosaraju)** ⚡: DFS($G$) per `f` → calcola $G^T$ → DFS($G^T$) in ordine **decrescente di `f`** → ogni albero è una cfc ($\Theta(|V|+|E|)$)
+- **Ordinamento Topologico** (solo su **DAG**): DFS → inserisci `u` **in testa** a `L` quando finisce (`u.f` decrescente) ⇒ $\Theta(\lvert V \rvert + \lvert E \rvert)$
+- **Componenti Fortemente Connesse (Kosaraju)** ⚡: DFS($G$) per `f` → calcola $G^T$ → DFS($G^T$) in ordine **decrescente di `f`** → ogni albero è una cfc ($\Theta(\lvert V \rvert + \lvert E \rvert)$)
 
 ### 2. 📐 Formule, Complessità & Parametri Chiave
 | Concetto / Algoritmo | Condizione / Formula | Costo |
 |---|---|---|
-| Matrice vs Liste | Spazio $\Theta(|V|^2)$ vs $\Theta(|V|+|E|)$ | Arco: $O(1)$ vs $O(\deg(u))$ |
+| Matrice vs Liste | Spazio $\Theta(\lvert V \rvert^2)$ vs $\Theta(\lvert V \rvert + \lvert E \rvert)$ | Arco: $O(1)$ vs $O(\deg(u))$ |
 | Arco d'albero / in avanti | $u.d < v.d < v.f < u.f$ | $v$ bianco (albero) / $v$ nero (avanti) |
 | Arco all'indietro (ciclo) | $v.d \le u.d < u.f \le v.f$ | $v$ grigio ⚡ |
 | Arco trasversale | $v.d < v.f < u.d < u.f$ | $v$ nero (non discendente) |
-| Topological Sort / Kosaraju | $\forall (u,v) \in E: v.f < u.f$ (DAG) | $\Theta(|V|+|E|)$ entrambi |
+| Topological Sort / Kosaraju | $\forall (u,v) \in E: v.f < u.f$ (DAG) | $\Theta(\lvert V \rvert + \lvert E \rvert)$ entrambi |
 
 ### 3. ⚖️ Bivi Decisionali & Confronti (X vs Y)
 - **SE** grafo denso o servono test `(u,v) ∈ E` in $O(1)$ → **USA** Matrice di adiacenza.
@@ -447,7 +447,7 @@
 ### 5. ⚠️ Trappole d'Esame & Errori da Evitare
 - ⚠️ Confondere archi in avanti e trasversali: entrambi puntano a un vertice **nero**, ma solo l'arco in avanti va a un discendente ($u.d < v.d$).
 - ⚠️ In Kosaraju, dimenticare di visitare $G^T$ in ordine **decrescente** dei tempi di fine `f` calcolati su $G$.
-- ✅ **Componenti Fortemente Connesse (SCC)** nei grafi orientati: algoritmo naive $O(|V|^2+|V||E|)$ via $D(u)\cap A(u)$ su $G$ e $G^T$, e algoritmo di Kosaraju-Sharir in $\Theta(|V|+|E|)$ (`DFS(G)` poi `DFS(G^T)` in ordine decrescente di `u.f`; "Right visit theorem") (fonte: Moodle, `17_-_Topological_sort_and_connected_components.pdf`, pp. 23–40).
+- ✅ **Componenti Fortemente Connesse (SCC)** nei grafi orientati: algoritmo naive $O(|V|^2+|V||E|)$ via $D(u)\cap A(u)$ su $G$ e $G^T$, e algoritmo di Kosaraju-Sharir in $\Theta(\lvert V \rvert + \lvert E \rvert)$ (`DFS(G)` poi `DFS(G^T)` in ordine decrescente di `u.f`; "Right visit theorem") (fonte: Moodle, `17_-_Topological_sort_and_connected_components.pdf`, pp. 23–40).
 
 ### 6. 🔗 Collegamenti
 - **Prerequisiti:** [04] Pile e code, [06] Visite su alberi. | **Si collega a:** [10] MST e Dijkstra, [11] Lab 09 (grafi sparsi), [12] §10 Grafi.
@@ -475,7 +475,7 @@
 | Kruskal | Ordinamento archi + Union-Find (rango + path compr.) | $O(m \log n)$ |
 | Prim | Min-heap binario (`Extract-Min` + `Decrease-Key`) | $O(m \log n)$ |
 | Dijkstra ($w \ge 0$) | Inv: $\forall v \in S.\; v.d = \delta(s,v)$ ⚡ | $O((V+E)\log V) = O(E\log V)$ con heap |
-| Bellman-Ford ($w \in \mathbb{R}$) | Rilassa tutti gli archi; rileva cicli negativi | $O(|V|\cdot|E|)$ |
+| Bellman-Ford ($w \in \mathbb{R}$) | Rilassa tutti gli archi; rileva cicli negativi | $O(\lvert V \rvert \cdot \lvert E \rvert)$ |
 | Pape-D'Esopo | Quasi lineare su grafi planari/stradali | Super-polinomiale caso peggiore |
 
 ### 3. ⚖️ Bivi Decisionali & Confronti (X vs Y)
