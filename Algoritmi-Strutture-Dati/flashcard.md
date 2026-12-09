@@ -443,7 +443,7 @@ R: Linearizzazione in cui ogni arco $(u,v)$ ha $u$ prima di $v$. Esiste sse $G$ 
 D: Dimostra la correttezza dell'ordinamento topologico.
 R: Basta $v.f \lt  u.f$ per ogni arco $(u,v)$. Albero, in avanti, trasversale: $v.f\lt u.f$ dai tempi. All'indietro darebbe $u.f\lt v.f$ ma implica un ciclo, impossibile in un DAG. (Caso $u.f\lt v.d$ impossibile: $v$ sarebbe stato visitato da $u$.)
 
-D: Cos'è una componente fortemente connessa e come si calcola in Θ(V+E) (Kosaraju)?
+D: Cos'è una componente fortemente connessa e come si calcola in $\Theta(V+E)$ (Kosaraju)?
 R: Insieme massimale $C$ con $u \leadsto v$ e $v \leadsto u$ per ogni coppia. 1) DFS($G$) calcolando $f$; 2) $G^T$ (archi invertiti); 3) DFS($G^T$) scegliendo i vertici in ordine decrescente di $f$; 4) ogni albero della foresta di $G^T$ è una cfc. Naive: DFS($G,u$)+DFS($G^T,u$) per ogni $u$, $O(\lvert V\rvert(\lvert V\rvert+\lvert E\rvert))$; $C(u)=D(u)\cap A(u)$.
 
 D: Perché Kosaraju funziona (a grandi linee)?

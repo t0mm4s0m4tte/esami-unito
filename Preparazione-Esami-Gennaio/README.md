@@ -21,12 +21,12 @@ Convenzione: `[STIMA]` = numero mio, non dato ufficiale; `[DA VERIFICARE]` = inf
 | **2026-11-20 23:59** | EGTE: scadenza consegna elenco project work → **scelto 100% scritto** (nessuna consegna) | Moodle EGTE, compito "Consegna elenco Project Work" |
 | 2026-12-22 | Fine presunta delle lezioni `[DA VERIFICARE]` | assunzione, come nel piano-studio |
 | 2027-01-24 | TWeb: consegna progetto per la discussione del 28/1 (iscrizioni a Moodle e ESSE3 chiudono 3 giorni prima la consegna) | Moodle TWeb |
-| 2027-01-27 | ASD: scritto (voto min. 18; vale $rac{2}{3}$) | piano-studio |
+| 2027-01-27 | ASD: scritto (voto min. 18; vale $\frac{2}{3}$) | piano-studio |
 | 2027-01-28 | TWeb: discussione progetto, gennaio | Moodle TWeb |
 | 2027-02-08 | TWeb: seconda consegna progetto (discussione di febbraio, data `[DA VERIFICARE]`) | Moodle TWeb |
 | ignote | Scritti di Reti, TWeb, EGTE | non pubblicate |
 
-ASD: il voto finale è $rac{2}{3}$ scritto $+$ $rac{1}{3}$ laboratorio. **Gli esercizi di laboratorio vanno consegnati su Git prima di sostenere lo scritto.** Non so a che punto siano: se non sono consegnati, lo scritto del 27/1 non si può dare. È il primo controllo da fare.
+ASD: il voto finale è $\frac{2}{3}$ scritto $+$ $\frac{1}{3}$ laboratorio. **Gli esercizi di laboratorio vanno consegnati su Git prima di sostenere lo scritto.** Non so a che punto siano: se non sono consegnati, lo scritto del 27/1 non si può dare. È il primo controllo da fare.
 
 ## Onestà sulle ore `[STIMA]`
 

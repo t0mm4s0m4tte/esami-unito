@@ -55,7 +55,7 @@ void maxHeapify(int H[], int i, int hd) {
 }
 ```
 
-**5.** `merge` distruttivo O(p+q) (nessuna `malloc`, cambi solo i `next`):
+**5.** `merge` distruttivo $O(p+q)$ (nessuna `malloc`, cambi solo i `next`):
 ```c
 list merge(list l, list m) {
     if (l == NULL) return m;

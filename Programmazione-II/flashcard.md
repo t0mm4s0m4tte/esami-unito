@@ -220,7 +220,7 @@ D: Interfaccia e ordine della queue.
 R: init, enqueue (in fondo, tail), dequeue (dalla testa, head), empty, full, peek. FIFO. Usi: buffer produttore-consumatore, scheduling CPU, BFS.
 
 D: Perché serve un array circolare e come si calcola il successore?
-R: Per riusare le celle liberate in testa: $succ(i) = (i+1) mod MAX$.
+R: Per riusare le celle liberate in testa: $succ(i) = (i+1) \bmod \text{MAX}$.
 
 D: Perché la queue circolare ha il campo num?
 R: Con head == tail piena e vuota sarebbero ambigue; num conta gli elementi (empty: num==0, full: num==MAX).

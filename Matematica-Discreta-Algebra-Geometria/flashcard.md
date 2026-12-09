@@ -159,7 +159,7 @@ R: Eulero: se $\mathrm{MCD}(a,n) = 1$ allora $a^{\varphi (n)} \equiv  1$ (mod n)
 D: Calcola $3^{100}$ mod 7.
 R: $3^6 \equiv  1$ (Fermat), $100 = 96+4$, quindi $3^{100} \equiv  3^4 = 81 \equiv  4$ (mod 7).
 
-D: Calcola 2^1000 mod 13 e $7^{222}$ mod 10.
+D: Calcola $2^{1000} \bmod 13$ e $7^{222} \bmod 10$.
 R: $2^{12} \equiv  1$ mod $13, 1000 = 12\cdot 83+4$, quindi $2^4 = 16 \equiv  3$. Per $7^{222}$ mod 10: $\varphi (10) = 4, 222 = 4\cdot 55+2$, quindi $7^{2} = 49 \equiv  9$.
 
 D: Quando ax $\equiv  b$ (mod n) ha soluzioni e quante? Risolvi $14x \equiv  21$ (mod 35).
