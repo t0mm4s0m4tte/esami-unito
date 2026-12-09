@@ -72,7 +72,8 @@ La cardinalità è esercitata in [file 08 §7](08-esercizi-ed-esami-svolti.md#7-
 - Individuare l'errore in una "dimostrazione" induttiva (passo che non regge per i primi n).
 
 ## Dubbi
-- [DA VERIFICARE] Fonte Cardinalità: la sfida "X numerabile $\Rightarrow  X^\mathbb{N}$ numerabile" è scritta con notazione ambigua ($X^\mathbb{N}$ è il continuo); intende $X^{<\mathbb{N}}$ (sequenze finite). Stessa ambiguità in "$A^\mathbb{N}$ numerabile" per programmi Java.
-- [DA VERIFICARE] Fonte Induzione: nel passo della somma 1 il risultato finale è scritto "$n(n+1)/2$" per errore di conversione; corretto $(n+1)(n+2)/2$. La disuguaglianza "$2n+1<2n$" è $2n+1<2^n$.
-- [DA VERIFICARE] Dimostrazione completa di CSB: il documento "Appunti" termina bruscamente al punto 2 della sezione Reticoli/CSB ("Questo implica che…"); completare dalle slide 2.4 e 7.2.
+- Verificato: la notazione corretta per le sequenze finite (inclusi i programmi Java su un alfabeto finito) è $X^{<\mathbb{N}}$ (se $X$ è finito o numerabile, $X^{<\mathbb{N}}$ è numerabile), non $X^{\mathbb{N}}$ (fonte: Moodle, `2.4 - Cenni di Cardinalita-Moodle.pdf`, pp. 15-16, 22).
+- Verificato: nella prova per induzione della somma dei primi $n+1$ naturali il risultato è $(n+1)(n+2)/2$, e la disuguaglianza è $2n+1 < 2^n$ (gli errori negli appunti originali erano artefatti di conversione; fonte: Moodle, `3.1 - Le Diverse Forme del Principio di Induzione-Moodle.pdf`).
+- Verificato: la dimostrazione completa di Cantor-Schröder-Bernstein via Knaster-Tarski si trova nelle slide sui reticoli: su $\langle \mathcal{P}(X), \subseteq \rangle$ (ordine completo) la funzione $F(A) = g[Y \setminus f[X \setminus A]]$ è monotona, quindi ha un punto fisso $A = F(A)$, da cui $f[X \setminus A] = Y \setminus g^{-1}[A]$; la biezione cercata è $h(x) = f(x)$ se $x \notin A$ e $h(x) = g^{-1}(x)$ se $x \in A$ (attenzione: $f$ agisce fuori da $A$ e $g^{-1}$ su $A$; fonte: Moodle, `7.1 - Reticoli-Moodle.pdf`, pp. 18-19).
 - ET5 e ET6 (e gli altri ET) sono miei, non tratti dalle fonti: controllare con le slide.
+

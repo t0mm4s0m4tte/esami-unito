@@ -80,7 +80,8 @@ Gli esercizi su insiemi, relazioni e funzioni sono in [file 08 §6](08-esercizi-
 - Dimostrare identità insiemistiche (doppia inclusione o tavola) e trovare controesempi.
 
 ## Dubbi
-- [DA VERIFICARE] Fonte "Insiemi": "$(A\cap B)^C = A^C \cap$ B^C" è un refuso (corretto: $A^C \cup  B^C$).
-- [DA VERIFICARE] **Errore nei tuoi Esercizi (es. 2, g)**: il controesempio "$3x+4 =$ 1/2 $\to  x=-7/6$ non appartiene al dominio" è sbagliato perché $-7/6 \in  \mathbb{Q}$, quindi 1/2 è raggiunto. Un valore non raggiunto è ad es. $4+3\sqrt{2}$ (irrazionale). Conclusione (g non suriettiva) corretta.
-- [DA VERIFICARE] Esercizi es. 1: i diagrammi di Hasse sono immagini non leggibili dal testo; coperture qui ricalcolate, da confrontare col tuo disegno. Es. 3 vuoto nel documento.
-- [DA VERIFICARE] Nel testo "Funzioni" il simbolo $\times$ compare come "$\cdot$" (conversione).
+- Verificato: la seconda legge di De Morgan per insiemi è $\complement(A\cap B) = \complement A \cup \complement B$ (cioè $(A\cap B)^C = A^C \cup B^C$); la scrittura con $\cap$ negli appunti originali era un refuso (fonte: Moodle, `2.1 - Insiemi-Moodle.pdf`, p. 10).
+- Verificato: per $g: \mathbb{Q} \to \mathbb{R}$, $g(x) = 3x+4$, il controesempio $1/2$ degli Esercizi è errato perché $3(-7/6)+4 = 1/2$ con $-7/6 \in \mathbb{Q}$; un controesempio valido di non suriettività è qualsiasi irrazionale, es. $4+3\sqrt{2}$ (fonte: verifica algebrica diretta sulla definizione di suriettività in `2.3 - Funzioni-Moodle.pdf`).
+- [DA VERIFICARE] Esercizi es. 1: i diagrammi di Hasse nel tuo documento personale sono immagini non leggibili dal testo; le coperture qui sono ricalcolate e vanno confrontate col tuo disegno (es. 3 vuoto nel documento).
+- Verificato: nel testo convertito "Funzioni" il simbolo $\times$ compare come "$\cdot$" per artefatto di conversione (nelle slide ufficiali è sempre $\times$, fonte: Moodle, `2.3 - Funzioni-Moodle.pdf`).
+

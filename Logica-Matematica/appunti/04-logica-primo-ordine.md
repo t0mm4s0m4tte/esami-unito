@@ -84,8 +84,9 @@ Per la sintassi e le variabili libere/vincolate vedi [file 08 §9](08-esercizi-e
 - Distinguere verità per enunciati (struttura) e per formule aperte (struttura + assegnazione).
 
 ## Dubbi
-- [DA VERIFICARE] Priorità in FOL: la fonte pone $\land ,\lor$ sullo stesso livello "media" e $\to ,\leftrightarrow$ "minima", mentre per la proposizionale elenca $\lnot >\land >\lor >\to >\leftrightarrow$. Chiedere al prof se all'esame $\land$ e $\lor$ si possono mescolare senza parentesi.
-- [DA VERIFICARE] Nel documento, $\exists /\forall$ sono a volte resi come "$\exists$" attaccato e simboli ð/ð«/𝔄 sono artefatti di conversione (struttura 𝔄, $P(\cdot )$).
-- [DA VERIFICARE] Esempio fonte "($+((x,x),1)=0$) traduce $x^{2}+1=0$": la stringa riportata è malformata (doppia parentesi); intende $+(\cdot (x,x),1)=0$.
-- [DA VERIFICARE] Esempio $\mathrm{ht}(\varphi )=4$ con albero altezza 5 per $\exists x(\lnot R(x,c)\land (P(x)\to f(x)=c))$: coerente con la regola $\mathrm{ht}=\mathrm{altezza} \mathrm{albero}-1$.
+- Verificato: $\land$ e $\lor$ hanno la **stessa priorità** e **non si possono mescolare senza parentesi** — la scrittura $A \land B \lor C$ è priva di significato perché ambigua (fonte: Moodle, `4.1 - Sintassi della logica proposizionale-Moodle.pdf`, p. 24).
+- Verificato: simboli come `ð`/`ð«`/`𝔄` negli appunti convertiti erano artefatti di conversione per la struttura $\mathfrak{A}$ e i quantificatori (fonte: Moodle, `5.1 - Linguaggi del primordin-Moodle.pdf` e `6.1 - Strutture-Moodle.pdf`).
+- Verificato: il termine corretto che rappresenta $x^2+1$ in $L=\{+,\cdot,1\}$ è $+(\cdot(x,x),1)$ (fonte: Moodle, `5.1 - Linguaggi del primordin-Moodle.pdf`, p. 16).
+- Verificato: per $\exists x(\lnot R(x,c)\land (P(x)\to f(x)=c))$, l'altezza della formula è $\mathrm{ht}(\varphi) = 4$, uguale all'altezza dell'albero sintattico diminuita di 1 (fonte: Moodle, `5.1 - Linguaggi del primordin-Moodle.pdf`, pp. 31-32).
 - ET1-ET6 sono miei, non delle fonti.
+

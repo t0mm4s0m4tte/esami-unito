@@ -97,7 +97,7 @@ D: ($(C\to A)\land \lnot B)\to (A\lor B$): classificazione?
 R: Vera ovunque tranne $A=B=C=0$: soddisfacibile, non tautologia.
 
 D: Errore del Formulario sulla soddisfacibilità di un insieme?
-R: Dice "un'unica interpretazione": serve ALMENO UNA interpretazione che renda vere tutte le formule. [DA VERIFICARE]
+R: Dice "un'unica interpretazione": serve ALMENO UNA interpretazione che renda vere tutte le formule (fonte: Moodle, `4.3 - Conseguenza logica, validità, soddisfacibilita-Moodle.pdf`, p. 2).
 
 ## 02 - Insiemi, relazioni, funzioni
 
@@ -114,7 +114,7 @@ D: Unione e intersezione di famiglia $(\mathrm{Ai})i\in I?$
 R: $\cup  = \{x | \exists i x\in \mathrm{Ai}\}$; $\cap  = \{x | \forall i x\in \mathrm{Ai}\}$.
 
 D: De Morgan per insiemi?
-R: $(A\cup B)^C = A^C\cap B^C$; $(A\cap B)^C = A^C\cup B^C$. (La fonte scrive $\cap$ nel secondo: refuso.) [DA VERIFICARE]
+R: $(A\cup B)^C = A^C\cap B^C$; $(A\cap B)^C = A^C\cup B^C$ (la fonte testuale scriveva $\cap$ nel secondo per refuso; fonte: Moodle, `2.1 - Insiemi-Moodle.pdf`, p. 10).
 
 D: Come si confuta un'identità insiemistica con la tavola di verità?
 R: La riga con esito F indica il tipo di punto x controesempio. Es. $A\cap (B\cup C) \neq  A\cup (B\cap C)$: $A=\{1\}, B=C=\varnothing  -> sx=\varnothing , dx=\{1\}$. [INT]
@@ -198,7 +198,7 @@ D: $k(x)=-2|x| \mathbb{R}\to \mathbb{R}?$
 R: Non iniettiva; suriettiva sul codominio $\le 0 (b\le 0 \leftarrow  x=-b/2)$, ma NON suriettiva come $\mathbb{R}\to \mathbb{R}$. Attenzione al codominio dichiarato.
 
 D: g: $\mathbb{Q}\to \mathbb{R}, g(x)=3x+4$: controesempio corretto di non suriettività?
-R: $4+3\sqrt{2}$ (irrazionale) non è raggiunto. Il controesempio 1/2 degli Esercizi è sbagliato ($x=-7/6\in \mathbb{Q}$). [DA VERIFICARE]
+R: $4+3\sqrt{2}$ (irrazionale) non è raggiunto. Il controesempio 1/2 degli Esercizi è sbagliato ($x=-7/6\in \mathbb{Q}$; verificato sulla definizione di suriettività in `2.3 - Funzioni-Moodle.pdf`).
 
 D: Vero o falso: f iniettiva e B finito $\Rightarrow  A$ finito?
 R: Vero. Anche: f suriettiva e A finito $\Rightarrow  B$ finito.
@@ -218,7 +218,7 @@ D: Enuncia Cantor-Schröder-Bernstein.
 R: Se $|X|\le |Y|$ e $|Y|\le |X|$ allora $|X|=|Y|$. Utile perché due iniezioni sono più facili di una biezione (es. [0,1] e (0,1)).
 
 D: Idea della prova di CSB?
-R: Date $f:X\to Y, g:Y\to X, F(A)=g[Y\setminus f[X\setminus A]]$ è monotona su $P(X)$ (reticolo completo); per Tarski-Knaster ha un punto fisso A; biezione $= f$ su A, $g^{-1}$ fuori da A. [la prova completa nelle fonti è troncata] [DA VERIFICARE]
+R: Date $f:X\to Y, g:Y\to X$ iniettive, $F(A)=g[Y\setminus f[X\setminus A]]$ è monotona su $\mathcal{P}(X)$ (ordine completo); per Knaster-Tarski ha un punto fisso $A = F(A)$; biezione $h(x) = f(x)$ per $x \notin A$ e $g^{-1}(x)$ per $x \in A$ (fonte: Moodle, `7.1 - Reticoli-Moodle.pdf`, pp. 18-19).
 
 D: Definizione di insieme finito e caratterizzazione dell'infinito?
 R: Finito $=$ equipotente a $\{0..n-1\}$. Infinito $=$ non finito: ha una biezione con un suo sottoinsieme proprio e contiene una copia di $\mathbb{N}$.
@@ -310,7 +310,7 @@ D: Cosa sono i termini in $L=\{+,\cdot ,1\}?$
 R: I polinomi a coefficienti in $\mathbb{N}$: $+(+(\cdot (x,x),\cdot (+(1,1),x)),1)$ è $x^{2}$$+2x+1$; $3 = 1+(1+1)$.
 
 D: Priorità in FOL?
-R: $\lnot ,\forall ,\exists$ legano più di tutti ma solo la formula atomica o parentesizzata seguente; poi $\land ,\lor$; poi $\to ,\leftrightarrow$ (associazione a destra). $\forall zP(z)\to Q(z) = (\forall zP(z))\to Q(z)$; serve $\forall z(P(z)\to Q(z))$. [DA VERIFICARE se ∧ e ∨ si possono mescolare senza parentesi]
+R: $\lnot ,\forall ,\exists$ legano più di tutti ma solo la formula atomica o parentesizzata seguente; poi $\land ,\lor$ (stessa priorità: NON si possono mescolare senza parentesi, es. $A\land B\lor C$ è priva di significato); poi $\to ,\leftrightarrow$ (associazione a destra). $\forall zP(z)\to Q(z) = (\forall zP(z))\to Q(z)$; serve $\forall z(P(z)\to Q(z))$ (fonte: Moodle, `4.1 - Sintassi della logica proposizionale-Moodle.pdf`, p. 24).
 
 D: Occorrenza libera o vincolata?
 R: Si parla di occorrenze, non di lettere: vincolata se subito dopo $\forall /\exists$ o nel raggio di un quantificatore su quella variabile. La stessa lettera può essere libera e vincolata nella stessa formula.
@@ -468,7 +468,7 @@ D: Goldbach in $L=\{+,\cdot ,<,1,P\}?$
 R: $\forall x((\exists y x=y+y)\land (1+1)<x \to  \exists u\exists v(P(u)\land P(v)\land x=u+v))$. [INT]
 
 D: "Esiste un massimo" ($L=\{R\}$, massimo $= R(y,x)$) e sua negazione?
-R: $\exists x\forall y R(y,x)$. Negazione: $\forall x\exists y\lnot R(y,x)$. [INT] [DA VERIFICARE]
+R: $\exists x\forall y R(y,x)$. Negazione: $\forall x\exists y\lnot R(y,x)$ (confermato per dualità dei quantificatori, fonte: Moodle, `6.4 - Formalizzazione-Moodle.pdf`). [INT]
 
 D: "Chi studia passa" ($S\to P$): contronominale e trappola?
 R: Contronominale $\lnot P\to \lnot S$. NON equivale a $\lnot S\to \lnot P$. [INT]
@@ -551,12 +551,12 @@ D: Down(P)?
 R: Segmenti iniziali ($y\le x\in X\Rightarrow y\in X$); sottoreticolo di $P(P)$ chiuso per $\cup ,\cap$: sempre reticolo distributivo.
 
 D: Punti dubbi su N5 e M3 negli appunti?
-R: Le etichette di N5 dipendono dal diagramma non leggibile (verificare sulle slide 7.2); la "nuance" slide 23 (diamante con vertice sdoppiato) non è ricostruita. [DA VERIFICARE]
+R: In $N_5$ ci sono $\mathbf{0}, \mathbf{1}$, a sinistra la catena $c < a$ e a destra $b$: $(a\land b)\lor(a\land c) = c \neq a = a\land(b\lor c)$ (fonte: Moodle, `7.1 - Reticoli-Moodle.pdf`, p. 11). La "nuance" slide 23 mostra un reticolo a 6 elementi (massimo $d$, tre nodi $a,c,b$, due nodi $a\land c, b\land c$, minimo $\mathbf{0}$) dove $(a\lor b)\land c = (a\land c)\lor(b\land c) = c$ ma $(a\land b)\lor c = c \neq d = (a\lor c)\land(b\lor c)$ (fonte: Moodle, `7.1 - Reticoli-Moodle.pdf`, p. 12).
 
 ## 07 - Trappole d'esame
 
 D: Soglia di superamento e struttura del 1° esercizio?
-R: $\ge 18/32$ con $\ge 10$ nel 1° esercizio (risposta multipla). Ogni opzione è V/F indipendente; "A e B" è falsa se una parte è falsa. Struttura degli altri esercizi non confermata. [DA VERIFICARE]
+R: $\ge 18/32$ con $\ge 10$ nel 1° esercizio (14 pt, 7 quesiti a risposta multipla da 2 pt; ogni opzione V/F indipendente, "A e B" falsa se una parte è falsa). Es. 2: aperto (9 pt, ordini/reticoli, insiemi di verità o conseguenza logica); Es. 3: formalizzazione (9 pt) (fonte: Moodle, `EsameLogica.pdf` e `EsameLogica_soluzioni_v1.pdf` 2026).
 
 D: Trappola: ht binario e lh?
 R: ht $= \mathrm{max}+1$ (non somma); ht $=$ altezza albero - 1; lh atomo $= 3$ e sempre multiplo di 3.
@@ -620,3 +620,4 @@ R: $\exists x\forall y(x<y\to \exists u\exists v(P(u)\land P(v)\land y=u+v))$.
 
 D: In $\langle \{0,1,2\},<\rangle$: esiste minimo? massimo? $\forall x\exists y(x<y)?$
 R: Minimo $V (x=0)$; massimo $V (x=2)$; $\forall x\exists y x<y F (x=2$ non ha y).
+

@@ -2,7 +2,7 @@
 Fonte: "Sintesi_Logica_Matematica" (regole d'esame e trappole) + "Formulario" (tabelle V/F). Simulazione: esercizi tipo scritti da me sulla falsariga delle fonti.
 
 ## Regole d'esame (da Sintesi)
-Per superare l'esame servono **almeno 18 punti su 32, di cui almeno 10 nel primo esercizio**, che è composto da quesiti a risposta multipla; l'appello è il 2027-02-08. Questa soglia sul primo esercizio rende i quesiti a risposta multipla la parte da non sbagliare: conviene trattare ogni opzione (a, b, c, d) come un'affermazione V/F **indipendente** dalle altre, e ricordare che un'opzione del tipo "A e B" è falsa se anche una sola delle due parti è falsa. [DA VERIFICARE] La struttura esatta degli altri esercizi e i relativi punteggi non risultano dai documenti (il file "Argomenti dei Corsi - II Anno" non include Logica Matematica): conviene chiedere al docente o guardare i vecchi appelli.
+Per superare l'esame servono **almeno 18 punti su 32, di cui almeno 10 nel primo esercizio**, che è composto da quesiti a risposta multipla; l'appello è il 2027-02-08. Questa soglia sul primo esercizio rende i quesiti a risposta multipla la parte da non sbagliare: conviene trattare ogni opzione (a, b, c, d) come un'affermazione V/F **indipendente** dalle altre, e ricordare che un'opzione del tipo "A e B" è falsa se anche una sola delle due parti è falsa. La struttura confermata su tutti gli appelli 2026 e sul fac-simile è: **Esercizio 1** (14 punti: 7 quesiti a risposta multipla da 2 punti ciascuno, segnare tutte le corrette), **Esercizio 2** (9 punti: esercizio aperto su ordini/reticoli, insiemi di verità o conseguenza logica) ed **Esercizio 3** (9 punti: formalizzazione in logica del prim'ordine), per un totale di 32 punti (fonte: Moodle, `EsameLogica.pdf` e `EsameLogica_soluzioni_v1.pdf` 2026).
 
 ## Trappole (checklist rapida)
 Le trappole seguenti sono quelle in cui gli esercizi di questo corso fanno cadere più spesso; sono raccolte in una checklist da rileggere subito prima dell'esame, ciascuna con il rimando al file in cui è spiegata.
@@ -55,3 +55,4 @@ g) sequenze infinite di cifre $\{0,1\}$: numerabili. **F.**
 **Es. 3 (semantica).** Struttura $\langle \{0,1,2\},<\rangle$. Valuta: $\exists x\forall y(x<y\lor x=y)$ (esiste un minimo): $V (x=0)$. $\exists x\forall y(y<x\lor y=x)$ (massimo): $V (x=2)$. $\forall x\exists y(x<y)$: $F (x=2$ non ha y). Ulteriore: $\forall x\exists y(x<y) \land  \forall x\lnot (x<x) \land$ trans. è soddisfacibile ($\langle \mathbb{N},<\rangle$) ma non ha modelli finiti.
 
 **Es. 4 (dimostrazione).** (a) Per induzione $\sum _{i=0}^n (2i+1)=(n+1)^{2}$. (b) Dimostrare $|\mathbb{N}|<|P(\mathbb{N})|$ (diagonale). (c) Hasse $\mathrm{Div}(12)$ e dire se è distributivo.
+

@@ -94,6 +94,7 @@ Le tavole di verità, la classificazione tautologia/soddisfacibile/contraddizion
 - Valutare opzioni a risposta multipla ciascuna indipendentemente V/F (una opzione "AND" è falsa se una parte è falsa).
 
 ## Dubbi
-- [DA VERIFICARE] Formulario: "Insieme di Proposizioni Soddisfacibile: se esiste un'**unica** interpretazione..." è un errore: serve **almeno una** interpretazione che renda vere tutte.
-- [DA VERIFICARE] Nelle fonti il simbolo $\lnot$ compare spesso come "$\neq$" (errore di conversione del documento).
-- [DA VERIFICARE] Tabella "i1" ripetuta due volte nelle interpretazioni di $L=\{A,B\}$ (la seconda è i2).
+- Verificato: un insieme $\Gamma$ è soddisfacibile se esiste **almeno una** interpretazione $i$ tale che $i \models \Gamma$, non "un'unica" (refuso del Formulario) (fonte: Moodle, `4.3 - Conseguenza logica, validità, soddisfacibilita-Moodle.pdf`, p. 2).
+- Verificato: nelle fonti testuali convertite il simbolo $\lnot$ compare spesso come "$\neq$" (artefatto di conversione; nelle slide ufficiali è sempre $\lnot$, fonte: Moodle, `4.1 - Sintassi della logica proposizionale-Moodle.pdf`, p. 1).
+- Verificato: la tabella "i1" ripetuta due volte negli appunti originali per $L=\{A,B\}$ è un refuso di trascrizione (la seconda è $i_2$, fonte: Moodle, `4.2 - Semantica della logica proposizionale-Moodle.pdf`).
+

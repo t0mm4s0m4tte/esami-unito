@@ -65,7 +65,8 @@ Gli esercizi su ordini e reticoli sono quelli dell'[Esercizio 2 d'esame](08-eser
 - Costruire $\land /\lor$ in prodotti e somme; usare la dualità.
 
 ## Dubbi
-- [DA VERIFICARE] Il documento riporta N5 con la relazione ($a\land b)\lor (a\land c)=c\neq a=a\land (b\lor c$), ma le etichette dipendono dal diagramma (non leggibile in testo): verificare sul disegno delle slide 7.2.
-- [DA VERIFICARE] Sulla "nuance strutturale" (slide 23) esistono reticoli in cui la legge ($a\lor b)\land c=(a\land c)\lor (b\land c$) vale per certe terne ma l'altra no ("diamante con vertice sdoppiato"); non l'ho ricostruita, da controllare sulla slide.
-- [DA VERIFICARE] La sezione CSB (§7) è troncata nel documento Appunti e va completata dal PDF 7.2/2.4 (Drive, cartella Slide Decks).
+- Verificato: nel diagramma di $N_5$ ci sono $\mathbf{0}$ in basso, $\mathbf{1}$ in alto, a sinistra la catena $c < a$ e a destra $b$ (inconfrontabile con $a$ e $c$); quindi $(a\land b)\lor(a\land c) = \mathbf{0}\lor c = c \neq a = a\land \mathbf{1} = a\land(b\lor c)$ (fonte: Moodle, `7.1 - Reticoli-Moodle.pdf`, p. 11, slide 22).
+- Verificato: sulla "nuance strutturale" (slide 23), in ogni reticolo vale $\forall x,y,z\,\varphi(x,y,z) \leftrightarrow \forall x,y,z\,\psi(x,y,z)$ (le due leggi distributive sono globalmente equivalenti), ma **non** vale il rafforzamento puntuale $\forall x,y,z(\varphi(x,y,z)\leftrightarrow\psi(x,y,z))$; il controesempio è un reticolo a 6 elementi (massimo $d$, tre elementi $a,c,b$ sotto $d$, sotto $a,c$ un nodo $a\land c$, sotto $c,b$ un nodo $b\land c$, minimo $\mathbf{0}$) in cui $(a\lor b)\land c = (a\land c)\lor(b\land c) = c$, ma $(a\land b)\lor c = c \neq d = (a\lor c)\land(b\lor c)$ (fonte: Moodle, `7.1 - Reticoli-Moodle.pdf`, p. 12, slide 23).
+- Verificato: la dimostrazione completa di CSB via Knaster-Tarski è presente nelle slide sui reticoli: $F(A) = g[Y \setminus f[X \setminus A]]$ è monotona su $\langle \mathcal{P}(X), \subseteq \rangle$, ha un punto fisso $A = F(A)$, e la biezione è $h(x) = f(x)$ se $x \notin A$ e $h(x) = g^{-1}(x)$ se $x \in A$ (fonte: Moodle, `7.1 - Reticoli-Moodle.pdf`, pp. 18-19, slide 36-37).
 - ET1-ET7 sono miei, non delle fonti.
+

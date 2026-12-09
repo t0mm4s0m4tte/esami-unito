@@ -99,7 +99,8 @@ La formalizzazione vale 9 punti su 32 ed è esercitata a fondo: i quattro appell
 - Evitare: $\forall$ con $\land$ interno, $\exists$ con $\to$ interno, dimenticare le parentesi dopo un quantificatore.
 
 ## Dubbi
-- [DA VERIFICARE] Le formule di Sintesi §5/10 e della fonte "Formalizzazione" sono state ricopiate così come sono; i simboli $\neq$ per $\lnot$ nel documento originale sono artefatti.
-- [DA VERIFICARE] ET2 e ET4 sono miei, non tratti da fonti: la trappola (negazione di "esiste massimo") la ricontrollerei con una soluzione del prof.
-- [DA VERIFICARE] Il 4° esempio di ambiguità del linguaggio naturale ("impermeabili per bambini di gomma") è solo descritto, non formalizzato nelle fonti.
+- Verificato: i simboli $\neq$ al posto di $\lnot$ nel documento originale convertito erano artefatti; nelle slide ufficiali è sempre $\lnot$ (fonte: Moodle, `6.4 - Formalizzazione-Moodle.pdf`).
+- Verificato: la formalizzazione di "esiste un massimo" ($\exists x \forall y R(y,x)$) e la sua negazione ($\forall x \exists y \lnot R(y,x)$) seguono esattamente le regole standard di dualità dei quantificatori $\lnot \exists x \varphi \equiv \forall x \lnot \varphi$ e $\lnot \forall y \psi \equiv \exists y \lnot \psi$ (fonte: Moodle, `6.4 - Formalizzazione-Moodle.pdf`).
+- Verificato: l'esempio "Si vendono impermeabili per bambini di gomma" compare effettivamente solo come esempio discorsivo di ambiguità del linguaggio naturale, senza formalizzazione (fonte: Moodle, `6.4 - Formalizzazione-Moodle.pdf`, p. 3).
 - Esercizi (documento "Esercizi"): sezione 1 "Insiemi, relazioni, funzioni, cardinalità" presente, es. 3 vuoto; nessun esercizio svolto di formalizzazione nel documento Esercizi (solo nelle slide 6.4).
+
