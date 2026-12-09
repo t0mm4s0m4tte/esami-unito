@@ -902,8 +902,8 @@
 - **Es. 5–8 (Cap. 2):** HTTP non persistente seriale/parallelo vs persistente; DNS iterativo = somma di tutti gli RTT (hit = solo $RTT_{local}$); Cache $\rho = (1-P)\lambda L/R$, $d_{acc} = (L/R)/(1-\rho)$; $D_{CS}$ vs $D_{P2P}$.
 
 ### 2. 📐 Ricettario: Cap. 3 (TCP RTT, AIMD, Finestre GBN/SR)
-- **Es. 9 (TCP Timeout):** $\text{EstRTT}_1 = 0{,}875\cdot\text{EstRTT}_0 + 0{,}125\cdot\text{SampleRTT}_1$; $\text{DevRTT}_1 = 0{,}75\cdot\text{DevRTT}_0 + 0{,}25\cdot|\text{SampleRTT}_1 - \text{EstRTT}_1|$; $\text{Timeout} = \text{EstRTT} + 4\cdot\text{DevRTT}$.
-- **Es. 10 (AIMD / Mathis):** $W_{medio} = \frac{3}{4}W$; $\text{Throughput}_{medio} = \frac{W_{medio}\cdot MSS}{RTT}$; pacchetti/ciclo $\approx \frac{3}{8}W^2 \Rightarrow L \approx \frac{1}{\frac{3}{8}W^2}$.
+- **Es. 9 (TCP Timeout):** $\text{EstRTT}\sb 1 = 0{,}875\cdot\text{EstRTT}\sb 0 + 0{,}125\cdot\text{SampleRTT}\sb 1$; $\text{DevRTT}\sb 1 = 0{,}75\cdot\text{DevRTT}\sb 0 + 0{,}25\cdot|\text{SampleRTT}\sb 1 - \text{EstRTT}\sb 1|$; $\text{Timeout} = \text{EstRTT} + 4\cdot\text{DevRTT}$.
+- **Es. 10 (AIMD / Mathis):** $W_{medio} = \frac{3}{4}W$; $\text{Throughput}\sb {medio} = \frac{W_{medio}\cdot MSS}{RTT}$; pacchetti/ciclo $\approx \frac{3}{8}W^2 \Rightarrow L \approx \frac{1}{\frac{3}{8}W^2}$.
 - **Es. 11 (Finestre su $k$ bit):** GBN $W_S \le 2^k - 1$; SR $W_S \le 2^{k-1}$ (se $W_S > 2^{k-1}$ e tutti gli ACK si perdono, il ricevitore scambia una ritrasmissione per un pacchetto nuovo).
 
 ### 3. ⚖️ Ricettario: Cap. 4–5 (CIDR, Frammentazione, Dijkstra, DV, BGP, NAT)
@@ -1056,7 +1056,7 @@
 ### 2. 📐 Formule, Complessità & Parametri Chiave
 | Concetto | Formula / Opzione | Effetto / Dettaglio |
 |---|---|---|
-| Exchange Hash $H$ ⚡ | $H = \text{Hash}(\text{ver} \parallel \text{KEXINIT}_{c,s} \parallel PU_S \parallel A \parallel B \parallel K)$ | Firmato da $PR_S$; funge da **Session ID** anti-replay |
+| Exchange Hash $H$ ⚡ | $H = \text{Hash}(\text{ver} \parallel \text{KEXINIT}\sb {c,s} \parallel PU_S \parallel A \parallel B \parallel K)$ | Firmato da $PR_S$; funge da **Session ID** anti-replay |
 | Pacchetto binario SSH | `length (4B) \| pad_len (1B) \| payload \| pad (≥4B) \| tag (16B)` | `chacha20-poly1305` cifra anche `length` |
 | Hardening `sshd_config` ⚡ | `PasswordAuthentication no`, `PermitRootLogin no` | + `AuthenticationMethods publickey,keyboard-interactive`, `AllowTcpForwarding no` |
 | Comandi chiave | `ssh-keygen -t ed25519` \| `ssh-keygen -R host` \| `sshd -T` | `id_ed25519` permessi `0600` |
