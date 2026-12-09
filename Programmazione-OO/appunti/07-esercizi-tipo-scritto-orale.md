@@ -39,7 +39,7 @@ static boolean inComune(Node p, Node q){
 ```
 (ricostruzione dalla specifica)
 
-**reverse(prev)** su Cons/Nil inverte la lista in-place: `this.next = prev` riorienta il riferimento senza creare nuovi nodi, e lo stack tiene i record di attivazione. Al Check Point 2 (raggiunta Nil) lo stack ha 3 record: `Cons.reverse(1,..)`, `Cons.reverse(2,..)`, e `Nil.reverse()` in cima. [DA VERIFICARE: codice di Cons/Nil non incluso nel doc.]
+**reverse(prev)** su Cons/Nil inverte la lista in-place: `this.next = prev` riorienta il riferimento senza creare nuovi nodi (`MyList next = this.next; this.next = prev; return next.reverse(this);`), e lo stack tiene i record di attivazione. Al Check Point 2 (raggiunta `Nil.reverse(prev)`) lo stack ha 3 record: `Cons.reverse(1,..)`, `Cons.reverse(2,..)`, e `Nil.reverse()` in cima (fonte: Moodle, `23-24-Esercizi di esame-20260521T111207Z-3-001.zip` / `Esercizio6.java`).
 
 ## C. Alberi (Es. 3 e 4)
 Nell'Esercizio 3, al Check Point 1 nello heap c'è **una sola Leaf**, con **5 riferimenti** che puntano ad essa (è la condivisione descritta nel file 05). L'Esercizio 4 è `detach(x)` (file 05), dove l'ordine del cortocircuito è importante: bisogna controllare `x != null` prima di `x.equals(elem)`. Per le visite e `leavesAt` sull'albero TestTree si veda ancora il file 05.
@@ -84,5 +84,6 @@ Le domande si possono raggruppare per tema; per ognuna conviene preparare una ri
 - Java vs C: array, memoria, parametri.
 
 ## Dubbi
-- [DA VERIFICARE] Non ho a disposizione testi di esami passati: gli "esercizi tipo" derivano solo da Lez. 23 e dai casi di studio.
-- [DA VERIFICARE] Nessuna dispensa di laboratorio oltre a "Lab 1" (confronto array C/Java): il programma dei laboratori successivi non è su Drive.
+- Testi di esami passati: i sorgenti degli esercizi d'esame di teoria (`Esercizio1.java`..`Esercizio6.java`) e l'esempio d'esame di laboratorio (`BankAccount`) sono disponibili su Moodle e svolti nel file 08 (fonte: Moodle, `23-24-Esercizi di esame-20260521T111207Z-3-001.zip`; `POO-LAB/generale/esercizi esame laboratorio PPOO.pdf`, pp. 1-2).
+- Materiale di laboratorio: oltre a `confronto array C Java.pdf`, su Moodle sono disponibili `esercizi esame laboratorio PPOO.pdf`, le soluzioni dei quiz/questionari su gerarchia, cast e binding dinamico e la cartella codice di laboratorio (fonte: Moodle, `POO-LAB/`).
+

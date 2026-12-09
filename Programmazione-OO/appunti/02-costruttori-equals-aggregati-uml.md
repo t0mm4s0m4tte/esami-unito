@@ -80,4 +80,5 @@ Costruttori, `equals` e `toString` sono messi alla prova dall'[esame di laborato
 - Disegnare un class diagram con aggregazione e molteplicità.
 
 ## Dubbi
-- [DA VERIFICARE] "memory leak" nel doc è usato per indicare la fuga di riferimenti interni (security leak), non il significato C di memoria non liberata.
+- [ASSUNZIONE: da verificare] "memory leak" negli appunti di lezione è usato per indicare la fuga di riferimenti interni (*privacy leak* / *representation exposure*), non il significato C di memoria non liberata: verificare la terminologia preferita dal docente all'orale.
+

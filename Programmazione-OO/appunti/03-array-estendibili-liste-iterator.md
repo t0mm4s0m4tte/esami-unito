@@ -72,7 +72,7 @@ MiniLinkedList incapsula la lista in una classe con i campi `first` (il Node di 
 Il problema è il costo. L'accesso posizionale costa $O(i)$, quindi scorrere la lista con `for + get(k)` fa `0+1+...+(n-1) = n(n-1)/2` passi, cioè **$O(n^2)$**. La soluzione è il pattern **Iterator**: un oggetto cursore che ricorda dove si è arrivati. Vive nello **heap**, come oggetto persistente con un campo privato `next`, e offre `hasNext()` e `next()` (restituisce il valore e avanza), per una scansione **$O(n)$**. Non va confuso con la variabile `temp` di un metodo, che è locale, sta nello stack e vive solo durante quella chiamata. La regola pratica è: mai scorrere una lista con `get(i)`, usare l'iteratore.
 
 ## 5. Iterable / Iterator (Lez. 20)
-Java formalizza il pattern con due interfacce: `Iterable<E>` (offre `iterator()`) e `Iterator<E>` (offre `hasNext()` e `next()`). Il ciclo `for (T x : coll)` è solo zucchero sintattico, tradotto in `iterator()` seguito da `while(hasNext()) { x = next(); ... }`. Anche gli array supportano il foreach (secondo il doc "la classe Arrays implementa Iterable" [DA VERIFICARE: in Java gli array hanno foreach per costrutto del linguaggio, non perché implementino Iterable]). I tipi generici richiedono i wrapper (`Integer`), e l'autoboxing converte automaticamente.
+Java formalizza il pattern con due interfacce: `Iterable<E>` (offre `iterator()`) e `Iterator<E>` (offre `hasNext()` e `next()`). Il ciclo `for (T x : coll)` è solo zucchero sintattico, tradotto in `iterator()` seguito da `while(hasNext()) { x = next(); ... }`. Anche gli array supportano il foreach: in Java questo avviene per costrutto diretto del linguaggio (il compilatore lo traduce in un ciclo `for` indicizzato da `0` a `length - 1`), non perché gli array implementino `Iterable` (fonte: https://docs.oracle.com/javase/specs/jls/se8/html/jls-14.html#jls-14.14.2). I tipi generici richiedono i wrapper (`Integer`), e l'autoboxing converte automaticamente.
 
 Il caso di studio è **ListExt**, che implements `Iterable<Integer>` e `Comparable<ListExt>`. Il suo iteratore `ListIterator implements Iterator<Integer>` ha un campo `next` di tipo Node: il metodo `next()` prende l'elemento, avanza il riferimento e restituisce l'`Integer`.
 
@@ -95,4 +95,5 @@ Due esercizi d'esame sulle liste concatenate sono svolti, con il codice original
 - Scrivere `compareTo` lessicografico.
 
 ## Dubbi
-- [DA VERIFICARE] Esercizi di Lez. 23 su liste (`inComune`, `reverse` su Cons/Nil) -> vedi file 07.
+- Esercizi di Lez. 23 su liste (`inComune`, `reverse` su `Cons`/`Nil`): codice originale di `reverse` confermato nei sorgenti d'esame (fonte: Moodle, `23-24-Esercizi di esame-20260521T111207Z-3-001.zip` / `Esercizio6.java`); svolgimento nel file 07.
+

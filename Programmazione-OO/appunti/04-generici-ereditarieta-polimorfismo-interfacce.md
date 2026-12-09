@@ -141,5 +141,6 @@ Questo è il file con più esercizi. Nel [file 08 §1](08-esercizi-ed-esami-svol
 - Spiegare override vs overload di `equals` con esempi.
 
 ## Dubbi
-- [DA VERIFICARE] Lez. 19 distingue abstract class/interface sui "metodi statici: ammessi" per entrambe; confermare con la versione Java usata nel corso.
-- [DA VERIFICARE] "Open-Closed" e "Liskov" citati dal doc: verificare quanto il docente li richieda all'orale.
+- Metodi statici in interfacce e classi astratte: ammessi in entrambe a partire da Java 8 (versione di riferimento del corso); nelle interfacce i metodi `static` non vengono ereditati dalle classi implementanti e si invocano tramite il nome dell'interfaccia (fonte: https://docs.oracle.com/javase/specs/jls/se8/html/jls-9.html#jls-9.4).
+- [ASSUNZIONE: da verificare] "Open-Closed" e "Liskov" citati negli appunti: il peso effettivo richiesto all'orale dipende dal docente.
+

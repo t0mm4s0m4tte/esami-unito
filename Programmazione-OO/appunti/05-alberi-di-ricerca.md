@@ -64,5 +64,6 @@ Gli esercizi 3 e 4 della lezione 23-24 sono sugli alberi e sono svolti nel [file
 - Spiegare perché serve `T extends Comparable<T>`.
 
 ## Dubbi
-- [DA VERIFICARE] Codice completo di `insert`/`remove` non incollato nel doc (solo descritto): sopra è la ricostruzione dalla descrizione.
-- [DA VERIFICARE] Comportamento di `remove` quando un solo figlio è Leaf (non descritto esplicitamente).
+- Codice completo di `insert` e `remove`: confermato dai sorgenti originali del corso, identico alla ricostruzione sopra (fonte: Moodle, `17-Tree alberi binari di ricerca-20260430T133332Z-3-001.zip` / `Branch.java`).
+- Comportamento di `remove` con un solo figlio `Leaf`: confermato nel codice originale (`if (left.empty()) return right; else if (right.empty()) return left;`), che restituisce direttamente l'altro sottoalbero (fonte: Moodle, `17-Tree alberi binari di ricerca-20260430T133332Z-3-001.zip` / `Branch.java`).
+

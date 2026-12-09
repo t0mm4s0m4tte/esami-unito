@@ -98,5 +98,6 @@ Eccezioni e design pattern non compaiono negli esercizi d'esame né nei quiz del
 - Spiegare differenza `throw`/`throws`, assert/eccezione.
 
 ## Dubbi
-- [DA VERIFICARE] Il doc cita `Vector` per Composite: all'esame potrebbe bastare qualsiasi lista.
-- [DA VERIFICARE] Lez. 21 non mostra try-with-resources: non incluso.
+- Pattern Composite: nei sorgenti originali del corso `CompoundPart` usa esplicitamente `java.util.Vector<Component>` (`addElement`, `removeElement`, `elementAt`) (fonte: Moodle, `22-PATTERN-20260521T111149Z-3-001.zip` / `CompoundPart.java`).
+- `try-with-resources`: confermato assente nei sorgenti di Lez. 21 (fonte: Moodle, `21-Eccezioni-20260521T111132Z-3-001.zip`).
+

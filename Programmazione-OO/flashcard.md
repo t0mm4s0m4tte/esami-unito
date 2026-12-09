@@ -1,5 +1,5 @@
 # Flashcard - Principi di Programmazione OO
-Formato D/R. Carte con [DA VERIFICARE] segnalano punti incerti degli appunti.
+Formato D/R. Risposte verificate sulle fonti Moodle del corso e sulla Java Language Specification.
 
 ## 01 - Fondamenti, classi, memoria, invarianti
 
@@ -93,8 +93,8 @@ R: equals con prodotto incrociato (`a*d == b*c`). add e multiply restituiscono u
 D: Tabella C vs Java per gli array: natura, fuori range, dimensione, init.
 R: C: puntatore al 1o elemento, fuori range = comportamento indefinito, dimensione non nota, init garbage, memoria malloc/free. Java: oggetto nello heap, ArrayIndexOutOfBoundsException, `.length`, init default (0/false/null), GC. In entrambi la dimensione non cambia dopo la creazione.
 
-D: [DA VERIFICARE] Il passaggio dei parametri in Java è solo per valore?
-R: Gli appunti (Lez. 02) lo affermano: per gli oggetti si passa il valore dell'indirizzo. La formulazione esatta usata dal docente all'orale non è confermata.
+D: Il passaggio dei parametri in Java è solo per valore?
+R: Sì, in Java il passaggio dei parametri è strettamente per valore: per i tipi primitivi si copia il valore, per gli oggetti si copia il valore del riferimento (fonte: https://docs.oracle.com/javase/specs/jls/se8/html/jls-8.html#jls-8.4.1).
 
 ## 02 - Costruttori, equals, aggregati, UML, leak
 
@@ -217,8 +217,8 @@ R: Zucchero sintattico per `iterator()` seguito da `while(hasNext()){ x = next()
 D: Differenza tra Iterable<E> e Iterator<E>.
 R: Iterable offre `iterator()`; Iterator offre `hasNext()` e `next()`. ListExt implements `Iterable<Integer>` e ha una classe interna ListIterator implements `Iterator<Integer>`.
 
-D: [DA VERIFICARE] Perché si può usare il foreach sugli array?
-R: Gli appunti dicono "la classe Arrays implementa Iterable", ma segnalano il dubbio: in Java il foreach sugli array è un costrutto del linguaggio, non dovuto a Iterable.
+D: Perché si può usare il foreach sugli array?
+R: Perché in Java il ciclo enhanced `for` accetta per costrutto diretto del linguaggio sia un `Iterable` sia un tipo array (tradotto dal compilatore in un ciclo `for` indicizzato), non perché gli array implementino `Iterable` (fonte: https://docs.oracle.com/javase/specs/jls/se8/html/jls-14.html#jls-14.14.2).
 
 D: Come funziona il compareTo lessicografico di ListExt?
 R: Scorre p,q finché entrambi non null: A<B se alla prima differenza elem(A)<elem(B) o se A è prefisso di B; A==B se finiscono insieme; A>B nel caso simmetrico.
@@ -301,7 +301,7 @@ D: Scrivi maxArea(Figura[] v) e spiega perché funziona.
 R: `int m=0; for(i...) if (v[i].area() > v[m].area()) m = i; return v[m];` Funziona su qualunque figura grazie al dynamic binding.
 
 D: Interfaccia vs classe astratta: attributi, costruttori, ereditarietà.
-R: Interface: solo costanti (`public static final`), niente costruttori, firme (o default), ereditarietà multipla (`implements I,J`). Abstract class: attributi di istanza e classe, costruttori, metodi concreti/astratti, ereditarietà singola. [DA VERIFICARE: metodi statici ammessi in entrambe, da confermare con la versione Java del corso.]
+R: Interface: solo costanti (`public static final`), niente costruttori, firme (o `default` e `static` da Java 8), ereditarietà multipla (`implements I,J`). Abstract class: attributi di istanza e classe, costruttori, metodi concreti/astratti/statici, ereditarietà singola (fonte: https://docs.oracle.com/javase/specs/jls/se8/html/jls-9.html#jls-9.4).
 
 D: Diamond problem con interfacce: C implementa I e J con lo stesso m().
 R: Non c'è ambiguità: C deve fornire la propria versione di m().
@@ -348,7 +348,7 @@ D: Perché `t = t.insert(x)` e non `t.insert(x)`?
 R: insert restituisce l'albero aggiornato (la radice può cambiare, es. da Leaf a Branch). Ignorare il valore lascia un albero obsoleto o errato. Vale anche per remove.
 
 D: remove(x) con due figli: come si procede?
-R: Si sostituisce l'elemento con `left.max()` e poi `left = left.remove(left.max())` per eliminare il duplicato creato. [DA VERIFICARE: il codice di remove è ricostruito; il caso con un solo figlio Leaf non è descritto esplicitamente (logicamente si restituisce l'altro sottoalbero).]
+R: Si sostituisce l'elemento con `left.max()` e poi `left = left.remove(left.max())` per eliminare il duplicato creato; se un solo figlio è `Leaf`, si restituisce direttamente l'altro sottoalbero (`if (left.empty()) return right; else if (right.empty()) return left;`) (fonte: Moodle, `17-Tree alberi binari di ricerca-20260430T133332Z-3-001.zip` / `Branch.java`).
 
 D: Dipendenza della forma del BST dall'ordine di inserimento.
 R: Interi crescenti = catena a destra; stringhe decrescenti = catena a sinistra; valori di Random.nextDouble = albero circa bilanciato (solo allora $O(\log n)$ è realistica).
@@ -416,7 +416,7 @@ D: Singleton: struttura, lazy initialization, variante.
 R: Costruttore private, istanza in attributo statico privato, `getInstance()` la crea alla prima richiesta (`if(instance==null) instance=new Database();`). Variante: Multiton (n istanze predefinite). L'unicità si verifica con hashCode() identico.
 
 D: Composite: ruoli e comportamento di add() su una foglia.
-R: Component (astratta, interfaccia comune; add/remove di default lanciano SinglePartException), Composite (aggrega i figli e delega), Leaf (atomico). add() su una foglia lancia l'eccezione. Esempio: Computer = MainSystem + Monitor + Tastiera. [DA VERIFICARE: il doc usa Vector, all'esame può bastare qualsiasi lista.]
+R: Component (astratta, interfaccia comune; add/remove di default lanciano SinglePartException), Composite (`CompoundPart`, aggrega i figli in un `Vector<Component>` e delega), Leaf (`SinglePart`, atomico). `add()` su una foglia lancia l'eccezione. Esempio: Computer = MainSystem + Monitor + Tastiera (fonte: Moodle, `22-PATTERN-20260521T111149Z-3-001.zip` / `CompoundPart.java`).
 
 D: State: problema risolto, ruoli e transizioni dell'orologio.
 R: Evita cascate di if/else sullo stato (rigide, contrarie all'estendibilità) delegando all'oggetto stato corrente. Context (Clock) + stati concreti che chiamano `clock.setState()`. MODE: Normal -> UpdatingHr -> UpdatingMin -> Normal; CHANGE: accende la luce / ore++ / minuti++.
@@ -451,7 +451,7 @@ D: Scrivi inComune(p,q): true se esiste un indice con lo stesso elemento nelle d
 R: `if(p==null || q==null) return false; return p.getElem()==q.getElem() || inComune(p.getNext(), q.getNext());` (ricostruito dalla specifica). Es.: [1,2],[2,1] -> false; [1,2,3],[3,2,1] -> true.
 
 D: reverse(prev) su Cons/Nil: cosa fa e cosa c'è nello stack quando si raggiunge Nil?
-R: Inverte in-place con `this.next = prev`, senza creare nodi. Raggiunta Nil lo stack ha 3 record: Cons.reverse(1,..), Cons.reverse(2,..), Nil.reverse() in cima. [DA VERIFICARE: codice di Cons/Nil non incluso nel doc.]
+R: Inverte in-place con `MyList next = this.next; this.next = prev; return next.reverse(this);`, senza creare nodi. Raggiunta `Nil.reverse()` (CHECK POINT 2) lo stack ha 3 record: `Cons.reverse(1,..)`, `Cons.reverse(2,..)`, `Nil.reverse()` in cima (fonte: Moodle, `23-24-Esercizi di esame-20260521T111207Z-3-001.zip` / `Esercizio6.java`).
 
 D: ProvaOver: `a.equals(b)` con a,b di tipo apparente Animal (contenuto uguale)?
 R: false: overload `equals(Animal)` scelto staticamente (secondo gli appunti).
@@ -470,3 +470,4 @@ R: Se restituisce il riferimento a un campo mutabile (security leak): il client 
 
 D: Orale: cosa risolve il pattern Iterator rispetto a `for + get(i)`?
 R: Evita il costo $O(n^2)$ (get(i) è $O(i)$): il cursore ricorda dove si è arrivati, scansione $O(n)$.
+

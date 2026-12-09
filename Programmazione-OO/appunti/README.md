@@ -21,4 +21,5 @@ Conviene partire da binding dinamico, cast e tipi (04, 07A), che sono il punto p
 ## Lacune segnalate
 - Dal Moodle (POO-B, POO-LAB) sono stati integrati gli esercizi d'esame 23-24, tre quiz di laboratorio e l'esame di laboratorio "Banca" (file 08); non risultano esami con data e appello, quindi non è possibile dire quali esercizi siano usciti davvero. Restano non leggibili le 11 "Note iPad" (scrittura a mano) e i codici di lezione in zip, non riletti riga per riga. I quiz Moodle non sono scaricati.
 - Alcuni codici (push/pop DynamicStack, insert/remove Tree, reverse Cons/Nil) sono descritti ma non riportati nel doc: ricostruiti e marcati.
-- Punti [DA VERIFICARE] in fondo a ogni file.
+- Punti dubbi verificati con fonti Moodle/JLS (o marcati `[ASSUNZIONE: da verificare]` / `[DA VERIFICARE]`) in fondo a ogni file.
+

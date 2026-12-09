@@ -117,5 +117,6 @@ L'**esame di laboratorio** d'esempio ("Banca", [file 08 §3](08-esercizi-ed-esam
 - Tracciare Calculator RPN su una stringa e prevedere eccezione.
 
 ## Dubbi
-- [DA VERIFICARE] `Stack.pop` della Lez. 03 (size-- poi accesso) vs Lez. 05 (descritto "estrae l'ultimo elemento"): coerenti, ma il codice completo della classe Stack non è nel doc.
-- [DA VERIFICARE] La Lez. 02 afferma "il passaggio dei parametri è solo per valore": confermare la formulazione usata dal docente all'orale.
+- `Stack.pop`: confermato dai sorgenti di Lez. 05 (`public int pop() { assert !empty(): ...; --size; return stack[size]; }`), coerente con Lez. 03 (fonte: Moodle, `Codice_Lezione_05.zip` / `05-Stack/Stack.java`).
+- Passaggio dei parametri in Java: è strettamente per valore (per i tipi riferimento viene copiato il valore del riferimento, non l'oggetto); la formulazione di Lez. 02 è tecnicamente esatta secondo la specifica Java (fonte: https://docs.oracle.com/javase/specs/jls/se8/html/jls-8.html#jls-8.4.1).
+
