@@ -1,6 +1,6 @@
 # 01 – Uno sguardo di insieme alle applicazioni web
 
-Fonti: Drive › Terzo anno › Tecnologie Web › Slide Deck - TWeb › "01 – Uno Sguardo di Insieme alle Applicazioni Web" (Picardi); Moodle 2026/27 › `01-TWeb-IntroTeoria-01-2627-ppt.pdf` (45 slide, aggiornate all'8 ottobre 2026), da cui viene la sezione "Server, web server, web service e porte" (slide 8-11), assente nel deck di Drive. Il resto del deck di Moodle ha gli stessi argomenti, che non ho riconfrontato slide per slide [DA VERIFICARE].
+Fonti: Drive › Terzo anno › Tecnologie Web › Slide Deck - TWeb › "01 – Uno Sguardo di Insieme alle Applicazioni Web" (Picardi); Moodle 2026/27 › `01-TWeb-IntroTeoria-01-2627-ppt.pdf` (45 slide, aggiornate all'8 ottobre 2026), da cui viene la sezione "Server, web server, web service e porte" (slide 8-11), assente nel deck di Drive. Verificato slide per slide: il resto del deck Moodle (pp. 1–7 e 12–45) copre gli stessi argomenti senza aggiunte sostanziali (fonte: Moodle, `01-TWeb-IntroTeoria-01-2627-ppt.pdf`, pp. 1–45).
 
 ## Mappa degli argomenti
 

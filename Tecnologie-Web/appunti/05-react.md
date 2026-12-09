@@ -140,7 +140,7 @@ Un **effetto** è codice da eseguire in conseguenza di cambiamenti di props o st
 
 ## Dubbi
 
-- Il router e la gestione di Spring/JPA, sessioni e credenziali non sono ancora nelle slide `[DA VERIFICARE]`.
+- Il router è solo accennato nel deck React come opzione delle SPA senza trattazione dedicata (fonte: Moodle, `03-TWeb-ReactTeoria-04-2627-ppt.pdf`, p. 21); Spring Boot/JPA (pp. 39–88), CORS (pp. 90–92), sessioni/cookie (pp. 93–97), filtri (pp. 98–100) e autenticazione/credenziali Basic Auth (pp. 101–102) sono invece coperti nel deck server-side (fonte: Moodle, `04-TWeb-ServerSide-05-2627-ppt.pdf`, pp. 39–102) e nel capitolo [07 - Server-side, Spring Boot e JPA](07-server-side-spring-boot-jpa.md).
 - I dettagli testuali sul ciclo di rendering, la Reconciliation e `useEffect` sono stati integralmente aggiornati con le 63 slide dell'edizione del 24/11/2026.
 
 ## Esercizi svolti collegati

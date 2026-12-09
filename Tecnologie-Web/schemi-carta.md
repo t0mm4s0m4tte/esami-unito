@@ -33,7 +33,7 @@
 - **Architettura a Strati:**
   - `Front-end (UI, alto)` ↔ `Interfaccia (contratto input/output)` ↔ `Strati intermedi` ↔ `Back-end (persistenza/DB, basso)`
   - Vantaggi: modifica/rilascio indipendente + moduli alternativi intercambiabili
-- *(Nota fonti: deck Moodle 2026/27 non riconfrontato slide per slide con Drive `[DA VERIFICARE]`)*
+- *(Nota fonti: verificato slide per slide il deck Moodle 2026/27: stessi argomenti di Drive oltre alle slide 8–11 già integrate; fonte: Moodle, `01-TWeb-IntroTeoria-01-2627-ppt.pdf`, pp. 1–45)*
 
 ### 2. 📐 Formule, Complessità & Parametri Chiave
 
@@ -172,7 +172,7 @@ Accept: application/json
   - `async/await`: zucchero sintattico su Promise (`async` ritorna sempre `Promise<T>`)
 - **TypeScript & npm:**
   - `.ts` in `src/` → `npx tsc` (usa `tsconfig.json`) → `.js` in `scripts/` (`outDir`) · i tipi scompaiono a runtime
-- *(Nota fonti: deck Moodle slide 1-34 non riconfrontate slide per slide con Drive `[DA VERIFICARE]`)*
+- *(Nota fonti: verificate slide 1–34 del deck Moodle 2026/27: stessi argomenti di Drive senza aggiunte mancanti; fonte: Moodle, `02-TWeb-JavascriptTypescriptTeoria-03-2627-ppt.pdf`, pp. 1–34)*
 
 ### 2. 📐 Formule, Complessità & Parametri Chiave
 
@@ -354,7 +354,7 @@ useEffect(() => {
 - ⚠️ **Variabili locali ≠ State:** Le variabili locali vengono ricreate a ogni esecuzione della funzione di rendering; solo `useState` sopravvive tra un render e l'altro.
 - ⚠️ **Re-rendering ≠ riscrittura del DOM:** Il re-rendering ricrea oggetti `ReactElement` in memoria; solo il **Commit** tocca il DOM reale per i nodi effettivamente cambiati.
 - ⚠️ **StrictMode in sviluppo:** React esegue ogni `useEffect` **due volte** per far emergere funzioni di cleanup mancanti.
-- *(Nota: router, Spring/JPA, sessioni non presenti in questo deck `[DA VERIFICARE]` — Spring/JPA/sessioni coperti nel cap. 07)*
+- *(Nota: router solo accennato nel deck React a p. 21; Spring/JPA, sessioni e credenziali coperti nel cap. 07 — fonte: Moodle, `03-TWeb-ReactTeoria-04-2627-ppt.pdf`, p. 21; `04-TWeb-ServerSide-05-2627-ppt.pdf`, pp. 39–102)*
 
 ### 6. 🔗 Collegamenti
 

@@ -1,6 +1,6 @@
 # 03 – Programmare lato client: JavaScript e TypeScript nell'ambiente browser (aggiornato con le slide nascoste il 2026-11-12)
 
-Fonti: Drive › Terzo anno › Tecnologie Web › Slide Deck - TWeb › "02 - Programmare Lato Client" (Picardi e Mauro, 2026) per le sezioni fino a TypeScript; Moodle 2026/27 › `02-TWeb-JavascriptTypescriptTeoria-03-2627-ppt.pdf` ("3 - Programmare lato client", 73 slide, Picardi e Mauro) per la sezione su fetch, Promise, async/await e JSON (slide 35-73), che nel deck di Drive non c'era. Il resto del deck di Moodle (slide 1-34) ha gli stessi argomenti delle sezioni sotto, che non ho riconfrontato slide per slide [DA VERIFICARE].
+Fonti: Drive › Terzo anno › Tecnologie Web › Slide Deck - TWeb › "02 - Programmare Lato Client" (Picardi e Mauro, 2026) per le sezioni fino a TypeScript; Moodle 2026/27 › `02-TWeb-JavascriptTypescriptTeoria-03-2627-ppt.pdf` ("3 - Programmare lato client", Picardi e Mauro) per la sezione su fetch, Promise, async/await e JSON, che nel deck di Drive non c'era. Verificato slide per slide: le slide 1–34 del deck Moodle coprono esattamente gli stessi argomenti delle sezioni sotto (caratteristiche JS, tipi, array, oggetti, classi base, operatori, funzioni, scope, closure, array dichiarativi, moduli, ambiente browser) senza argomenti mancanti (fonte: Moodle, `02-TWeb-JavascriptTypescriptTeoria-03-2627-ppt.pdf`, pp. 1–34).
 
 ## Mappa degli argomenti
 
