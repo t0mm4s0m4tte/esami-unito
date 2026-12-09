@@ -153,3 +153,34 @@ La funzione `void** breadth_first_visit(Graph gr, void* start, compare, hash)` r
 
 ## Dubbi
 - Il testo completo degli esercizi è su GitLab (il doc dichiara le slide "parziali"); non verificabile qui.
+
+
+---
+
+## Lab 7 — Esercizio 4: Grafi sparsi (`graph.h`) e Algoritmo di Kruskal (`kruskal.h`) (Turno 3, Drago)
+
+### 1. Libreria Grafi Sparsi (`ex4/bin/test_graph_ex4`)
+- **Rappresentazione**: liste di adiacenza indicizzate tramite la **tabella hash dell'Esercizio 2** (i nodi sono puntatori `void *` generici, non indici `0..|V|-1`). Ogni entry mantiene anche il contatore dei vicini per garantire `graph_num_neighbours` in $O(1)$.
+- **Grafi orientati/non orientati ed etichettati/non etichettati**:
+  - Un arco non orientato $(a,b)$ è memorizzato come due archi diretti $(a,b)$ e $(b,a)$ con la stessa etichetta, ma **contato e restituito una sola volta** in `graph_num_edges` / `graph_get_edges`.
+  - Grafo non etichettato: ogni `label` è `NULL`; grafo etichettato: nessuna `label` è `NULL`.
+- **Complessità richieste (vincolanti per validità consegna)**:
+  - $O(1)$ puro: `graph_create`, `graph_is_directed`, `graph_is_labelled`, `graph_add_node`, `graph_contains_node`, `graph_num_nodes`, `graph_num_neighbours`.
+  - $O(1)$ ammortizzato/atteso (grafo sparso + hash table efficiente): `graph_add_edge`, `graph_contains_edge`, `graph_remove_edge`, `graph_get_label`, `graph_get_neighbours`.
+  - $O(N)$: `graph_remove_node`, `graph_get_nodes`, `graph_num_edges`, `graph_get_edges`.
+- **Unit test (domanda dedicata)**: file unico con `main` (solo `graph.h` + opzionale Unity), exit code $\ne 0$ se un test fallisce; ordine degli array non vincolato; arco non orientato può tornare come $(a,b)$ o $(b,a)$; valutazione su **12 difetti** (0 se fallisce su implementazione corretta).
+
+### 2. Algoritmo di Kruskal (`ex4/bin/test_kruskal_ex4`)
+- **Interfaccia**: `Graph kruskal(const Graph gr, int (*compare)(const void *, const void *), unsigned long (*hash)(const void *));`
+- **Comportamento**: input `gr` grafo non orientato pesato (etichette `double *`), non necessariamente connesso; restituisce una **nuova `Graph`** (minima foresta ricoprente con $|V| - C$ archi per $C$ componenti connesse), senza modificare `gr`.
+- **Dipendenze**: ordina gli archi per peso crescente con **hybridsort (Esercizio 1)** e rileva cicli con **Union-Find-Set (Esercizio 3)** (`find_set(u) != find_set(v)`).
+- **Unit test**: file unico con `graph.h`, `kruskal.h` (opzionale Unity); con pesi uguali **ogni** minima foresta ricoprente è valida (non imporre archi specifici); valutazione su **8 difetti**.
+
+---
+
+## Esercizio 5: Minima Foresta Ricoprente tra Località Italiane (`main_ex5`)
+- **Dataset**: `italian_dist_graph.csv`, righe `place1,place2,distanza_metri` (nomi con spazi, possibili duplicati invertiti da trattare come unico arco non orientato).
+- **Output atteso di riferimento**:
+  - `graph: 18640 nodes, 48055 edges`
+  - `forest: 18637 edges, weight 89939.913 km` (3 componenti connesse: $18640 - 18637 = 3$).
+- **Gestione memoria**: `valgrind ./bin/main_ex5 italian_dist_graph.csv` deve chiudere con **0 leak** (`All heap blocks were freed`), liberando grafo, foresta, nomi delle località e puntatori `double *` delle etichette.

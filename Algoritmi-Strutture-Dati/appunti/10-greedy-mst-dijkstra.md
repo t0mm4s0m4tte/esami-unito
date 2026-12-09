@@ -194,3 +194,22 @@ Due esecuzioni a mano di Dijkstra (con stato della coda e cammini minimi) e la d
 ## Dubbi
 - Implementazioni di Union-Find (array/alberi con rango) e pseudocodice completo di Kruskal/Prim non nel doc (solo descrizione).
 - Dijkstra con array non ordinato ($O(V^2)$) non menzionato nella slide 19 (che dà solo $O(E \log V)$ con heap): costa $\Theta(V^2)$ perché l'estrazione del minimo è una ricerca lineare, ed è preferibile allo heap sui grafi densi (fonte: Wikipedia, "Dijkstra's algorithm", https://en.wikipedia.org/wiki/Dijkstra%27s_algorithm).
+
+
+---
+
+## Approfondimento ufficiale: Slide 19 — Dijkstra's Algorithm (de'Liguoro, Horvath)
+
+- **Definizione del problema (Single-Source Shortest Path)**: dato un grafo orientato pesato $G=(V,E)$ con pesi non negativi $w \ge 0$ e sorgente $s \in V$, costruire un albero dei cammini minimi $G_\pi = (V_\pi, E_\pi)$ radicato in $s$ tale che $V_\pi \subseteq V$ sia l'insieme dei nodi raggiungibili da $s$ e ogni cammino $s \leadsto v$ in $G_\pi$ abbia peso minimo $\delta(s,v)$.
+- **Confronto algoritmi**:
+  - **Dijkstra (1959)**: richiede $w \ge 0$, complessità $O(|E|\log|V|)$ (struttura analoga a Prim con coda di priorità).
+  - **Bellman-Ford (1957)**: ammette pesi negativi (rileva cicli negativi), complessità $O(|V|\cdot|E|)$.
+  - **Pape-D'Esopo (1974)**: complessità super-polinomiale nel caso pessimo, ma quasi lineare in $|V|$ se $|E|=O(|V|)$ e grafo planare (es. reti stradali reali).
+- **Proprietà fondamentali**:
+  1. **Sottocammini ottimi**: ogni sottocammino di un cammino minimo è a sua volta minimo (dimostrazione per assurdo).
+  2. **Disuguaglianza triangolare**: $\delta(u,v) \le \delta(u,z) + \delta(z,v)$.
+  3. **Condizione di Bellman**: per ogni arco $(u,v)$, $\delta(s,v) \le \delta(s,u) + w(u,v)$.
+  4. **Rilassamento (`Relax(u,v,w)`)**: se $v.d > u.d + w(u,v)$, aggiorna $v.d \leftarrow u.d + w(u,v)$ e $v.\pi \leftarrow u$. Se inizialmente $v.d = \infty$, vale sempre $v.d \ge \delta(s,v)$.
+  5. **Lemma di convergenza**: se $s \leadsto u \to v$ è un cammino minimo e prima di `Relax(u,v,w)` si ha $u.d = \delta(s,u)$, allora dopo il rilassamento $v.d = \delta(s,v)$.
+- **Correttezza (invariante di ciclo)**: ad ogni iterazione $Q = V \setminus S$ e $\forall v \in S.\; v.d = \delta(s,v)$. Dimostrazione per assurdo sul primo vertice $u$ estratto con $u.d \ne \delta(s,u)$: considerato il primo nodo $y \in V \setminus S$ lungo il cammino minimo $s \leadsto x \to y \leadsto u$, per convergenza $y.d = \delta(s,y) \le \delta(s,u) \le u.d$, ma poiché $u$ è scelto prima di $y$ si ha $u.d \le y.d$, da cui $u.d = \delta(s,u)$.
+- **Controesempio con pesi negativi**: grafo con archi $(s,u)=3$, $(s,v)=5$, $(v,u)=-4$. Dijkstra estrae $u$ per primo con $u.d = 3$ e lo fissa in $S$, poi estrae $v$ con $v.d=5$, ma il cammino minimo reale è $\delta(s,u) = 5 - 4 = 1 \ne 3$.
