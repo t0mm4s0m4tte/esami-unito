@@ -24,7 +24,7 @@ $\mathbb{R}$ è un **campo** (Prop 1.5, nove proprietà): addizione e moltiplica
 
 ## 2. Numeri complessi
 
-Poiché $x^2+1=0$ non ha soluzioni reali, si ampliano i reali introducendo un numero $i$ con la sola relazione $\boldsymbol{i^2 = -1}$: i numeri complessi sono $z = a+bi$ con $a,b\in\mathbb{R}$, dove $\text{Re}\,z = a$ e $\text{Im}\,z = b$. La somma è $(a+bi)+(c+di) = (a+c)+(b+d)i$ e il prodotto $(a+bi)(c+di) = (ac-bd)+(ad+bc)i$; ad esempio $(7+i)(4-i) = 29-3i$. $\mathbb{C}$ è un **campo** (le stesse nove proprietà di $\mathbb{R}$) ma **non è ordinato**: in un campo ordinato $i^2$ dovrebbe essere $\ge 0$, mentre $i^2=-1$.
+Poiché $x^2+1=0$ non ha soluzioni reali, si ampliano i reali introducendo un numero $i$ con la sola relazione $\boldsymbol{i^2 = -1}$: i numeri complessi sono $z = a+bi$ con $a,b\in\mathbb{R}$, dove $\text{Re}\;z = a$ e $\text{Im}\;z = b$. La somma è $(a+bi)+(c+di) = (a+c)+(b+d)i$ e il prodotto $(a+bi)(c+di) = (ac-bd)+(ad+bc)i$; ad esempio $(7+i)(4-i) = 29-3i$. $\mathbb{C}$ è un **campo** (le stesse nove proprietà di $\mathbb{R}$) ma **non è ordinato**: in un campo ordinato $i^2$ dovrebbe essere $\ge 0$, mentre $i^2=-1$.
 
 Due operazioni caratteristiche sono il coniugio e il modulo. Il **coniugato** $\bar z = a-bi$ è la riflessione rispetto all'asse reale, e $z$ è reale $\iff z = \bar z$. Il **modulo** è $\lvert z\rvert = \sqrt{a^2+b^2}$ e vale $\boldsymbol{z\bar z = \lvert z\rvert^2}$; da questa identità segue il metodo per invertire: per $z\ne 0$, $\boldsymbol{z^{-1} = \bar z/\lvert z\rvert^2}$ (moltiplicare numeratore e denominatore per il coniugato). Esempi: $(2+i)^{-1} = (2-i)/5$; $i^{-1} = -i$. Valgono le proprietà (Es. 2.5):
 - $\lvert z\rvert=\lvert\bar z\rvert$;
@@ -37,10 +37,10 @@ Due operazioni caratteristiche sono il coniugio e il modulo. Il **coniugato** $\
 Geometricamente $a+bi$ corrisponde al punto $(a,b)$ del **piano complesso**: la somma è la regola del parallelogramma, l'asse reale è $\mathbb{R}$ e l'asse immaginario è $\lbrace bi\rbrace$.
 
 **Insiemi nel piano** (Es. 2.6):
-- $A=\lbrace \text{Re}\,z>\text{Im}\,z\rbrace$ è il semipiano sotto la bisettrice $y=x$ (cioè $x>y$);
+- $A=\lbrace \text{Re}\;z>\text{Im}\;z\rbrace$ è il semipiano sotto la bisettrice $y=x$ (cioè $x>y$);
 - $C=\lbrace \lvert z-2\rvert\le 2\rbrace$ è il disco chiuso di centro 2 e raggio 2;
-- $B=\lbrace z+\bar z=i\rbrace$: poiché $z+\bar z = 2\,\text{Re}\,z$ è reale, non può valere $i$ $\Rightarrow$ insieme vuoto [enunciato da ricontrollare];
-- $z-\bar z\in\mathbb{R} \iff \text{Im}\,z = 0 \iff z$ reale.
+- $B=\lbrace z+\bar z=i\rbrace$: poiché $z+\bar z = 2\;\text{Re}\;z$ è reale, non può valere $i$ $\Rightarrow$ insieme vuoto [enunciato da ricontrollare];
+- $z-\bar z\in\mathbb{R} \iff \text{Im}\;z = 0 \iff z$ reale.
 
 ## 3. Forma polare e radici
 
@@ -49,9 +49,9 @@ Geometricamente $a+bi$ corrisponde al punto $(a,b)$ del **piano complesso**: la 
 <tr>
 <td valign="top">
 
-Le coordinate polari $(r,\theta)$ (con $x=r\cos\theta$, $y=r\sin\theta$, $r=\sqrt{x^2+y^2}$) danno una scrittura molto più comoda per moltiplicare: $z = r(\cos\theta + i\sin\theta) = \boldsymbol{r\,e^{i\theta}}$, dove $e^{i\theta} := \cos\theta + i\sin\theta$ è un simbolo che obbedisce alle proprietà dell'esponenziale, $e^{i(\theta+\varphi)} = e^{i\theta}e^{i\varphi}$, per le formule di addizione di seno e coseno. Qui $r=\lvert z\rvert$ è il modulo e $\theta=\arg z$ l'argomento, definito a meno di $2k\pi$: due numeri in forma polare sono uguali $\iff$ stesso $r$ e $\theta_1 = \theta_0 + 2k\pi$.
+Le coordinate polari $(r,\theta)$ (con $x=r\cos\theta$, $y=r\sin\theta$, $r=\sqrt{x^2+y^2}$) danno una scrittura molto più comoda per moltiplicare: $z = r(\cos\theta + i\sin\theta) = \boldsymbol{r\;e^{i\theta}}$, dove $e^{i\theta} := \cos\theta + i\sin\theta$ è un simbolo che obbedisce alle proprietà dell'esponenziale, $e^{i(\theta+\varphi)} = e^{i\theta}e^{i\varphi}$, per le formule di addizione di seno e coseno. Qui $r=\lvert z\rvert$ è il modulo e $\theta=\arg z$ l'argomento, definito a meno di $2k\pi$: due numeri in forma polare sono uguali $\iff$ stesso $r$ e $\theta_1 = \theta_0 + 2k\pi$.
 
-La moltiplicazione diventa trasparente: $\boldsymbol{z_1z_2 = r_1r_2\,e^{i(\theta_1+\theta_2)}}$, cioè i moduli si moltiplicano e gli argomenti si sommano. Di conseguenza $z^{-1} = r^{-1}e^{-i\theta}$ e il coniugio corrisponde a $\theta\mapsto-\theta$. I numeri $e^{i\theta}$ formano la circonferenza unitaria; si ritrova l'**identità di Eulero** $e^{i\pi} = -1$, $e^{2\pi i}=1$.
+La moltiplicazione diventa trasparente: $\boldsymbol{z_1z_2 = r_1r_2\;e^{i(\theta_1+\theta_2)}}$, cioè i moduli si moltiplicano e gli argomenti si sommano. Di conseguenza $z^{-1} = r^{-1}e^{-i\theta}$ e il coniugio corrisponde a $\theta\mapsto-\theta$. I numeri $e^{i\theta}$ formano la circonferenza unitaria; si ritrova l'**identità di Eulero** $e^{i\pi} = -1$, $e^{2\pi i}=1$.
 
 </td>
 <td valign="top" align="center">
@@ -72,8 +72,8 @@ $$
 stesso modulo e argomenti a passo $2\pi/n$, quindi i vertici di un $n$-gono regolare di raggio $\sqrt[n]{r_0}$ centrato nell'origine. Il caso $z_0=1$ dà le **radici dell'unità**, $z = e^{2k\pi i/n}$.
 
 **Esempi svolti**
-1. $z^3 = -8$: $r=2$, argomenti $\pi/3$, $\pi$, $5\pi/3$ $\Rightarrow$ $z = 1+\sqrt{3}\,i$, $-2$, $1-\sqrt{3}\,i$ (triangolo equilatero).
-2. $(1-i)^3$ in polare: $1-i = \sqrt{2}\,e^{-i\pi/4} \Rightarrow (1-i)^3 = 2\sqrt{2}\,e^{-3i\pi/4} = -2-2i$. Verifica cartesiana: $(1-i)^2 = -2i$, $\times(1-i) = -2i+2i^2 = -2-2i$ ✓ (Es. 3.8).
+1. $z^3 = -8$: $r=2$, argomenti $\pi/3$, $\pi$, $5\pi/3$ $\Rightarrow$ $z = 1+\sqrt{3}\;i$, $-2$, $1-\sqrt{3}\;i$ (triangolo equilatero).
+2. $(1-i)^3$ in polare: $1-i = \sqrt{2}\;e^{-i\pi/4} \Rightarrow (1-i)^3 = 2\sqrt{2}\;e^{-3i\pi/4} = -2-2i$. Verifica cartesiana: $(1-i)^2 = -2i$, $\times(1-i) = -2i+2i^2 = -2-2i$ ✓ (Es. 3.8).
 3. $z^4 = i$ (Es. 3.5): $\lvert i\rvert=1$, $\arg=\pi/2 \Rightarrow z_k = e^{i(\pi/8 + k\pi/2)}$, $k=0..3$: 4 vertici di un quadrato inscritto nella circonferenza unitaria.
 4. Coordinate polari (Es. 3.6): $-3 = 3e^{i\pi}$; $1-i\sqrt{3} = 2e^{-i\pi/3}$; $(1+i)/\sqrt{2} = e^{i\pi/4}$.
 

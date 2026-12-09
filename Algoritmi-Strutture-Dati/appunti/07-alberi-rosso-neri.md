@@ -38,7 +38,7 @@ La dimostrazione ha due passi. Primo (lemma a): il sottoalbero di radice x conti
 ### Dimostrazione dei due lemmi (slide 14)
 Il lemma a si prova per induzione sull'altezza $k$ di $T_x$. Nel caso base $k=0$, $x$ è una foglia con $bh=0$ e $2^0 - 1 = 0$. Nel passo, x è un nodo interno con figli $y_1$ e $y_2$; vale $\boldsymbol{bh(y_i) \ge bh(x) - 1}$, con uguaglianza a $bh(x)-1$ se $y_i$ è nero e a $bh(x)$ se è rosso. I nodi interni di $T_x$ sono allora almeno $(2^{bh(y_1)} - 1) + (2^{bh(y_2)} - 1) + 1 \ge 2\cdot(2^{bh(x)-1} - 1) + 1 = 2^{bh(x)} - 1$.
 
-Il lemma b dice che per la regola del rosso $bh(T) \ge h/2$. Allora $n \ge 2^{h/2} - 1$, cioè $n+1 \ge 2^{h/2}$, e quindi $h \le 2\log_2(n+1)$. In sintesi $bh(T) \le h \le 2\, bh(T)$.
+Il lemma b dice che per la regola del rosso $bh(T) \ge h/2$. Allora $n \ge 2^{h/2} - 1$, cioè $n+1 \ge 2^{h/2}$, e quindi $h \le 2\log_2(n+1)$. In sintesi $bh(T) \le h \le 2\; bh(T)$.
 
 ## Rotazioni
 

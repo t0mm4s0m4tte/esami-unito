@@ -92,7 +92,7 @@ Le trasmissioni **radio** non hanno un filo fisico: il segnale è in bande dello
 
 Il **network core** è una maglia di router interconnessi. Con il **packet switching** gli host spezzano i messaggi applicativi in pacchetti e la rete li inoltra di router in router lungo il percorso dalla sorgente alla destinazione. Per questo ogni router ha due funzioni distinte: il **forwarding** (detto anche *switching*) è un'azione *locale*, che sposta un pacchetto dal link d'ingresso al link d'uscita appropriato guardando l'indirizzo di destinazione nell'header e consultando la *forwarding table*; il **routing** è un'azione *globale* che determina i percorsi sorgente-destinazione, calcolati dagli algoritmi di routing, e riempie le forwarding table.
 
-Il router lavora in modalità **store-and-forward**: l'intero pacchetto deve essere arrivato prima che possa iniziare la trasmissione sul link successivo. *Esempio svolto dalle slide*: con $L = 10$ kbit e $R = 100$ Mbps, il ritardo di trasmissione a un salto è $10\,000 / 100\,000\,000\text{ s} = 0{,}1$ ms. `[INT]` Con $N$ link in serie ($N-1$ router) dello stesso rate e un solo pacchetto, il ritardo end-to-end di sola trasmissione è $N\cdot L/R$.
+Il router lavora in modalità **store-and-forward**: l'intero pacchetto deve essere arrivato prima che possa iniziare la trasmissione sul link successivo. *Esempio svolto dalle slide*: con $L = 10$ kbit e $R = 100$ Mbps, il ritardo di trasmissione a un salto è $10\;000 / 100\;000\;000\text{ s} = 0{,}1$ ms. `[INT]` Con $N$ link in serie ($N-1$ router) dello stesso rate e un solo pacchetto, il ritardo end-to-end di sola trasmissione è $N\cdot L/R$.
 
 </td>
 <td valign="top" align="center">

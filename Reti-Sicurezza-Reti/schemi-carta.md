@@ -125,9 +125,9 @@
 ### 2. 📐 Formule, Complessità & Parametri Chiave
 | Concetto | Formula / Valore | Note |
 |---|---|---|
-| HTTP non persistente ⚡ | $T = 2\,RTT + T_{trans}$ per oggetto | 1 RTT TCP + 1 RTT req/resp |
-| HTTP persistente (pipelining) ⚡ | $T \approx 2\,RTT + 1\,RTT$ `[INT]` | 2 RTT base + 1 RTT per tutti gli oggetti |
-| Distribuzione file C/S ⚡ | $D_{cs} \ge \max\left\{\frac{NF}{u_s}, \frac{F}{d_{min}}\right\}$ | Cresce linearmente con $N$ |
+| HTTP non persistente ⚡ | $T = 2\;RTT + T_{trans}$ per oggetto | 1 RTT TCP + 1 RTT req/resp |
+| HTTP persistente (pipelining) ⚡ | $T \approx 2\;RTT + 1\;RTT$ `[INT]` | 2 RTT base + 1 RTT per tutti gli oggetti |
+| Distribuzione file C/S ⚡ | $D_{cs} \ge \max\left\lbrace\frac{NF}{u_s}, \frac{F}{d_{min}}\right\rbrace$ | Cresce linearmente con $N$ |
 | Porte note | HTTP: `80` \| SMTP: `25` | TCP per entrambi |
 | Codici HTTP ⚡ | `200` OK \| `301` Moved \| `304` Not Mod \| `400` Bad \| `404` Not Found \| `505` Ver | Prima riga risposta |
 | Record DNS (RR) ⚡ | `(name, value, type, ttl)` | `A` (IP), `NS` (auth), `CNAME` (alias), `MX` (mail) |
@@ -233,8 +233,8 @@
 ### 2. 📐 Formule, Complessità & Parametri Chiave
 | Concetto | Formula / Valore | Note |
 |---|---|---|
-| Tempo minimo C/S ⚡ | $D_{cs} \ge \max\left\{\frac{N F}{u_s},\ \frac{F}{d_{min}}\right\}$ | Lineare in $N$ |
-| Tempo minimo P2P ⚡ | $D_{P2P} \ge \max\left\{\frac{F}{u_s},\ \frac{F}{d_{min}},\ \frac{N F}{u_s + \sum_{i=1}^N u_i}\right\}$ | Auto-scalabile |
+| Tempo minimo C/S ⚡ | $D_{cs} \ge \max\left\lbrace\frac{N F}{u_s},\ \frac{F}{d_{min}}\right\rbrace$ | Lineare in $N$ |
+| Tempo minimo P2P ⚡ | $D_{P2P} \ge \max\left\lbrace\frac{F}{u_s},\ \frac{F}{d_{min}},\ \frac{N F}{u_s + \sum_{i=1}^N u_i}\right\rbrace$ | Auto-scalabile |
 | Codec video (esempi) | MPEG-1: 1,5 Mbps \| MPEG-2: 3–6 Mbps \| MPEG-4: 64 kbps–12 Mbps | CBR o VBR |
 | Streaming video | Codifica + DASH + Playout Buffering | Intelligenza nel client |
 
@@ -247,7 +247,7 @@
   - Bring home = manutenzione più semplice, distanza leggermente maggiore (decine di cluster nei POP).
 
 ### 4. 💡 Micro-Esempio Ancora
-- **Confronto numerico:** $F = 15$ Gbit, $u_s = 30$ Mbps, $d_{min} = 2$ Mbps → $F/u_s = 500$ s, $F/d_{min} = 7500$ s. Per $N=10$ in C/S: $N F/u_s = 5000$ s, quindi il collo di bottiglia è $d_{min}$ (7500 s). Per $N=100$: $N F/u_s = 50\,000$ s (collo di bottiglia = server).
+- **Confronto numerico:** $F = 15$ Gbit, $u_s = 30$ Mbps, $d_{min} = 2$ Mbps → $F/u_s = 500$ s, $F/d_{min} = 7500$ s. Per $N=10$ in C/S: $N F/u_s = 5000$ s, quindi il collo di bottiglia è $d_{min}$ (7500 s). Per $N=100$: $N F/u_s = 50\;000$ s (collo di bottiglia = server).
 
 ### 5. ⚠️ Trappole d'Esame & Errori da Evitare
 - ⚠️ In $D_{P2P}$ dimenticare il termine $F/u_s$: anche nel P2P il server deve caricare **almeno 1 copia** intera del file.
@@ -440,12 +440,12 @@
 - **Tipo esercizio:** Calcolare il tempo totale per scaricare 1 pagina HTML + $M$ oggetti piccoli (trascurando $T_{trans}$).
 - **Procedura:**
   1. Somma i ritardi DNS in sequenza: $T_{DNS} = RTT_1 + RTT_2 + \dots + RTT_n$.
-  2. Pagina HTML base: sempre $2\,RTT_0$ (1 TCP + 1 GET/resp).
+  2. Pagina HTML base: sempre $2\;RTT_0$ (1 TCP + 1 GET/resp).
   3. Aggiungi gli $M$ oggetti (es. $M = 8$):
-     - **Non persistente seriale:** $+ 2M \cdot RTT_0 \Rightarrow (2 + 2M)\,RTT_0 + T_{DNS}$ (per $M=8$: $18\,RTT_0 + T_{DNS}$).
-     - **Non persistente con $k$ connessioni parallele:** $+ 2\lceil M/k \rceil \,RTT_0$ (per $M=8, k=5$: 2 round $\Rightarrow 6\,RTT_0 + T_{DNS}$; fonte: Moodle, `SoluzioniProblemCapitolo2.pdf`, p. 4).
-     - **Persistente senza pipelining:** $+ M \cdot RTT_0 \Rightarrow (2 + M)\,RTT_0 + T_{DNS}$ (per $M=8$: $10\,RTT_0 + T_{DNS}$).
-     - **Persistente con pipelining:** $+ 1\,RTT_0 \Rightarrow 3\,RTT_0 + T_{DNS}$.
+     - **Non persistente seriale:** $+ 2M \cdot RTT_0 \Rightarrow (2 + 2M)\;RTT_0 + T_{DNS}$ (per $M=8$: $18\;RTT_0 + T_{DNS}$).
+     - **Non persistente con $k$ connessioni parallele:** $+ 2\lceil M/k \rceil \;RTT_0$ (per $M=8, k=5$: 2 round $\Rightarrow 6\;RTT_0 + T_{DNS}$; fonte: Moodle, `SoluzioniProblemCapitolo2.pdf`, p. 4).
+     - **Persistente senza pipelining:** $+ M \cdot RTT_0 \Rightarrow (2 + M)\;RTT_0 + T_{DNS}$ (per $M=8$: $10\;RTT_0 + T_{DNS}$).
+     - **Persistente con pipelining:** $+ 1\;RTT_0 \Rightarrow 3\;RTT_0 + T_{DNS}$.
 - **Verifica & Trappola:** ⚠️ Conta bene se la pagina base è inclusa in $M$ o è "1 pagina + $M$ oggetti".
 
 ### 3. ⚖️ Ricettario: Effetto di una Cache Web
@@ -521,7 +521,7 @@
   - Su 3 ACK duplicati: Tahoe torna a `cwnd = 1 MSS`; Reno dimezza (`cwnd = ssthresh`) entrando in Fast Recovery.
 
 ### 4. 💡 Micro-Esempio Ancora
-- **Stop-and-Wait:** $R = 1$ Gbps, $L = 8000$ bit ($L/R = 8\,\mu$s), $RTT = 30$ ms → $U_{sender} = 0{,}008 / 30{,}008 = \mathbf{0{,}00027}$ (0,027%!).
+- **Stop-and-Wait:** $R = 1$ Gbps, $L = 8000$ bit ($L/R = 8\;\mu$s), $RTT = 30$ ms → $U_{sender} = 0{,}008 / 30{,}008 = \mathbf{0{,}00027}$ (0,027%!).
 - **Telnet TCP:** A invia `Seq=42, ACK=79, 'C'` → B risponde `Seq=79, ACK=43, 'C'` → A invia `Seq=43, ACK=80`.
 
 ### 5. ⚠️ Trappole d'Esame & Errori da Evitare
@@ -954,7 +954,7 @@
 |---|---|---|
 | Efficienza Slotted ALOHA ⚡ | $E(p) = Np(1-p)^{N-1}$, max per $p^*=1/N \to \frac{1}{e} \approx 36{,}8\%$ | Pure ALOHA: $\frac{1}{2e} \approx 18{,}4\%$ |
 | Condizione CSMA/CD ⚡ | $T_{frame} = \frac{L_{min}}{R} \ge 2\tau_{max}$ | Frame min Ethernet: 64 B = 512 bit (+ 64 bit preambolo) |
-| Backoff CSMA/CD ⚡ | $K \in \{0, \dots, 2^m - 1\}$ ($m \le 10$), attesa $K \cdot 512$ bit times | 10 Mbps: 1 bit time $= 0{,}1\,\mu$s |
+| Backoff CSMA/CD ⚡ | $K \in \{0, \dots, 2^m - 1\}$ ($m \le 10$), attesa $K \cdot 512$ bit times | 10 Mbps: 1 bit time $= 0{,}1\;\mu$s |
 | CRC ($r+1$ bit $G$) | Rileva tutti i 1-bit, dispari, e **burst $\le r$ bit** | Ethernet usa CRC-32 |
 | Tipi Ethernet (`Type`) | `0x0800` IPv4 \| `0x0806` ARP \| `0x86DD` IPv6 | Demultiplexing L2→L3 |
 

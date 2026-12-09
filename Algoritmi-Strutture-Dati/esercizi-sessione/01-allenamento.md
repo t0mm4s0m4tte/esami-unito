@@ -127,7 +127,7 @@ Assumendo che $A$ contenga $n \ge 2$ interi **non negativi**:
    Poiché $\lim_{n \to \infty} \frac{n^{\log_2 n}}{n} = \lim_{n \to \infty} n^{\log_2(n) - 1} = +\infty$, la funzione cresce super-polinomialmente (più veloce di qualsiasi polinomio $n^k$). Non può essere $\Theta(n)$.
 
 #### 1.2 Relazione di Ricorrenza
-$T(n) = 3\,T(n/3) + n \log_2(n)$.
+$T(n) = 3\;T(n/3) + n \log_2(n)$.
 - Qui $a = 3$, $b = 3$, da cui $n^{\log_b a} = n^{\log_3 3} = n^1 = n$.
 - La funzione ausiliaria è $f(n) = n \log_2(n)$.
 - Confrontando $f(n)$ con $n^{\log_b a} = n$: $f(n)$ cresce asintoticamente più veloce di $n$ per un fattore polilogaritmico $(\log_2 n)^1$.

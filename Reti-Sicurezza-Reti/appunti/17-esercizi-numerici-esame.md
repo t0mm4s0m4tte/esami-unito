@@ -217,10 +217,10 @@ Calcolare il tempo minimo di distribuzione sia in modalità Client-Server che in
 
 **Svolgimento**:
 1. **Modello Client-Server**:
-   $$D_{\text{CS}} \ge \max\left\{ \frac{N \cdot F}{u_s}, \frac{F}{d_{\text{min}}} \right\} = \max\left\{ \frac{100 \cdot 15.000\text{ Mbit}}{30\text{ Mbps}}, \frac{15.000\text{ Mbit}}{2\text{ Mbps}} \right\}$$
-   $$D_{\text{CS}} \ge \max\left\{ 50.000\text{ s}, 7.500\text{ s} \right\} = \mathbf{50.000\text{ s}}\text{ (circa } 13{,}89\text{ ore)}$$
+   $$D_{\text{CS}} \ge \max\left\lbrace \frac{N \cdot F}{u_s}, \frac{F}{d_{\text{min}}} \right\rbrace = \max\left\lbrace \frac{100 \cdot 15.000\text{ Mbit}}{30\text{ Mbps}}, \frac{15.000\text{ Mbit}}{2\text{ Mbps}} \right\rbrace$$
+   $$D_{\text{CS}} \ge \max\left\lbrace 50.000\text{ s}, 7.500\text{ s} \right\rbrace = \mathbf{50.000\text{ s}}\text{ (circa } 13{,}89\text{ ore)}$$
 2. **Modello P2P**:
-   $$D_{\text{P2P}} \ge \max\left\{ \frac{F}{u_s}, \frac{F}{d_{\text{min}}}, \frac{N \cdot F}{u_s + \sum_{i=1}^N u_i} \right\}$$
+   $$D_{\text{P2P}} \ge \max\left\lbrace \frac{F}{u_s}, \frac{F}{d_{\text{min}}}, \frac{N \cdot F}{u_s + \sum_{i=1}^N u_i} \right\rbrace$$
    - Terzo termine:
      $$\frac{100 \cdot 15.000}{30 + 100 \cdot 1} = \frac{1.500.000}{130} \approx 11.538{,}46\text{ s}$$
    - Massimo tra i termini: $\max(500\text{ s}, 7.500\text{ s}, 11.538\text{ s}) = \mathbf{11.538\text{ s}}\text{ (circa } 3{,}20\text{ ore)}$.

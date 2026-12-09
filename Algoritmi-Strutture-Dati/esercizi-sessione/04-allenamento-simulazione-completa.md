@@ -132,9 +132,9 @@ $$E = [ (1,2,1),\ (3,4,2),\ (5,6,2),\ (2,3,3),\ (1,3,4),\ (4,5,5),\ (6,7,6),\ (2
 1. **Svolgimento della ricorrenza (2 pt)**:
    Ad ogni livello $i$ dell'albero di ricorsione ($0 \le i \le \log_2 n - 1$) abbiamo $2^i$ sottoproblemi di taglia $n / 2^i$. Il costo totale del livello $i$ è:
    $$2^i \cdot c \frac{n}{2^i} \log_2\left(\frac{n}{2^i}\right) = c\,n (\log_2 n - i)$$
-   Sommando su tutti i $k = \log_2 n$ livelli + il livello delle foglie ($2^k T(1) = d\,n$):
+   Sommando su tutti i $k = \log_2 n$ livelli + il livello delle foglie ($2^k T(1) = d\;n$):
    $$T(n) = d\,n + c\,n \sum_{i=0}^{k-1} (k - i) = d\,n + c\,n \sum_{j=1}^{k} j = d\,n + c\,n \frac{k(k+1)}{2} = \Theta(n \log^2 n)$$
-   *Nota sul Master Theorem*: $n^{\log_b a} = n^{\log_2 2} = n^1$, mentre $f(n) = c\,n \log_2 n$ è asintoticamente più grande di $n^1$, ma **non polinomialmente più grande** ($f(n)/n = \log_2 n \notin \Omega(n^\epsilon)$ per alcun $\epsilon > 0$). Pertanto il Caso 3 standard del Master Theorem non si applica (rientra nell'estensione polilogaritmica del Caso 2: $\Theta(n^{\log_b a} \log^{k+1} n) = \Theta(n \log^2 n)$).
+   *Nota sul Master Theorem*: $n^{\log_b a} = n^{\log_2 2} = n^1$, mentre $f(n) = c\;n \log_2 n$ è asintoticamente più grande di $n^1$, ma **non polinomialmente più grande** ($f(n)/n = \log_2 n \notin \Omega(n^\epsilon)$ per alcun $\epsilon > 0$). Pertanto il Caso 3 standard del Master Theorem non si applica (rientra nell'estensione polilogaritmica del Caso 2: $\Theta(n^{\log_b a} \log^{k+1} n) = \Theta(n \log^2 n)$).
 2. **Alberi binari completi e posizioni delle foglie nell'Heap (2 pt)**:
    - In un albero binario completo di altezza $h$, il livello $i$ contiene $2^i$ nodi ($0 \le i \le h$). Le foglie sono tutte al livello $h$, quindi sono $2^h$; il totale dei nodi è $\sum_{i=0}^h 2^i = 2^{h+1} - 1$.
    - Nell'array 0-based `H[0..n-1]`, un nodo di indice $i$ è una foglia se e solo se **non ha figlio sinistro**, cioè se:

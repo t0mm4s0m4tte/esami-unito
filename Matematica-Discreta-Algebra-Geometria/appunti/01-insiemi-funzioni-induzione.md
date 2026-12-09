@@ -62,7 +62,7 @@ Altre formule da saper dimostrare per induzione (Es. 1.19 Mori):
 
 ## 3. Operazioni tra insiemi
 
-Dati due insiemi si possono fabbricare nuovi insiemi con le operazioni booleane: l'intersezione $A\cap B = \lbrace x \mid x\in A \text{ e } x\in B\rbrace$ ($A$ e $B$ sono disgiunti se $A\cap B=\emptyset$) e l'unione $A\cup B = \lbrace x \mid x\in A \text{ oppure } x\in B\rbrace$. Le stesse operazioni si estendono a famiglie arbitrarie $\lbrace A_i\rbrace_{i\in I}$: l'intersezione è $\lbrace x \mid x\in A_i\ \forall i\rbrace$ e l'unione $\lbrace x \mid \exists i:\ x\in A_i\rbrace$. Un esempio istruttivo: con $A_n=(-1/n,\,1/n)$ si ha $\bigcap A_n=\lbrace 0\rbrace$, mentre con $B_n=(-n,\,n)$ si ha $\bigcup B_n=\mathbb{R}$.
+Dati due insiemi si possono fabbricare nuovi insiemi con le operazioni booleane: l'intersezione $A\cap B = \lbrace x \mid x\in A \text{ e } x\in B\rbrace$ ($A$ e $B$ sono disgiunti se $A\cap B=\emptyset$) e l'unione $A\cup B = \lbrace x \mid x\in A \text{ oppure } x\in B\rbrace$. Le stesse operazioni si estendono a famiglie arbitrarie $\lbrace A_i\rbrace_{i\in I}$: l'intersezione è $\lbrace x \mid x\in A_i\ \forall i\rbrace$ e l'unione $\lbrace x \mid \exists i:\ x\in A_i\rbrace$. Un esempio istruttivo: con $A_n=(-1/n,\;1/n)$ si ha $\bigcap A_n=\lbrace 0\rbrace$, mentre con $B_n=(-n,\;n)$ si ha $\bigcup B_n=\mathbb{R}$.
 
 La differenza $X\setminus A = \lbrace x\in X \mid x\notin A\rbrace$ diventa, quando $A\subseteq X$, il complementare $C_X(A) = X\setminus A$, e vale $C_X(C_X(A)) = A$. Intersezione e unione si distribuiscono l'una sull'altra, e il complementare le scambia (leggi di De Morgan):
 - **Distributività**: $(A\cup B)\cap C = (A\cap C)\cup(B\cap C)$; $(A\cap B)\cup C = (A\cup C)\cap(B\cup C)$.

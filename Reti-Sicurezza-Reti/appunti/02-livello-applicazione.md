@@ -317,7 +317,7 @@ Il problema posto è: quanto tempo serve per distribuire un file di dimensione $
 
 Nel modello **client-server** il server deve inviare in sequenza $N$ copie, e inviarne una richiede $F/u_s$, quindi $N F/u_s$ in totale; inoltre ogni client deve scaricare una copia, e il più lento impiega $F/d_{min}$, con $d_{min}$ la minima velocità di download fra i client. Il tempo di distribuzione è quindi limitato inferiormente da:
 
-$$D_{cs} \ge \max\left\{ \frac{N F}{u_s},\ \frac{F}{d_{min}} \right\}$$
+$$D_{cs} \ge \max\left\lbrace \frac{N F}{u_s},\ \frac{F}{d_{min}} \right\rbrace$$
 
 Cresce **linearmente** con $N$. Le slide disponibili finiscono qui: il caso P2P, il video streaming con le CDN e il socket programming mancano ancora.
 

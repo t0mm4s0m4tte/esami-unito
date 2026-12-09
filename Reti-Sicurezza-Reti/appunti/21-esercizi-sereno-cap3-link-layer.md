@@ -22,7 +22,7 @@ Il rapporto tra ritardo di propagazione e tempo di trasmissione è $a = \tau / T
 $$T_{\text{ciclo}} = T + 2\tau = 2 + 2 \cdot 250 = 502\text{ ms}$$
 Con una finestra di $W$ frame, il mittente può trasmettere consecutivamente per un tempo $T_{\text{finestra}} = W \cdot T$ senza attendere ACK. Affinché la trasmissione non si interrompa mai ($T_{\text{idle}} = 0$, efficienza $\eta_{\text{GBN}} = \min(1, WT/(T+2\tau)) = 1$), il primo ACK deve arrivare prima o esattamente al termine della trasmissione del $W$-esimo frame:
 $$W \cdot T \ge T + 2\tau \implies W \ge 1 + \frac{2\tau}{T} \implies W_{\min} = \left\lceil 1 + \frac{2\tau}{T}\right\rceil = \left\lceil 1 + \frac{500}{2}\right\rceil = 251\text{ frame}$$
-*(Interpretazione tramite prodotto banda-ritardo: $\text{BDP} = C \cdot 2\tau = 10^6 \cdot 0.5 = 500\,000\text{ bit} = 250\text{ frame}$ in volo; aggiungendo il primo frame in trasmissione si ottiene $W_{\min} = 1 + \text{BDP}/L = 251\text{ frame}$, a cui corrisponde un throughput utile $X_{\text{GBN}} = C = 1\text{ Mbit/s}$).*
+*(Interpretazione tramite prodotto banda-ritardo: $\text{BDP} = C \cdot 2\tau = 10^6 \cdot 0.5 = 500\;000\text{ bit} = 250\text{ frame}$ in volo; aggiungendo il primo frame in trasmissione si ottiene $W_{\min} = 1 + \text{BDP}/L = 251\text{ frame}$, a cui corrisponde un throughput utile $X_{\text{GBN}} = C = 1\text{ Mbit/s}$).*
 
 Con il protocollo **Stop-and-Wait** ($W = 1$), invece, in ogni ciclo di durata $T_{\text{ciclo}} = 502\text{ ms}$ il mittente trasmette dati utili per soli $T = 2\text{ ms}$ e trascorre il $99.602\%$ del tempo in attesa dell'ACK:
 $$\eta_{\text{SW}} = \frac{T}{T + 2\tau} = \frac{1}{1 + 2a} = \frac{2}{502} = \frac{1}{251} \approx 0.00398 = 0.398\%, \qquad X_{\text{SW}} = \eta_{\text{SW}} \cdot C = \frac{10^6}{251} \approx 3.984\text{ kbit/s}$$
@@ -62,7 +62,7 @@ $$\eta_{\text{tot}} = \frac{T_{\text{utile}}}{T_{\text{tot}}} = \frac{9T}{10(T +
    Nei primi 6 round vengono quindi trasmessi $N_{\text{iniziale}} = 1+2+4+5+6+7 = 25\text{ segmenti}$ in un tempo $T_{\text{iniziale}} = 6 \cdot \text{RTT} = 6 \cdot 7.2 = 43.2\text{ ms}$ (con un tempo di inattività totale $T_{\text{idle}} = 43.2 - 25 = 18.2\text{ ms}$).
 4. **Fase di trasmissione continua e tempo totale**: all'inizio del Round 7 la finestra raggiunge $W_7 = 8\text{ MSS} \ge W_{\min}$, perciò i restanti $N_{\text{continua}} = 100 - 25 = 75\text{ segmenti}$ vengono trasmessi ininterrottamente a piena capacità del link in un tempo $T_{\text{continua}} = 75 \cdot T = 75\text{ ms}$. Una volta emesso l'ultimo bit del 100° segmento (all'istante $T_A = 6.2 + 43.2 + 75 = 124.4\text{ ms}$), occorre attendere un ritardo $\tau$ perché arrivi a B ($T_B = 127.5\text{ ms}$) e un ulteriore ritardo $\tau$ perché l'ultimo ACK torni ad A:
    $$T_{\text{tot}} = T_{\text{setup}} + T_{\text{iniziale}} + T_{\text{continua}} + 2\tau = 6.2 + 43.2 + 75 + 6.2 = \mathbf{130.6\text{ ms}}$$
-   *(Verifica col metodo alternativo: $T_{\text{tot}} = T_{\text{setup}} + N\cdot T + T_{\text{idle}} + 2\tau = 6.2 + 100 + 18.2 + 6.2 = 130.6\text{ ms}$; throughput medio complessivo $X = 100\,000\text{ bit} / 0.1306\text{ s} \approx 765.7\text{ kbit/s}$).*
+   *(Verifica col metodo alternativo: $T_{\text{tot}} = T_{\text{setup}} + N\cdot T + T_{\text{idle}} + 2\tau = 6.2 + 100 + 18.2 + 6.2 = 130.6\text{ ms}$; throughput medio complessivo $X = 100\;000\text{ bit} / 0.1306\text{ s} \approx 765.7\text{ kbit/s}$).*
 
 ---
 
@@ -74,18 +74,18 @@ $$\eta_{\text{tot}} = \frac{T_{\text{utile}}}{T_{\text{tot}}} = \frac{9T}{10(T +
 $$L_1 = 1000 \cdot 8 = 8000\text{ bit}, \qquad L_2 = 1500 \cdot 8 = 12\,000\text{ bit}$$
 Poiché $R_1$ opera in modalità *store-and-forward* e i collegamenti sono simmetrici, nella tratta di andata ($A \to R_1 \to B$) un messaggio di $L$ bit impiega $T_{AB}(L) = \frac{L}{C_1} + \tau_1 + \frac{L}{C_2} + \tau_2$, e altrettanto nella tratta di ritorno ($B \to R_1 \to A$). Il Round Trip Time complessivo è quindi lineare in $L$:
 $$\text{RTT}(L) = 2\left(\frac{L}{C_1} + \tau_1 + \frac{L}{C_2} + \tau_2\right) = 2L\left(\frac{1}{C_1} + \frac{1}{C_2}\right) + 2(\tau_1 + \tau_2)$$
-Esprimendo i tempi in $\text{ms}$ e le capacità in $\text{kbit/s} = \text{bit/ms}$, i tempi di trasmissione sul primo link valgono $L_1/C_1 = 8000/80 = 100\text{ ms}$ e $L_2/C_1 = 12\,000/80 = 150\text{ ms}$. Impostiamo il sistema sulle due misure:
+Esprimendo i tempi in $\text{ms}$ e le capacità in $\text{kbit/s} = \text{bit/ms}$, i tempi di trasmissione sul primo link valgono $L_1/C_1 = 8000/80 = 100\text{ ms}$ e $L_2/C_1 = 12\;000/80 = 150\text{ ms}$. Impostiamo il sistema sulle due misure:
 $$\begin{cases} 780 = 2\left(100 + 10 + \dfrac{8000}{C_2} + \tau_2\right) = 220 + \dfrac{16\,000}{C_2} + 2\tau_2 \\ 1130 = 2\left(150 + 10 + \dfrac{12\,000}{C_2} + \tau_2\right) = 320 + \dfrac{24\,000}{C_2} + 2\tau_2 \end{cases} \implies \begin{cases} 560 = \dfrac{16\,000}{C_2} + 2\tau_2 \\ 810 = \dfrac{24\,000}{C_2} + 2\tau_2 \end{cases}$$
 Sottraendo la prima equazione dalla seconda si elimina $2\tau_2$:
 $$810 - 560 = \frac{24\,000 - 16\,000}{C_2} \implies 250 = \frac{8000}{C_2} \implies C_2 = \frac{8000}{250} = \mathbf{32\text{ kbit/s}}$$
-Sostituendo $C_2 = 32\text{ kbit/s}$ nella prima equazione ($16\,000 / 32 = 500\text{ ms}$):
+Sostituendo $C_2 = 32\text{ kbit/s}$ nella prima equazione ($16\;000 / 32 = 500\text{ ms}$):
 $$560 = 500 + 2\tau_2 \implies 2\tau_2 = 60 \implies \tau_2 = \mathbf{30\text{ ms}}$$
 
 ---
 
 ### Esercizio 5 – Interazione tra Controllo di Congestione (`CWND`) e Controllo di Flusso (`RCWND`) con Timeout
 
-**Testo.** Su una connessione TCP già attiva si deve trasferire un file di $39.5\text{ kB}$ con $\text{MSS} = 500\text{ B}$ (quindi $N = 39\,500 / 500 = 79\text{ segmenti}$), $\text{RTT} = 500\text{ ms} = 0.5\text{ s}$ e timeout $\text{RTO} = 2\text{ RTT} = 1\text{ s}$. Condizioni iniziali a $t = 0$: $\text{RCWND} = 12\text{ kB} = 24\text{ MSS}$, $\text{SSTHRESH} = 8\text{ kB} = 16\text{ MSS}$, $\text{CWND} = 500\text{ B} = 1\text{ MSS}$. All'istante $t = 3\text{ s}$ tutti i segmenti trasmessi nel nuovo round vengono persi; all'istante $t = 4.5\text{ s}$ il ricevitore riduce la finestra annunciata a $\text{RCWND} = 2\text{ kB} = 4\text{ MSS}$. La finestra effettiva di invio in ogni round è $W_{\text{eff}} = \min(\text{CWND}, \text{RCWND})$. Determinare l'evoluzione delle finestre e il tempo totale di trasferimento del file.
+**Testo.** Su una connessione TCP già attiva si deve trasferire un file di $39.5\text{ kB}$ con $\text{MSS} = 500\text{ B}$ (quindi $N = 39\;500 / 500 = 79\text{ segmenti}$), $\text{RTT} = 500\text{ ms} = 0.5\text{ s}$ e timeout $\text{RTO} = 2\text{ RTT} = 1\text{ s}$. Condizioni iniziali a $t = 0$: $\text{RCWND} = 12\text{ kB} = 24\text{ MSS}$, $\text{SSTHRESH} = 8\text{ kB} = 16\text{ MSS}$, $\text{CWND} = 500\text{ B} = 1\text{ MSS}$. All'istante $t = 3\text{ s}$ tutti i segmenti trasmessi nel nuovo round vengono persi; all'istante $t = 4.5\text{ s}$ il ricevitore riduce la finestra annunciata a $\text{RCWND} = 2\text{ kB} = 4\text{ MSS}$. La finestra effettiva di invio in ogni round è $W_{\text{eff}} = \min(\text{CWND}, \text{RCWND})$. Determinare l'evoluzione delle finestre e il tempo totale di trasferimento del file.
 
 **Soluzione.** Seguiamo l'evoluzione round per round (1 round $= 0.5\text{ s}$):
 
@@ -106,7 +106,7 @@ $$560 = 500 + 2\tau_2 \implies 2\tau_2 = 60 \implies \tau_2 = \mathbf{30\text{ m
 
 All'istante $t = 5.0\text{ s}$ sono stati confermati $51\text{ MSS}$ e ne restano $79 - 51 = 28\text{ MSS}$. Poiché da $t = 5.0\text{ s}$ in poi la finestra effettiva è bloccata dal controllo di flusso a $W_{\text{eff}} = \min(\text{CWND}, 4) = 4\text{ MSS/round}$, occorrono esattamente $28 / 4 = 7\text{ round}$ (pari a $7 \times 0.5\text{ s} = 3.5\text{ s}$, da $t = 5.0\text{ s}$ a $t = 8.5\text{ s}$) per completare il trasferimento.
 - **Tempo complessivo**: $T_{\text{tot}} = 3\text{ s (primi 6 round)} + 1\text{ s (RTO)} + 1\text{ s (2 round post-RTO)} + 3.5\text{ s (7 round receiver-limited)} = \mathbf{8.5\text{ s}}$ ($17\text{ RTT}$).
-- **Segmenti totali trasmessi**: $79 + 18\text{ persi} = 97\text{ MSS}$ ($\eta_{\text{pkt}} = 79/97 \approx 81.44\%$). **Goodput medio**: $G = \frac{39\,500 \cdot 8\text{ bit}}{8.5\text{ s}} \approx \mathbf{37.18\text{ kbit/s}}$ (mentre in assenza della perdita a $t=3\text{ s}$ il file sarebbe terminato a $t = 4.0\text{ s}$, prima ancora della riduzione di `RCWND`).
+- **Segmenti totali trasmessi**: $79 + 18\text{ persi} = 97\text{ MSS}$ ($\eta_{\text{pkt}} = 79/97 \approx 81.44\%$). **Goodput medio**: $G = \frac{39\;500 \cdot 8\text{ bit}}{8.5\text{ s}} \approx \mathbf{37.18\text{ kbit/s}}$ (mentre in assenza della perdita a $t=3\text{ s}$ il file sarebbe terminato a $t = 4.0\text{ s}$, prima ancora della riduzione di `RCWND`).
 
 ---
 
@@ -274,7 +274,7 @@ Tre LAN sono interconnesse in serie da due router (`Subnet 1` con host $A, B$ co
 
 ### 5. Attesa di backoff CSMA/CD e rilevazione collisione su bus Ethernet (Problem P17 e Problem 15)
 
-- **P17 (Tempo di attesa binary exponential backoff)**: dopo una collisione CSMA/CD, con valore estratto $K = 100$, l'adattatore attende $100 \times 512 = 51\,200\text{ bit times}$.
+- **P17 (Tempo di attesa binary exponential backoff)**: dopo una collisione CSMA/CD, con valore estratto $K = 100$, l'adattatore attende $100 \times 512 = 51\;200\text{ bit times}$.
   - Su Ethernet a **$10\text{ Mbps}$**: $\frac{51.2 \times 10^3\text{ bit}}{10 \times 10^6\text{ bit/s}} = \mathbf{5.12\text{ ms}}$.
   - Su Ethernet a **$100\text{ Mbps}$**: $\frac{51.2 \times 10^3\text{ bit}}{100 \times 10^6\text{ bit/s}} = \mathbf{512\text{ }\mu\text{s}}$.
 - **Problem 15 (Rilevazione collisione garantita prima di fine frame)**: i nodi $A$ e $B$ sono su uno stesso bus Ethernet a $10\text{ Mbps}$ con ritardo di propagazione $\tau = 225\text{ bit times}$. $A$ inizia a trasmettere a $t = 0$ un frame di dimensione minima pari a $512 + 64\text{ (preambolo)} = 576\text{ bit times}$ (quindi terminerebbe la trasmissione a $t = 576$). Nel caso peggiore assoluto, $B$ inizia a trasmettere all'ultimo istante utile prima che il primo bit di $A$ lo raggiunga, cioè a $t = 224\text{ bit times}$. Il primo bit di $B$ raggiunge l'antenna di $A$ all'istante:

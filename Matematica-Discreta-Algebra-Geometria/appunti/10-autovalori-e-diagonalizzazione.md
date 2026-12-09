@@ -47,7 +47,7 @@ $$
 Per trovare gli autovalori non occorre indovinarli: sono le radici di un polinomio. Il **polinomio caratteristico** è $\boldsymbol{p_A(\lambda)=\det(A-\lambda I_n)}$ (talvolta si usa $\det(\lambda I-A)$, che differisce per $(-1)^n$), di grado $n$ in $\lambda$, e **gli autovalori di $T$ sono le radici di $p_A$** (Prop 17.13). Il ragionamento è una catena di equivalenze: $\lambda$ è autovalore $\iff$ esiste $x\ne 0$ con $(A-\lambda I)x=0 \iff A-\lambda I$ non è invertibile $\iff \det(A-\lambda I)=0$.
 
 Il polinomio caratteristico è un **invariante per similitudine**: se $A\sim B$ allora $p_A=p_B$ (si scrive $A-\lambda I = M^{-1}(B-\lambda I)M$ e si usa Binet), perciò $p_T$ è ben definito per un endomorfismo, indipendentemente dalla base. Si usano poi, come controlli, alcuni fatti non presenti nelle Lezioni Buzano 17-18: il coefficiente di $\lambda^{n-1}$ è $\pm$traccia e il termine noto è $\det A$, quindi:
-- la somma degli autovalori è $\text{tr}\,A$ [ASSUNZIONE: da verificare] (nessuna fonte trovata su Drive per la traccia);
+- la somma degli autovalori è $\text{tr}\;A$ [ASSUNZIONE: da verificare] (nessuna fonte trovata su Drive per la traccia);
 - il prodotto è $\det A$ (fonte: Slide MANNO, Lezione29_Complementi_Alg.pdf, dove si usa che $\det$ coincide col prodotto delle radici del polinomio caratteristico);
 - $A$ è invertibile $\iff$ 0 non è autovalore (fonte: Buzano Prop 17.13 e Prop 10.8: 0 è radice di $p_A$ sse $\det A = 0$ sse $A$ non è invertibile).
 

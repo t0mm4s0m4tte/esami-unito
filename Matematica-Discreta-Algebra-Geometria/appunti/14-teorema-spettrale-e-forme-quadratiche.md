@@ -64,7 +64,7 @@ Si dice che $q$ (o la matrice $A$) è:
 - **definita negativa** se tutti $\lt 0$; **semidefinita negativa** se tutti $\le 0$ con almeno uno $=0$;
 - **indefinita** se esistono due autovalori di segno opposto ($q$ assume valori sia positivi che negativi, e si annulla su infiniti vettori non nulli).
 
-La dimostrazione del legame con $q(x)$ è immediata dalla forma canonica: poiché $P$ è invertibile, $x\ne 0\iff X\ne 0$ e $q(x)=\sum\lambda_iX_i^2$. Nel semidefinito, un autovettore $v$ relativo all'autovalore 0 soddisfa $q(v)={}^tvAv=0$, quindi $q$ si annulla su tutto $\text{Ker}\,A$.
+La dimostrazione del legame con $q(x)$ è immediata dalla forma canonica: poiché $P$ è invertibile, $x\ne 0\iff X\ne 0$ e $q(x)=\sum\lambda_iX_i^2$. Nel semidefinito, un autovettore $v$ relativo all'autovalore 0 soddisfa $q(v)={}^tvAv=0$, quindi $q$ si annulla su tutto $\text{Ker}\;A$.
 
 **Esempi (Manno 32, verificati).**
 - $5x^2+14y^2+4yz+11z^2$: matrice $\begin{pmatrix}5&0&0\\0&14&2\\0&2&11\end{pmatrix}$, autovalori $5,10,15$, forma canonica $5X^2+10Y^2+15Z^2$: **definita positiva**.

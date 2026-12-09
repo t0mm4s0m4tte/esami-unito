@@ -36,11 +36,11 @@ Un prodotto definito positivo è sempre non degenere (Prop 19.3: se $v$ fosse de
 
 ## 2. Matrici simmetriche
 
-Nel caso di $\mathbb{R}^n$ i prodotti scalari sono tutti descritti da matrici simmetriche. Se $S\in M(n,\mathbb{R})$ è simmetrica (${}^tS=S$), allora $\boldsymbol{g_S(x,y)={}^tx\,S\,y}$ è un prodotto scalare: la simmetria discende dal fatto che ${}^txSy$ è un numero, dunque uguale alla sua trasposta ${}^ty\,{}^tS\,x = {}^tySx$. Esplicitamente $g_S(x,y)=\sum_{ij}x_iS_{ij}y_j$ e $\boldsymbol{S_{ij}=g_S(e_i,e_j)}$; con $S=I$ si ritrova il prodotto euclideo. Per esempio $S=\begin{pmatrix}2&1\\1&1\end{pmatrix}$ dà $g_S(x,y)=2x_1y_1+x_1y_2+x_2y_1+x_2y_2$, che è definito positivo ($\det=1\gt 0$ e $S_{11}\gt 0$).
+Nel caso di $\mathbb{R}^n$ i prodotti scalari sono tutti descritti da matrici simmetriche. Se $S\in M(n,\mathbb{R})$ è simmetrica (${}^tS=S$), allora $\boldsymbol{g_S(x,y)={}^tx\;S\;y}$ è un prodotto scalare: la simmetria discende dal fatto che ${}^txSy$ è un numero, dunque uguale alla sua trasposta ${}^ty\;{}^tS\;x = {}^tySx$. Esplicitamente $g_S(x,y)=\sum_{ij}x_iS_{ij}y_j$ e $\boldsymbol{S_{ij}=g_S(e_i,e_j)}$; con $S=I$ si ritrova il prodotto euclideo. Per esempio $S=\begin{pmatrix}2&1\\1&1\end{pmatrix}$ dà $g_S(x,y)=2x_1y_1+x_1y_2+x_2y_1+x_2y_2$, che è definito positivo ($\det=1\gt 0$ e $S_{11}\gt 0$).
 
 Viceversa, dato un prodotto $g$ e una base $B=\lbrace v_1..v_n\rbrace$, la **matrice associata** è $S=[g]_B$ con $\boldsymbol{S_{ij}=g(v_i,v_j)}$, e per ogni $v,w$ vale $\boldsymbol{g(v,w)={}^t[v]_B\cdot S\cdot[w]_B}$. Per l'euclideo di $\mathbb{R}^2$ e la base $\lbrace(1,0),(1,1)\rbrace$ si ottiene $S=\begin{pmatrix}1&1\\1&2\end{pmatrix}$.
 
-Cambiando base la matrice si trasforma in modo diverso da quello degli endomorfismi (file 09). Se $B'$ è la nuova base e $M$ è la matrice che ha per colonne le coordinate dei vettori di $B'$ rispetto a $B$ (cioè $[\text{id}]_{B'}^{B}$), allora $\boldsymbol{S'={}^tM\,S\,M}$. Per esempio con $M=\begin{pmatrix}1&1\\0&1\end{pmatrix}$ e $S=I$ si ha $S'={}^tMM=\begin{pmatrix}1&1\\1&2\end{pmatrix}$ ✓.
+Cambiando base la matrice si trasforma in modo diverso da quello degli endomorfismi (file 09). Se $B'$ è la nuova base e $M$ è la matrice che ha per colonne le coordinate dei vettori di $B'$ rispetto a $B$ (cioè $[\text{id}]_{B'}^{B}$), allora $\boldsymbol{S'={}^tM\;S\;M}$. Per esempio con $M=\begin{pmatrix}1&1\\0&1\end{pmatrix}$ e $S=I$ si ha $S'={}^tMM=\begin{pmatrix}1&1\\1&2\end{pmatrix}$ ✓.
 
 Questa relazione si chiama **congruenza**: $S$ e $S'$ simmetriche sono congruenti se $S'={}^tMSM$ con $M$ invertibile; è una relazione di equivalenza ma **non** va confusa con la similitudine, dove al posto di ${}^tM$ compare $M^{-1}$. La congruenza non conserva il determinante ($\text{diag}(1,1)$ e $\text{diag}(2,1)$ sono congruenti tramite $M=\text{diag}(\sqrt{2},1)$ ma non sono simili), però ne conserva il **segno** (Prop 20.5: $\det S'=(\det M)^2\det S$).
 
@@ -86,7 +86,7 @@ $$
 
 Il coefficiente $k=\langle v,w\rangle/\langle w,w\rangle$ si chiama **coefficiente di Fourier**. Esempi da quiz: la proiezione di $v=(-1,3,4)$ lungo $w=(1,2,0)$ ha $\langle v,w\rangle=5$ e $\lVert w\rVert^2=5$, quindi $p=1\cdot w=w$; lungo $w=(2,4,0)$ si ha $\langle v,w\rangle=10$, $\lVert w\rVert^2=20$ e dunque $\tfrac12 w=(1,2,0)$. La proiezione di $(1,-1,1)$ sul piano $x+y+z=0$ si ottiene togliendo la componente lungo la normale $n=(1,1,1)$: $v-\dfrac{\langle v,n\rangle}{\lVert n\rVert^2}n = (1,-1,1)-\tfrac13(1,1,1)=(\tfrac23,-\tfrac43,\tfrac23)$.
 
-Le basi migliori sono quelle ortogonali. Se $\lbrace v_1..v_n\rbrace$ è una **base ortogonale** ($\langle v_i,v_j\rangle=0$ per $i\ne j$), ogni vettore è somma delle sue proiezioni, $\boldsymbol{v=\sum\dfrac{\langle v,v_i\rangle}{\langle v_i,v_i\rangle}\,v_i}$: le coordinate sono i coefficienti di Fourier, e si ottengono facendo il prodotto scalare con $v_i$. Una base ortonormale è ortogonale con tutte le norme uguali a 1.
+Le basi migliori sono quelle ortogonali. Se $\lbrace v_1..v_n\rbrace$ è una **base ortogonale** ($\langle v_i,v_j\rangle=0$ per $i\ne j$), ogni vettore è somma delle sue proiezioni, $\boldsymbol{v=\sum\dfrac{\langle v,v_i\rangle}{\langle v_i,v_i\rangle}\;v_i}$: le coordinate sono i coefficienti di Fourier, e si ottengono facendo il prodotto scalare con $v_i$. Una base ortonormale è ortogonale con tutte le norme uguali a 1.
 
 Per ottenere una base ortogonale da una qualsiasi serve il procedimento di **Gram-Schmidt**: da $v_1..v_k$ indipendenti si costruiscono $w_1..w_k$ ortogonali ponendo $w_1=v_1$ e
 

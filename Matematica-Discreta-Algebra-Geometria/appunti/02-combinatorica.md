@@ -75,7 +75,7 @@ Esempi: podio con 12 atleti $= D_{12,3} = 12\cdot 11\cdot 10 = 1320$ (Mori ripor
 
 ## 5. Combinazioni e coefficienti binomiali
 
-Quando l'ordine non conta si parla di **combinazioni**: una combinazione semplice di ordine $k$ è un sottoinsieme $C\subseteq A$ con $\lvert C\rvert=k$. Ogni sottoinsieme proviene da $k!$ disposizioni (i suoi riordinamenti), quindi $\boldsymbol{C_{n,k} = D_{n,k}/k! = n(n-1)\cdots(n-k+1)/k!}$. Questo numero si scrive con il **coefficiente binomiale** $\binom{n}{k} = \dfrac{n!}{k!\,(n-k)!}$ per $0\le k\le n$, e $\binom{n}{k} = C_{n,k}$.
+Quando l'ordine non conta si parla di **combinazioni**: una combinazione semplice di ordine $k$ è un sottoinsieme $C\subseteq A$ con $\lvert C\rvert=k$. Ogni sottoinsieme proviene da $k!$ disposizioni (i suoi riordinamenti), quindi $\boldsymbol{C_{n,k} = D_{n,k}/k! = n(n-1)\cdots(n-k+1)/k!}$. Questo numero si scrive con il **coefficiente binomiale** $\binom{n}{k} = \dfrac{n!}{k!\;(n-k)!}$ per $0\le k\le n$, e $\binom{n}{k} = C_{n,k}$.
 
 I coefficienti binomiali hanno proprietà che si dimostrano con argomenti di conteggio, più che con calcoli:
 - **casi banali**: $\binom{n}{0}=\binom{n}{n}=1$;
@@ -84,7 +84,7 @@ I coefficienti binomiali hanno proprietà che si dimostrano con argomenti di con
 
 Stiefel genera il **triangolo di Pascal-Tartaglia** (riga $n$: $1, n, \dots, n, 1$).
 
-Il **binomio di Newton** $(x+y)^n = \sum_{k=0}^{n}\binom{n}{k}\,x^{n-k}\,y^k$ spiega il nome "coefficiente binomiale": nell'espansione del prodotto di $n$ fattori, il termine in $y^k$ si ottiene scegliendo la $y$ in $k$ dei $n$ fattori, e questo si può fare in $\binom{n}{k}$ modi. Lo si può dimostrare anche per induzione usando Stiefel. Ponendo $x=y=1$ si ottiene $\boldsymbol{\sum_{k=0}^{n}\binom{n}{k} = 2^n}$, che è anche il conteggio $\lvert\mathcal{P}(A)\rvert = \sum_k \lvert\mathcal{P}_k(A)\rvert$ con $\mathcal{P}_k =$ sottoinsiemi di cardinalità $k$. Es. 3.19: per $n$ dispari $\sum_{k\ \text{pari}}\binom{n}{k} = \sum_{k\ \text{dispari}}\binom{n}{k} = 2^{n-1}$; per $x=1,\ y=-1$ Newton dà 0 se $n\ge 1$, quindi $\sum$ pari $=$ $\sum$ dispari anche per $n$ pari.
+Il **binomio di Newton** $(x+y)^n = \sum_{k=0}^{n}\binom{n}{k}\;x^{n-k}\;y^k$ spiega il nome "coefficiente binomiale": nell'espansione del prodotto di $n$ fattori, il termine in $y^k$ si ottiene scegliendo la $y$ in $k$ dei $n$ fattori, e questo si può fare in $\binom{n}{k}$ modi. Lo si può dimostrare anche per induzione usando Stiefel. Ponendo $x=y=1$ si ottiene $\boldsymbol{\sum_{k=0}^{n}\binom{n}{k} = 2^n}$, che è anche il conteggio $\lvert\mathcal{P}(A)\rvert = \sum_k \lvert\mathcal{P}_k(A)\rvert$ con $\mathcal{P}_k =$ sottoinsiemi di cardinalità $k$. Es. 3.19: per $n$ dispari $\sum_{k\ \text{pari}}\binom{n}{k} = \sum_{k\ \text{dispari}}\binom{n}{k} = 2^{n-1}$; per $x=1,\ y=-1$ Newton dà 0 se $n\ge 1$, quindi $\sum$ pari $=$ $\sum$ dispari anche per $n$ pari.
 
 Nei problemi misti le scelte indipendenti si moltiplicano. Es. (Mori) scegliere 5 ballerini su 9 e 3 ballerine su 11: $\binom{9}{5}\binom{11}{3} = 126\cdot 165 = 20790$ (calcolo verificato; Mori, cap. 3, Esercizi es. 1, scrive $\binom{9}{5}=\binom{9}{4}=84$ e riporta $13860 = 84\cdot 165$, ma $\binom{9}{5}=\binom{9}{4}=126$ mentre 84 è $\binom{9}{3}$: errore nel testo di Mori) (fonte: Mori, cap. 3, Esercizi). Formazione calcio: $3\cdot 126\cdot 35\cdot 6 = 79.380$.
 

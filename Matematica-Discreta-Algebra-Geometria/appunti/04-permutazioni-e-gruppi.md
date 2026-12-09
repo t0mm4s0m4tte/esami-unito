@@ -48,7 +48,7 @@ Il modo più efficiente di capire una permutazione è scomporla in cicli. Un **c
 
 ## 3. Scambi (trasposizioni) e segno [ASSUNZIONE: da verificare]
 
-Il mattone più piccolo è la **trasposizione** $(a\ b)$, che scambia due elementi. Ogni permutazione è prodotto di trasposizioni: un $k$-ciclo si scrive $(a_1\ a_2)(a_2\ a_3)\cdots(a_{k-1}\ a_k)$ con convenzione fissata, quindi con **$k-1$ trasposizioni**. Il numero di trasposizioni non è unico, ma la sua parità sì: il **segno** $\text{sgn}(\sigma) = (-1)^m$, dove $m$ è il numero di trasposizioni in una qualsiasi decomposizione, non dipende dalla decomposizione scelta. Le permutazioni pari hanno segno $+1$, le dispari $-1$. Un $k$-ciclo ha segno $(-1)^{k-1}$; inoltre $\text{sgn}(\sigma\tau) = \text{sgn}(\sigma)\,\text{sgn}(\tau)$, e le permutazioni pari formano il sottogruppo alterno $A_n$ di ordine $n!/2$.
+Il mattone più piccolo è la **trasposizione** $(a\ b)$, che scambia due elementi. Ogni permutazione è prodotto di trasposizioni: un $k$-ciclo si scrive $(a_1\ a_2)(a_2\ a_3)\cdots(a_{k-1}\ a_k)$ con convenzione fissata, quindi con **$k-1$ trasposizioni**. Il numero di trasposizioni non è unico, ma la sua parità sì: il **segno** $\text{sgn}(\sigma) = (-1)^m$, dove $m$ è il numero di trasposizioni in una qualsiasi decomposizione, non dipende dalla decomposizione scelta. Le permutazioni pari hanno segno $+1$, le dispari $-1$. Un $k$-ciclo ha segno $(-1)^{k-1}$; inoltre $\text{sgn}(\sigma\tau) = \text{sgn}(\sigma)\;\text{sgn}(\tau)$, e le permutazioni pari formano il sottogruppo alterno $A_n$ di ordine $n!/2$.
 
 Il segno è il ponte con l'Algebra Lineare, perché compare nella definizione del determinante:
 

@@ -29,7 +29,7 @@ Per la ricerca lineare ricorsiva si distinguono tre casi: intervallo vuoto (si r
 
 Il Bubble-Sort (Cormen 2-2) si dimostra con due invarianti. Per il ciclo interno ($j$ da $n$ verso $i+1$) l'invariante è $A[j] = \min A[j..n]$: se $A[j]\lt A[j-1]$ lo scambio porta il minore in $A[j-1]$, altrimenti $A[j-1]$ era già il minimo. Per il ciclo esterno l'invariante è "$A[1..i-1]$ è ordinato e tutti gli elementi di $A[i..n]$ sono maggiori o uguali a quelli di $A[1..i-1]$": a ciclo interno finito ($j=i$), $A[i]$ è il minimo di $A[i..n]$ e quindi estende la parte ordinata. All'uscita ($i=n$) $A[1..n-1]$ è ordinato e $A[n]$ li maggiora tutti.
 
-La regola di Horner calcola $P(x)$ con l'invariante $y = \sum_{k=0}^{n-(i+1)} a_{k+i+1}\, x^k$. A $i=n$ la somma è vuota ($y=0$), a ogni giro $y \leftarrow a_i + x\cdot y$ mantiene l'invariante (perché $x\cdot x^{n-(i+1)} = x^{n-i}$), e a $i=-1$ si ottiene $\sum a_k x^k$. Horner fa $n$ moltiplicazioni ed è ottimo, perché ne serve almeno una per ciascun coefficiente da $a_1$ ad $a_n$. L'algoritmo ingenuo che ricalcola ogni potenza ne fa $n(n+1)/2$ ($\Theta(n^2)$); la via di mezzo che accumula la potenza in $z$ ($z \leftarrow z\cdot x$) ne fa $2n$.
+La regola di Horner calcola $P(x)$ con l'invariante $y = \sum_{k=0}^{n-(i+1)} a_{k+i+1}\; x^k$. A $i=n$ la somma è vuota ($y=0$), a ogni giro $y \leftarrow a_i + x\cdot y$ mantiene l'invariante (perché $x\cdot x^{n-(i+1)} = x^{n-i}$), e a $i=-1$ si ottiene $\sum a_k x^k$. Horner fa $n$ moltiplicazioni ed è ottimo, perché ne serve almeno una per ciascun coefficiente da $a_1$ ad $a_n$. L'algoritmo ingenuo che ricalcola ogni potenza ne fa $n(n+1)/2$ ($\Theta(n^2)$); la via di mezzo che accumula la potenza in $z$ ($z \leftarrow z\cdot x$) ne fa $2n$.
 
 ## 2. Crescita asintotica
 

@@ -51,12 +51,12 @@ $\Rightarrow z=3$; poi $2y-21=-17 \Rightarrow y=2$; $x+2+6=9 \Rightarrow x=1$. *
 
 Una volta ridotta la matrice con Gauss-Jordan, leggere le soluzioni è immediato. Se la colonna dei termini noti contiene un pivot, una delle righe dice $0=1$ e il sistema è impossibile: $\boldsymbol{S=\emptyset}$. Altrimenti le variabili corrispondenti alle colonne **senza pivot** sono *libere*, cioè possono assumere qualunque valore: le si chiama $t_1, t_2,\dots$ e le variabili pivot si ricavano in funzione dei parametri. Il risultato è la forma parametrica $S = x_0 + \lbrace\text{combinazioni di } t_1v_1+\dots\rbrace$, cioè una soluzione particolare più un'arbitraria combinazione di direzioni.
 
-**Esempio** (quiz 2023): $x+2y+z=-1$, $2x+y+z=1$, $5x+4y+3z=1$. Gauss-Jordan $\Rightarrow \left(\begin{array}{ccc|c}1&0&\frac13&1\\0&1&\frac13&-1\\0&0&0&0\end{array}\right)$. Pivot in col. 1, 2; $z$ libera ($z=t$): $x=1-t/3$, $y=-1-t/3$. $\boldsymbol{S = (1,-1,0) + t\,(-\tfrac13,-\tfrac13,1)}$: $\infty^1$ soluzioni ($\text{rk}\,A = \text{rk}(A\mid b) = 2 < 3$).
-Stesso sistema con termini noti $(1,1,1)$: l'ultima riga diventa $0=1 \Rightarrow$ **nessuna soluzione** ($\text{rk}\,A=2$, $\text{rk}(A\mid b)=3$).
+**Esempio** (quiz 2023): $x+2y+z=-1$, $2x+y+z=1$, $5x+4y+3z=1$. Gauss-Jordan $\Rightarrow \left(\begin{array}{ccc|c}1&0&\frac13&1\\0&1&\frac13&-1\\0&0&0&0\end{array}\right)$. Pivot in col. 1, 2; $z$ libera ($z=t$): $x=1-t/3$, $y=-1-t/3$. $\boldsymbol{S = (1,-1,0) + t\;(-\tfrac13,-\tfrac13,1)}$: $\infty^1$ soluzioni ($\text{rk}\;A = \text{rk}(A\mid b) = 2 < 3$).
+Stesso sistema con termini noti $(1,1,1)$: l'ultima riga diventa $0=1 \Rightarrow$ **nessuna soluzione** ($\text{rk}\;A=2$, $\text{rk}(A\mid b)=3$).
 
 ## 4. Sistema omogeneo associato e struttura di S
 
-Accanto a $Ax=b$ conviene sempre considerare il sistema **omogeneo associato** $Ax=0$. L'insieme $\boldsymbol{S_0}$ **delle sue soluzioni è un sottospazio vettoriale di $K^n$** (Prop 12.2): contiene 0 ed è chiuso per somma e prodotto per scalare; in altre parole è il nucleo $\text{Ker}\,L_A$ dell'applicazione associata ad $A$ (file 09). Invece l'insieme $S$ delle soluzioni di $Ax=b$ non è un sottospazio, perché per $b\ne 0$ non contiene 0. Tuttavia, se $S\ne\emptyset$, ha una struttura molto precisa (Prop 12.3): $\boldsymbol{S = x_p + S_0}$, dove $x_p$ è una soluzione particolare qualsiasi. La dimostrazione è breve: se $x,x'\in S$ allora $x-x'\in S_0$; viceversa, se $x_0\in S_0$ allora $x+x_0\in S$.
+Accanto a $Ax=b$ conviene sempre considerare il sistema **omogeneo associato** $Ax=0$. L'insieme $\boldsymbol{S_0}$ **delle sue soluzioni è un sottospazio vettoriale di $K^n$** (Prop 12.2): contiene 0 ed è chiuso per somma e prodotto per scalare; in altre parole è il nucleo $\text{Ker}\;L_A$ dell'applicazione associata ad $A$ (file 09). Invece l'insieme $S$ delle soluzioni di $Ax=b$ non è un sottospazio, perché per $b\ne 0$ non contiene 0. Tuttavia, se $S\ne\emptyset$, ha una struttura molto precisa (Prop 12.3): $\boldsymbol{S = x_p + S_0}$, dove $x_p$ è una soluzione particolare qualsiasi. La dimostrazione è breve: se $x,x'\in S$ allora $x-x'\in S_0$; viceversa, se $x_0\in S_0$ allora $x+x_0\in S$.
 
 Si dice allora che $S$ è un **sottospazio affine**, cioè un insieme del tipo $x + W$ con $W$ sottospazio vettoriale (detto *giacitura*), e si pone $\dim S := \dim W$. Geometricamente è il sottospazio $S_0$ "traslato" via da 0 di un vettore $x_p$.
 
@@ -67,18 +67,18 @@ Si dice allora che $S$ è un **sottospazio affine**, cioè un insieme del tipo $
 Il teorema dice quando un sistema ha soluzioni e quante. **Teo 12.6**: $Ax=b$ ha soluzioni $\iff \boldsymbol{\text{rk}(A) = \text{rk}(A\mid b)}$, e in tal caso $S$ è sottospazio affine di dimensione $\boldsymbol{n - \text{rk}(A)}$ ($n =$ numero di incognite). Il perché è naturale: $Ax=b$ ha soluzione se e solo se $b\in\text{Span}(\text{colonne di } A)$, cioè $\text{Span}(A^1..A^n,b)=\text{Span}(A^1..A^n)$, cioè $\text{rk}(A\mid b)=\text{rk}(A)$; la dimensione è poi $\dim S=\dim S_0 = n - (\text{numero di pivot})$.
 
 Su un campo infinito ne segue il **Cor 12.7**: le soluzioni sono 0, 1 oppure infinite, secondo questo schema.
-- $\text{rk}(A\mid b) > \text{rk}\,A \Rightarrow$ nessuna soluzione;
-- $\text{rk}(A\mid b) = \text{rk}\,A = n \Rightarrow$ una sola soluzione;
-- $\text{rk}(A\mid b) = \text{rk}\,A < n \Rightarrow$ infinite ($\infty^{n-\text{rk}A}$).
+- $\text{rk}(A\mid b) > \text{rk}\;A \Rightarrow$ nessuna soluzione;
+- $\text{rk}(A\mid b) = \text{rk}\;A = n \Rightarrow$ una sola soluzione;
+- $\text{rk}(A\mid b) = \text{rk}\;A < n \Rightarrow$ infinite ($\infty^{n-\text{rk}A}$).
 
-Per le matrici quadrate (**Cor 12.8**), $Ax=b$ ha un'unica soluzione $\iff \text{rk}\,A=n \iff \det A\ne 0$, e allora $x=A^{-1}b$; per il sistema omogeneo $Ax=0$ ciò significa che c'è solo $x=0$ se $\det\ne 0$ e infinite soluzioni altrimenti. Nel gergo d'esame "$\infty^1$ soluzioni" vuol dire $\text{rk}\,A = \text{rk}(A\mid b) = n-1$ e "$\infty^2$ soluzioni" vuol dire $n-2$ (per $n=3$: $\text{rk}=1$). I quiz tipici sul rango sono, per un sistema $3\times 3$:
+Per le matrici quadrate (**Cor 12.8**), $Ax=b$ ha un'unica soluzione $\iff \text{rk}\;A=n \iff \det A\ne 0$, e allora $x=A^{-1}b$; per il sistema omogeneo $Ax=0$ ciò significa che c'è solo $x=0$ se $\det\ne 0$ e infinite soluzioni altrimenti. Nel gergo d'esame "$\infty^1$ soluzioni" vuol dire $\text{rk}\;A = \text{rk}(A\mid b) = n-1$ e "$\infty^2$ soluzioni" vuol dire $n-2$ (per $n=3$: $\text{rk}=1$). I quiz tipici sul rango sono, per un sistema $3\times 3$:
 - infinite soluzioni $\Rightarrow \text{rk}(A)=\text{rk}(A\mid b)<3$ (in particolare $\det A=0$, $\text{rk}(A\mid b)<3$);
-- senza soluzioni $\Rightarrow \text{rk}\,A < \text{rk}(A\mid b)$;
-- una sola soluzione $\Rightarrow \text{rk}\,A = 3$.
+- senza soluzioni $\Rightarrow \text{rk}\;A < \text{rk}(A\mid b)$;
+- una sola soluzione $\Rightarrow \text{rk}\;A = 3$.
 
 **Esempio con parametro** (12.9): $x+ky=4-k$, $kx+4y=4$, $k\in\mathbb{R}$. $R_2\to R_2-kR_1$: $\left(\begin{array}{cc|c}1&k&4-k\\0&4-k^2&4-4k+k^2\end{array}\right)$, con $4-4k+k^2 = (k-2)^2$.
-- $k=2$: seconda riga $0=0 \Rightarrow \text{rk}\,A=\text{rk}(A\mid b)=1 \Rightarrow \infty^1$ soluzioni (una retta).
-- $k=-2$: seconda riga $0\cdot y=16 \Rightarrow \text{rk}\,A=1 < \text{rk}(A\mid b)=2 \Rightarrow$ nessuna soluzione.
+- $k=2$: seconda riga $0=0 \Rightarrow \text{rk}\;A=\text{rk}(A\mid b)=1 \Rightarrow \infty^1$ soluzioni (una retta).
+- $k=-2$: seconda riga $0\cdot y=16 \Rightarrow \text{rk}\;A=1 < \text{rk}(A\mid b)=2 \Rightarrow$ nessuna soluzione.
 - $k\ne\pm 2$: $\text{rk}=2 \Rightarrow$ soluzione unica (punto).
 
 Per $k=1$: $3y=1 \Rightarrow y=1/3$, $x=3-y=8/3$.
@@ -105,7 +105,7 @@ Il numero di soluzioni dalla matrice completa (Rouché-Capelli) è una domanda f
 - Dire, dalle caratteristiche (rango, det), se un sistema ha 0, 1, $\infty$ soluzioni e di che tipo (quiz con affermazioni su $\text{rango}(A)$, $\text{rango}(A\mid B)$).
 - Stabilire indipendenza, generazione, base, coordinate usando i sistemi.
 - Dimostrare: Prop 11.4 (le mosse conservano $S$), Prop 12.2 ($S_0$ sottospazio), Prop 12.3 ($S=x_p+S_0$), Rouché-Capelli.
-- Collegare con le applicazioni lineari: $\text{Ker}\,L_A = S_0$ e il teorema della dimensione dà $\dim S_0 = n - \text{rk}\,A$ (file 09).
+- Collegare con le applicazioni lineari: $\text{Ker}\;L_A = S_0$ e il teorema della dimensione dà $\dim S_0 = n - \text{rk}\;A$ (file 09).
 
 ## Dubbi
 - Es. 12.10-12.11 hanno entrate/segni ambigui nell'estrazione: non risolti.

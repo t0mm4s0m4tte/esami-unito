@@ -280,7 +280,7 @@ D: Uniformità semplice?
 R: Ogni cella è ugualmente probabile: $\lvert h^{-1}(i)\rvert=\lvert h^{-1}(j)\rvert$ per ogni $i,j$. Esempio: $k \bmod 10$ su $\lbrace 00..99\rbrace$ è uniforme, (somma delle cifre) $\bmod 10$ no.
 
 D: Metodo di divisione e moltiplicazione: formule e scelta di m.
-R: Divisione $h(k)=k \bmod m$: evitare $m=2^p$ (usa solo i $p$ bit bassi), scegliere $m$ primo non vicino a potenza di 2. Moltiplicazione $h(k)=\lfloor m\,(kA \bmod 1)\rfloor$, $A=(\sqrt{5}-1)/2$ consigliato; qui $m$ non è critico.
+R: Divisione $h(k)=k \bmod m$: evitare $m=2^p$ (usa solo i $p$ bit bassi), scegliere $m$ primo non vicino a potenza di 2. Moltiplicazione $h(k)=\lfloor m\;(kA \bmod 1)\rfloor$, $A=(\sqrt{5}-1)/2$ consigliato; qui $m$ non è critico.
 
 D: Concatenamento: costi di Insert, Search, Delete e fattore di carico.
 R: $\alpha=n/m$ (lunghezza media delle liste). Insert in testa $O(1)$; Search scorre la lista; Delete $O(1)$ con liste doppie. Peggiore $\Theta(n)$; medio $\Theta(1+\alpha)$; con $m\propto n$, $\alpha=\Theta(1) \Rightarrow O(1)$ atteso.
