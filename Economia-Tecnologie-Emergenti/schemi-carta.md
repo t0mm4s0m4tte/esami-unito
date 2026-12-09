@@ -26,7 +26,7 @@
   - Gestione: apprendimento/adattamento > conoscenze statiche → organizzazioni fluide → confini aperti (coopetition, sharing, circular) → cultura innovazione > efficienza.
   - ⚡ 3 rischi chiave: discriminazione "artificiale" (bias algoritmici) | capitalismo del controllo/sorveglianza | sperequazione (concentrazione potere/risorse).
 - **AI Factory (Iansiti & Lakhani)** → scalable decision engine → digitalizza e industrializza il decision making.
-  - Circolo virtuoso: utenti ↔ dati ↔ design algoritmi ↔ previsioni (`[DA VERIFICARE sul PDF]` fig. 2.1 e 2.2).
+  - Circolo virtuoso: utenti ↔ dati ↔ design algoritmi ↔ previsioni; 4 componenti: **Data Pipeline**, **Algorithm Development**, **Experimentation Platform**, **Software Infrastructure** (fonte: https://www.hbs.edu/faculty/Pages/item.aspx?num=57154).
 - **5 attori dell'ecosistema IA (fig. 2.4)** → classificati per produzione (interna vs esterna) × consumo (interno vs vendita):
   - AI Giants → stack end-to-end (uso interno + esterno).
   - AI Creators → personalizzano IA venduta ai clienti usando base dei Giants.
@@ -43,7 +43,7 @@
 |---|---|---|
 | **McCarthy (anni '50)** | Scienza/ingegneria di macchine intelligenti | IA come insieme di strumenti (ML, NLP, reti neurali) |
 | **Iansiti & Lakhani** | AI Factory (scalable decision engine) | Decision making trattato come processo industriale continuo |
-| **Haefner et al.** | Matrice IA nell'innovazione (fig. 2.5 `[DA VERIFICARE sul PDF]`) | Incrocia compiti (generazione/sviluppo idee) × barriere (info/ricerca locale) |
+| **Haefner et al. (2021)** | Matrice 2×2 IA nell'innovazione (fonte: https://doi.org/10.1016/j.techfore.2020.120392) | 4 quadranti: generazione/sviluppo idee × vincoli info / routine di ricerca locale (ricerca distante e radicale) |
 | **Steenkamp (2019)** | Quadrupla elica + Triple Management Theory | Integra cittadini, agilità di upscaling e interoperabilità tra organizzazioni |
 | **Sadiku et al.** | Ciclo Intelligenza Aumentata (5 fasi) | Complementarità: pattern recognition (IA) + creatività (uomo) |
 
@@ -61,7 +61,7 @@
 - ⚠️ **Esame & Fonti:** corso 2026/27 `[DA VERIFICARE]` su Moodle (appunti basati su 2025/26; formula d'esame 70% scritto + 30% project work oppure 100% scritto).
 - ⚠️ **Non confondere IA con sostituzione umana:** il messaggio chiave è "intelligenze aumentate" (affiancamento, non imitazione/sostituzione).
 - ⚠️ **Dati numerici Italia** (60% grandi aziende vs 6% PMI, +41% computer vision): servono come ordine di grandezza (`[DA VERIFICARE]` se chiesti esatti).
-- ⚠️ **Elementi da controllare su PDF:** fig. Gartner 2021, fig. 2.1, 2.2, 2.5 e formula integrale finale del cap. 2 (`[DA VERIFICARE sul PDF]`).
+- ⚠️ **Elementi da controllare su PDF:** fig. Gartner 2021 e formula integrale finale del cap. 2 (`[DA VERIFICARE sul PDF]`).
 
 ### 6. 🔗 Collegamenti
 - **Prerequisiti:** Nessuno (capitolo introduttivo del corso).
@@ -101,7 +101,7 @@
 | **Cantillon (XVIII sec.) / Knight (1921)** | Rischio razionale / "Bearer of uncertainty" | Guadagno dell'imprenditore giustificato dall'incertezza |
 | **Schumpeter (1934) / Kirzner** | Creatività per innovare / "Creative alertness" | Imprenditore come innovatore o scopritore di opportunità |
 | **Casson / Drucker** | Gestione scarsità risorse / Previsione mercati | Allocazione efficiente e risposta rapida al cambiamento |
-| **Sarasvathy** | Rapporto predizione vs controllo (fig. 3.1 `[DA VERIFICARE sul PDF]`) | Con IA: exploitation + exploration intrecciate |
+| **Sarasvathy (2006)** | Predizione × Controllo: Planning/Causal, Adaptive, Visionary, Transformative/Effectual (fonte: https://doi.org/10.1002/smj.555) | Con IA: exploitation + exploration intrecciate |
 | **Neck et al. (2014)** | Idee *grounded*, *space out*, *blue sky* | IA e metaverso sono innovazioni radicali *blue sky* |
 | **Etzkowitz** | Modello a Tripla Elica | Università, imprese e governo si sovrappongono in sinergia |
 
@@ -125,7 +125,7 @@
 - ⚠️ **Ordine cronologico imprenditore:** Cantillon → Knight → Schumpeter → Kirzner → Casson → Drucker → Innovation Venture (Industria 4.0). Non scambiare Knight (incertezza) con Schumpeter (creatività/innovazione).
 - ⚠️ **Livelli BM AI:** ricordare quali pilastri aggiunge ogni livello (Facilitato = creazione; Mediato = + distribuzione; Portatore = + offerta; Pienamente AI = tutti e 3).
 - ⚠️ **Dati Osservatorio Polimi 2023:** 6/10 grandi imprese hanno progetti IA, 50% potenziale automazione, 93% ne ha sentito parlare, 73% timori (`[DA VERIFICARE]` se chiesti).
-- ⚠️ **Elementi mancanti/PDF:** `[DA VERIFICARE sul PDF]` fig. 3.1 (Sarasvathy) e fig. 4.2 (6 ambiti adozione IA). Mancano nelle slide i cap. 6, 9 e 10 del programma.
+- ⚠️ **Elementi mancanti/PDF:** `[DA VERIFICARE sul PDF]` fig. 4.2 (6 ambiti adozione IA). Mancano nelle slide i cap. 6, 9 e 10 del programma.
 
 ### 6. 🔗 Collegamenti
 - **Prerequisiti:** `[01]` (AI factory, quadrupla elica, governance IA).
@@ -161,13 +161,13 @@
 | **Turing (1950) / Gunkel** | Test di imitazione / Presunzione operativa standard | IA diventa agente comunicativo osservabile |
 | **Getchell et al. (2022)** | 5 ruoli IA in comunicazione | Da semplice strumento fino a compagno di team |
 | **Ansoff** | Matrice prodotto × mercato | Penetrazione, sviluppo prodotto, sviluppo mercato, diversificazione |
-| **Rogers** | 5 categorie di adottanti | Innovatori, primi adottanti (`[DA VERIFICARE sul PDF]` 2,5% / 13,5%), maggioranza anticip. (34%), ritard. (34%), ritardatari (16%) |
+| **Rogers** | 5 categorie di adottanti (fonte: https://en.wikipedia.org/wiki/Diffusion_of_innovations) | Innovatori (2,5%), primi adottanti (13,5%), maggioranza anticip. (34%), ritard. (34%), ritardatari (16%) |
 | **Kim & Mauborgne (Blue Ocean)** | Curva del valore + 4 azioni + 6 percorsi | Creare spazio non conteso guardando i non-clienti |
 | **Kolb (1974)** | Ciclo apprendimento esperienziale | Esperienza concreta → osservazione → concettualizzazione → sperimentazione |
 
 ### 3. ⚖️ Bivi Decisionali & Confronti (X vs Y)
 - **Red Ocean vs Blue Ocean:** mercato affollato, trade-off valore-costo, guardare concorrenti `≠` spazio non conteso, value innovation, guardare i non-clienti.
-- **Porter vs Resource-Based View (RBV):** competitività dell'industria (5 forze, attività) `≠` risorse/competenze distintive interne (`[DA VERIFICARE sul PDF]` Delta Model integrativo).
+- **Porter vs Resource-Based View (RBV):** competitività dell'industria (5 forze, attività) `≠` risorse/competenze distintive interne; integrati dal **Delta Model** (Hax & Wilde II: System Lock-in, Total Customer Solutions, Best Product; fonte: Moodle, `parte 1.pdf`, p. 19).
 - **CM Pianificato vs CM Emergente:**
   - **SE** ambiente stabile e prevedibile → **USA** approccio pianificato (Lewin, top-down).
   - **SE** ambiente turbolento e dinamico → **USA** approccio emergente (continuo, bottom-up).
@@ -199,7 +199,7 @@
 - **Industria 4.0 & 9 Pillar (BCG 2015):**
   - Base: **CPS** (calcolo + comunicazione + controllo real-time) → **CPPS** (più CPS su intero flusso) → **Smart Factory** (context-aware, customizzazione di massa).
   - 9 pillar: (1) Big Data (4 V: Volume, Velocità, Varietà + **Veridicità**) | (2) IoT/IIoT (M2M, integra IT e OT) | (3) Robotica/co-bot | (4) Simulazione/Digital Twin (**sincrono** con sensori real-time vs **asincrono** pre-configurazione) | (5) Manifattura additiva (3D printing, piccoli lotti) | (6) AR vs VR | (7) Cloud (**SaaS, PaaS, IaaS**) | (8) Cybersecurity (IT vs OT) | (9) Integrazione (**orizzontale**, **verticale**, **end-to-end**).
-- **Radar Gartner 2023 (26 tecnologie, 4 temi):** Smart World (5–8 anni) | Rivoluzione Produttività (edge AI, dati sintetici, self-supervised learning `[DA VERIFICARE]`) | Riservatezza & Trasparenza (HCAI 3–6 anni) | Abilitatori Critici (foundation model, neuromorphic computing).
+- **Radar Gartner 2023 (26 tecnologie, 4 temi):** Smart World (5–8 anni) | Rivoluzione Produttività (edge AI, dati sintetici, self-supervised learning — confermato da Moodle, `2_industria 4.0.pdf`, p. 45) | Riservatezza & Trasparenza (HCAI 3–6 anni) | Abilitatori Critici (foundation model, neuromorphic computing).
 - **Change Management (Cap. 2 dispensa)** → "always on", solo **25%** ha successo (Bucy et al. 2016); CM data-driven aumenta successo del +23–27%.
   - Essenza (Reiss 2012): complessità, onnipresenza, prominenza (dynamic capability).
   - Trigger esterni (PESTLE/istituzionale) → impresa "parzialmente aperto" (Beer 1991) → *hedgehog tactic* (isolamento) funziona solo nel breve.
@@ -233,7 +233,7 @@
 - **Torino City Lab / Smart Road (35 km)** = città come piattaforma di test per colmare il gap di adozione lineare vs esponenziale.
 
 ### 5. ⚠️ Trappole d'Esame & Errori da Evitare
-- ⚠️ **Discrepanze slide vs dispensa:** 6 tecnologie (+3 aggiunte) nelle slide vs 9 pillar nella dispensa (`[INT]` sono gli stessi 9 elementi); radar Gartner in 5 aree (slide) vs 4 temi (dispensa); date di Lewin (1946/47/52) e Lievegoed (1972/74) (`[DA VERIFICARE]`).
+- ⚠️ **Discrepanze slide vs dispensa:** 6 tecnologie (+3 aggiunte) nelle slide vs 9 pillar nella dispensa (`[INT]` sono gli stessi 9 elementi); radar Gartner in 5 aree (slide) vs 4 temi (dispensa); Lievegoed = **1974** (bibliografia dispensa p. 31, 1972 è refuso alle pp. 10–11; fonte: Moodle, `Change Management dispensa.pdf`, pp. 13, 31).
 - ⚠️ **CM data-driven:** i dati indirizzano le scelte *ex ante* (misura dell'urgenza), NON servono a giustificare le azioni *ex post*.
 - ⚠️ **Critiche agli approcci pianificati:** inadatti a turbolenza, ignorano divergenze interne e cambiamenti radicali (By, Burnes, Schein).
 
