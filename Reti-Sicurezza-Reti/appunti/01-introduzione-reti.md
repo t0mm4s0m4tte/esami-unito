@@ -284,7 +284,7 @@ Per la teoria bisogna saper spiegare:
 
 ## Dubbi
 
-- `[DA VERIFICARE]` La slide su traceroute chiede perché i ritardi misurati dopo il tratto transoceanico sembrino *diminuire* in alcuni salti: la risposta non è nel testo estratto. `[INT]` Probabilmente le misure variano per il ritardo di accodamento, che cambia da un probe all'altro, da confermare con il docente.
+- La slide su traceroute (`unito_Chapter_1_v8.2.pdf`, p. 54) chiede perché i ritardi misurati dopo il tratto transoceanico sembrino *diminuire* in alcuni salti, senza riportare la risposta sulla slide: `[ASSUNZIONE: da verificare]` le misure variano per il ritardo di accodamento ($d_{queue}$) e/o per percorsi diversi tra probe indipendenti.
 - `[DA VERIFICARE]` Alcune slide (accesso DSL/cable, struttura di Internet, carovana, incapsulamento) hanno testo estratto in disordine; i valori numerici riportati sopra sono stati ricomposti dalle slide e vanno ricontrollati sul PDF.
 - La slide sul packet switching lascia aperta la domanda "come ottenere un comportamento circuit-like con il packet switching": è rinviata a capitoli successivi.
 

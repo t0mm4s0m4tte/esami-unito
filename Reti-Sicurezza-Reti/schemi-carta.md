@@ -90,7 +90,7 @@
 ### 5. ⚠️ Trappole d'Esame & Errori da Evitare
 - ⚠️ Confondere $d_{trans}$ e $d_{prop}$: raddoppiare $L$ raddoppia $d_{trans}$ ma NON cambia $d_{prop}$.
 - ⚠️ Dimenticare lo store-and-forward su $N$ link: con 1 pacchetto e $N$ link uguali, il ritardo di trasmissione è $N \cdot L/R$ `[INT]`.
-- ⚠️ Traceroute: `*` indica nessuna risposta; `[DA VERIFICARE]` ritardi decrescenti tra hop successivi dipendono dalla variazione di $d_{queue}$ tra probe diversi `[INT]`.
+- ⚠️ Traceroute: `*` indica nessuna risposta (fonte: Moodle, `unito_Chapter_1_v8.2.pdf`, p. 54); la slide chiede perché i ritardi sembrino decrescere tra hop successivi senza dare risposta: `[ASSUNZIONE: da verificare]` variazione di $d_{queue}$ e/o percorsi diversi tra probe indipendenti.
 - ⚠️ Scambiare i nomi delle PDU: messaggio (App) ≠ segmento (Trasp) ≠ datagramma (Rete) ≠ frame (Link).
 
 ### 6. 🔗 Collegamenti
@@ -150,7 +150,7 @@
 - ⚠️ TLS NON è a livello trasporto nello stack OS: è implementato a **livello applicazione** sopra TCP.
 - ⚠️ Header email (`From:`, `To:` di RFC 2822) ≠ comandi SMTP (`MAIL FROM`, `RCPT TO` di RFC 5321).
 - ⚠️ HTTP/2 risolve HOL blocking applicativo con frame interleaved, ma **una perdita TCP blocca comunque tutti gli stream** → serve HTTP/3 su UDP.
-- ⚠️ `[DA VERIFICARE]` Nelle slide: refuso su PUT (cita corpo POST), stato Chrome 2023 sui cookie 3ª parte, RFC HTTP (7230/7231/9110).
+- ⚠️ Note slide HTTP: confermato refuso su PUT ("corpo richiesta POST" in `unito_Chapter_2_v8.2-V2.pdf`, p. 28); Chrome ha abbandonato la disattivazione totale dei cookie 3ª parte lasciando la scelta utente (fonte: https://privacysandbox.google.com/); lo standard HTTP attuale è **RFC 9110** (obsoleta 7231 e parte di 7230, fonte: https://datatracker.ietf.org/doc/html/rfc9110).
 
 ### 6. 🔗 Collegamenti
 - **Prerequisiti:** [01] Introduzione alle reti.
@@ -253,7 +253,7 @@
 - ⚠️ In $D_{P2P}$ dimenticare il termine $F/u_s$: anche nel P2P il server deve caricare **almeno 1 copia** intera del file.
 - ⚠️ In DASH è il **client** (non il server) a decidere qualità, timing e nodo CDN leggendo il manifest.
 - ⚠️ La redirezione CDN avviene a livello **DNS tramite record CNAME**, prima ancora della richiesta HTTP del video.
-- ⚠️ `[DA VERIFICARE]` Grafico 2-86 di confronto C/S vs P2P da verificare sul PDF delle slide.
+- ⚠️ Grafico 2-86 C/S vs P2P verificato (`unito_Chapter_2_v8.2-V2.pdf`, p. 86): con $F/u=1$ h e $u_s=10u$, C/S cresce linearmente (~3,2 h a $N=32$), P2P resta sotto **1 h** (~0,76 h a $N=32$, asintoto a 1 h).
 
 ### 6. 🔗 Collegamenti
 - **Prerequisiti:** [02] Livello di applicazione (DNS, CNAME, HTTP).
@@ -360,7 +360,7 @@
 - ⚠️ Mai usare **RSA "a mano" (textbook RSA)**: è deterministico, vulnerabile a messaggi piccoli (radice $e$-esima) e senza integrità → serve padding (**OAEP**).
 - ⚠️ Mai usare **AES in modalità ECB** su più blocchi: rivela pattern del testo in chiaro.
 - ⚠️ Un hash semplice `H(M)` garantisce solo integrità accidentale, NON autenticazione (chiunque può modificare $M$ e ricalcolare $H(M)$).
-- ⚠️ `[DA VERIFICARE]` Figure di tempi brute-force e esempio numerico RSA da controllare sul PDF delle slide.
+- ⚠️ Esempio numerico RSA verificato (`02_crypto_basics-handout.pdf`, p. 35): $p=5, q=11, n=55, e=3, d=27$, $m=7 \to c=13 \to m=7$ (calcolo di $d$ rimandato al corso di Cybersecurity). `[DA VERIFICARE]` Tabella tempi brute-force sulle vecchie slide.
 
 ### 6. 🔗 Collegamenti
 - **Prerequisiti:** [03] Principi di sicurezza informatica.
@@ -415,7 +415,7 @@
 ### 5. ⚠️ Trappole d'Esame & Errori da Evitare
 - ⚠️ Il **salt** non è un segreto: serve a rendere inutili le **rainbow table** e a far sì che password uguali abbiano hash diversi.
 - ⚠️ Mai salvare template biometrici sul server remoto: con **FIDO2/WebAuthn** la biometria resta sul dispositivo locale.
-- ⚠️ `[DA VERIFICARE]` Differenza esatta tra AAL2 e AAL3 nelle slide e curve ROC della biometria (immagini non lette dal PDF).
+- ⚠️ AAL2 vs AAL3 verificati (`03_authentication-handout.pdf`, p. 42, NIST SP 800-63B-4): AAL2 = 2 fattori (uno replay-resistant, es. synced passkey con chiave esportabile); AAL3 = chiave in hardware non esportabile e phishing-resistant (security key, smart card+PIN). Curve biometria verificate (p. 36-37: impostori vs genuini con soglia $t$, FMR/FNMR).
 
 ### 6. 🔗 Collegamenti
 - **Prerequisiti:** [03] Principi di sicurezza, [06] Fondamenti crittografici (hash, HMAC, chiave pubblica).
@@ -443,7 +443,7 @@
   2. Pagina HTML base: sempre $2\,RTT_0$ (1 TCP + 1 GET/resp).
   3. Aggiungi gli $M$ oggetti (es. $M = 8$):
      - **Non persistente seriale:** $+ 2M \cdot RTT_0 \Rightarrow (2 + 2M)\,RTT_0 + T_{DNS}$ (per $M=8$: $18\,RTT_0 + T_{DNS}$).
-     - **Non persistente con $k$ connessioni parallele:** $+ 2\lceil M/k \rceil \,RTT_0$ (per $M=8, k=5$: 2 round $\Rightarrow 6\,RTT_0 + T_{DNS}$) `[DA VERIFICARE numero round sul PDF]`.
+     - **Non persistente con $k$ connessioni parallele:** $+ 2\lceil M/k \rceil \,RTT_0$ (per $M=8, k=5$: 2 round $\Rightarrow 6\,RTT_0 + T_{DNS}$; fonte: Moodle, `SoluzioniProblemCapitolo2.pdf`, p. 4).
      - **Persistente senza pipelining:** $+ M \cdot RTT_0 \Rightarrow (2 + M)\,RTT_0 + T_{DNS}$ (per $M=8$: $10\,RTT_0 + T_{DNS}$).
      - **Persistente con pipelining:** $+ 1\,RTT_0 \Rightarrow 3\,RTT_0 + T_{DNS}$.
 - **Verifica & Trappola:** ⚠️ Conta bene se la pagina base è inclusa in $M$ o è "1 pagina + $M$ oggetti".
@@ -465,7 +465,7 @@
   2. Calcola i termini base: $F/u_s$ e $F/d_{min}$ (es. $F=15$ Gbit, $u_s=30$ Mbps, $d_{min}=2$ Mbps $\Rightarrow 500$ s e $7500$ s).
   3. **C/S:** $D_{cs} = \max(N F/u_s,\ F/d_{min})$.
   4. **P2P:** $D_{P2P} = \max(F/u_s,\ F/d_{min},\ N F/(u_s + N u))$.
-- **Verifica & Trappola:** ⚠️ Controlla sempre quale termine è il massimo (collo di bottiglia). `[DA VERIFICARE]` Seconda tabella PDF (100 KB) incoerente nel testo estratto.
+- **Verifica & Trappola:** ⚠️ Controlla sempre quale termine è il massimo (collo di bottiglia). Confermato che il PDF originale (`SoluzioniProblemCapitolo2.pdf`, p. 7) contiene refusi interni nella seconda parte (mescola 100 KB con $15\cdot 1024$ Mbit).
 
 ### 5. ⚠️ Trappole Comuni Cap. 2
 - ⚠️ Dimenticare di moltiplicare per $(1-h)$ anche $d_{Internet}$ nel ritardo medio con cache.
@@ -559,7 +559,7 @@
 ### 2. 📐 Formule, Complessità & Parametri Chiave
 | Concetto | Formula / Valore | Note |
 |---|---|---|
-| Dimensionamento buffer ⚡ | $B = RTT \cdot C$ (RFC 3439) \| $B = \frac{RTT \cdot C}{\sqrt{N}}$ `[INT]` | Con $N$ flussi `[DA VERIFICARE]` |
+| Dimensionamento buffer ⚡ | $B = RTT \cdot C$ (RFC 3439) \| $B = \frac{RTT \cdot C}{\sqrt{N}}$ | Con $N$ flussi (fonte: Moodle, `unito_Chapter_4_v8.2.pdf`, p. 33) |
 | Frammentazione IPv4 ⚡ | Payload max $= \lfloor(\text{MTU}-20)/8\rfloor \cdot 8$ | Offset in unità di **8 byte**; `MF=1` tranne ultimo (`MF=0`) |
 | Indirizzi privati NAT ⚡ | `10.0.0.0/8` \| `172.16.0.0/12` \| `192.168.0.0/16` | Non instradabili su Internet |
 | IPv4 vs IPv6 header | IPv4: 20 B (var), 32 bit IP \| IPv6: 40 B (fisso), 128 bit IP | IPv6 senza checksum e framm. |
@@ -582,7 +582,7 @@
 ### 5. ⚠️ Trappole d'Esame & Errori da Evitare
 - ⚠️ Nella frammentazione IP l'offset è in **multipli di 8 byte** e i dati di ogni frammento (tranne l'ultimo) devono essere multipli di 8 byte; il riassemblaggio avviene **solo a destinazione**.
 - ⚠️ Nel **longest prefix matching**, se due prefissi (`/20` e `/23`) fanno match, vince sempre quello con più bit (`/23`).
-- ⚠️ `[DA VERIFICARE]` Tabella modelli di servizio (CBR/ABR/Intserv/Diffserv), formula buffer $RTT\cdot C/\sqrt{N}$ e ordine righe flow table SDN sulle slide.
+- ⚠️ `[DA VERIFICARE]` Tabella modelli di servizio (CBR/ABR/Intserv/Diffserv) e ordine righe flow table SDN sulle slide (formula buffer $RTT\cdot C/\sqrt{N}$ confermata in `unito_Chapter_4_v8.2.pdf`, p. 33).
 
 ### 6. 🔗 Collegamenti
 - **Prerequisiti:** [09] Livello di trasporto.
@@ -733,7 +733,7 @@
 - ⚠️ **Prima corrispondenza UNIX:** su un file `----r-----`, il proprietario NON può leggerlo anche se è nel gruppo!
 - ⚠️ **Cancellare un file** in Linux dipende dal permesso `w` sulla **directory**, non sul file (salvo **sticky bit `t`**).
 - ⚠️ `chmod 600` su un file con ACL azzera `mask::---`, tagliando fuori tutti i named user/group.
-- ⚠️ `[DA VERIFICARE]` Celle esatte della matrice degli accessi e diritti dei ruoli RBAC sulle figure del PDF.
+- ⚠️ Matrice degli accessi (`04_access_control-handout.pdf`, p. 4) e ruoli RBAC (p. 24: `accountant` `write budget` in conflitto con `auditor` `read budget, read reports`; `analyst` `read/write reports`) verificati sul PDF.
 
 ### 6. 🔗 Collegamenti
 - **Prerequisiti:** [03] Principi di sicurezza, [07] Autenticazione utenti.

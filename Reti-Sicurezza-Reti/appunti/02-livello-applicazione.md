@@ -350,9 +350,9 @@ Per la teoria bisogna saper spiegare:
 
 ## Dubbi
 
-- `[DA VERIFICARE]` La slide sui cookie di terze parti dice che saranno disattivati in Chrome "nel 2023": il testo è datato, chiedere o controllare lo stato attuale.
-- `[DA VERIFICARE]` Nella slide sul metodo PUT il testo dice che il contenuto sostituisce il file "nel corpo della richiesta POST": sembra un refuso per PUT.
-- `[DA VERIFICARE]` Le slide citano per HTTP sia l'RFC 7231 (in confronto a RFC 5321/2822) sia le RFC 7230 e 9110: verificare quale usare come riferimento.
+- La slide sui cookie di terze parti dice che saranno disattivati in Chrome "nel 2023": il testo è datato; Google ha poi abbandonato la disattivazione totale dei cookie di terze parti in Chrome, passando a un modello basato sulla scelta dell'utente nelle impostazioni (restano bloccati di default solo in modalità Incognito) (fonte: https://privacysandbox.google.com/).
+- Nella slide sul metodo PUT il testo dice che il contenuto sostituisce il file "nel corpo della richiesta POST": confermato che si tratta di un refuso delle slide originali Kurose-Ross per PUT (fonte: Moodle, `unito_Chapter_2_v8.2-V2.pdf`, p. 28).
+- Le slide citano per HTTP sia l'RFC 7231 (in confronto a RFC 5321/2822) sia le RFC 7230 e 9110: lo standard attuale di riferimento per la semantica HTTP è **RFC 9110** (giugno 2022), che obsoleta RFC 7231 e parte di RFC 7230 (la sintassi HTTP/1.1 è ora in RFC 9112) (fonte: https://datatracker.ietf.org/doc/html/rfc9110).
 - Le slide chiedono "perché esiste UDP?" e "cosa sono le analogie umane di risorse riservate o a richiesta?" senza rispondere: la prima ha risposta nei capitoli sul trasporto.
 - Il PDF caricato su Drive finisce alla slide di apertura di P2P (file distribution client-server): chiedere se è stato caricato in parte o se le slide su P2P, video e CDN, socket arriveranno separatamente.
 

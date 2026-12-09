@@ -17,7 +17,7 @@ La domanda di partenza è quanto tempo serve per distribuire un file di dimensio
 
 Nel modello **client-server** il server deve inviare $N$ copie del file in sequenza, quindi spende $N F/u_s$, e il client più lento ha bisogno di almeno $F/d_{min}$ per scaricare. Il tempo minimo di distribuzione è quindi $D_{cs} \ge \max\{ N F/u_s ,\ F/d_{min} \}$, e cresce linearmente con $N$ perché il server è il collo di bottiglia.
 
-Nel modello **P2P** il server deve caricare almeno una copia ($F/u_s$), il client più lento ha ancora il vincolo $F/d_{min}$, e in aggregato i peer devono scaricare $N F$ bit, con una capacità massima di upload dell'intero sistema pari a $u_s + \sum u_i$. Quindi $D_{P2P} \ge \max\{ F/u_s ,\ F/d_{min} ,\ N F/(u_s + \sum u_i) \}$. Anche qui il tempo cresce con $N$, ma più lentamente, perché ogni peer che arriva porta anche capacità di servizio: è questa la scalabilità intrinseca del P2P. Nell'esempio delle slide (upload dei client $u$, $F/u = 1$ ora, $u_s = 10u$, $d_{min} \ge u_s$) il tempo client-server cresce linearmente con N, mentre quello P2P resta sotto 1,5 ore anche per $N$ grandi (grafico a pagina 2-86; è una figura e non è riportata qui [DA VERIFICARE sul PDF]).
+Nel modello **P2P** il server deve caricare almeno una copia ($F/u_s$), il client più lento ha ancora il vincolo $F/d_{min}$, e in aggregato i peer devono scaricare $N F$ bit, con una capacità massima di upload dell'intero sistema pari a $u_s + \sum u_i$. Quindi $D_{P2P} \ge \max\{ F/u_s ,\ F/d_{min} ,\ N F/(u_s + \sum u_i) \}$. Anche qui il tempo cresce con $N$, ma più lentamente, perché ogni peer che arriva porta anche capacità di servizio: è questa la scalabilità intrinseca del P2P. Nell'esempio delle slide (upload dei client $u$, $F/u = 1$ ora, $u_s = 10u$, $d_{min} \ge u_s$) il tempo client-server cresce linearmente con $N$ (fino a ~3,2 ore per $N=32$), mentre quello P2P resta sotto **1 ora** (~0,76 ore per $N=32$, tendendo asintoticamente a $F/u = 1$ ora) anche per $N$ grandi (fonte: Moodle, `unito_Chapter_2_v8.2-V2.pdf`, p. 86).
 
 Esempio con numeri: [08-esercizi-cap2.md](08-esercizi-cap2.md) applica queste formule con $F = 15$ Gbit, $u_s = 30$ Mbps e $d_{min} = 2$ Mbps. I calcoli intermedi sono $F/u_s = 500$ s e $F/d_{min} = 7500$ s.
 
@@ -49,4 +49,4 @@ Teoria collegata: il DNS e il CNAME sono in [02-livello-applicazione.md](02-live
 ## Dubbi
 
 - Le slide non spiegano come si decida la scelta del nodo CDN (geografica, per RTT, per carico): è solo posta come problema.
-- Il grafico di confronto client-server/P2P (2-86) è una figura e non è stato letto [DA VERIFICARE sul PDF].
+- Grafico di confronto client-server/P2P (2-86) verificato: C/S cresce linearmente fino a ~3,2 ore ($N=32$), P2P resta sotto 1 ora (~0,76 ore per $N=32$, asintoto a $F/u = 1$ ora) (fonte: Moodle, `unito_Chapter_2_v8.2-V2.pdf`, p. 86).
