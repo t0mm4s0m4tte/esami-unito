@@ -1,6 +1,6 @@
 # 12 - Esercizi svolti dell'eserciziario (tipologie d'esame)
 
-Fonte: eserciziario ufficiale "Esercizi_ASD.pdf" (con soluzioni, 41 pagine) dal Moodle del corso, edizione 2026/27, identico a quello 2025/26. Non sono tracce d'esame datate: sono gli esercizi del docente, che nelle prove scritte tornano spesso quasi uguali. Le soluzioni sono riscritte in prosa e riassunte; per il testo completo di ogni dimostrazione fa fede il PDF. Il PDF è stato letto per intero, ma il testo estratto ha perso alcuni simboli matematici e tutte le figure (alberi, grafi, albero delle decisioni a 4 elementi): dove un risultato dipende da una figura o da un simbolo perso è segnato [DA VERIFICARE sul PDF]. I valori numerici di Dijkstra e della BFS sono stati ricalcolati a mano per controllo.
+Fonte: eserciziario ufficiale "Esercizi_ASD.pdf" (con soluzioni, 42 pagine PDF) dal Moodle del corso, edizione 2026/27, identico a quello 2025/26. Non sono tracce d'esame datate: sono gli esercizi del docente, che nelle prove scritte tornano spesso quasi uguali. Le soluzioni sono riscritte in prosa e riassunte; per il testo completo di ogni dimostrazione fa fede il PDF. I punti che dipendevano da simboli matematici o figure (implicazione su $f_1, f_2, g_1, g_2$, tabella di Insertion Sort, albero di decisione a 4 elementi) sono stati verificati visivamente direttamente sulle pagine del PDF. I valori numerici di Dijkstra e della BFS sono stati ricalcolati a mano per controllo.
 
 ## Mappa
 
@@ -37,7 +37,7 @@ Teoria: [02 Notazioni e regole](02-complessita-asintotica-ricorsione.md#notazion
 
 Gli esercizi chiedono di dimostrare appartenenze e di trovare controesempi. Per $3n-2 \in O(n)$ basta $c=3$ ($3n-2 \lt  3n$). Per $\log n \in o(n)$ si usa de l'Hôpital: il limite di $\log n / n$ è 0. Una coppia con $f \in \Theta(g)$ e $f \lt  g$ per ogni $n$ è $f(n)=n$, $g(n)=2n$, perché $\Theta$ ammette costanti moltiplicative.
 
-C'è un esercizio in cui si deve mostrare falsa un'implicazione sulle $O$: la soluzione prende $f_1=g_1=g_2=n$ e $f_2=n^2$, ma il testo estratto ha perso i simboli che distinguono le ipotesi, quindi l'enunciato esatto non è ricostruibile [DA VERIFICARE sul PDF]. Per $2^{n+1}$, $2^{2n}$, $4^n$ rispetto a $O(2^n)$: $2^{n+1}=2\cdot 2^n$ è in $O(2^n)$ con $c=2$, mentre $2^{2n}=2^n\cdot 2^n$ e $4^n$ non lo sono, perché nessuna costante $c$ limita $2^n$. Per confrontare $O(n \log n)$ con $2^{O(\log n)}$ (le funzioni limitate da $n^c$): $n^2$ sta nel secondo e non nel primo, e $n \log n = o(n^2)$, quindi $O(n \log n) \subset 2^{O(\log n)}$ con inclusione stretta. Che $\sum i^h$ sia $O(n^{h+1})$ si dimostra per induzione su $h$ maggiorando $\sum i^h \le n\cdot\sum i^{h-1}$. Infine, se $\lim f/g = \lambda \gt  0$ allora $f \in \Theta(g)$: si prende $\varepsilon=\lambda/4$ e si ottengono sia la maggiorazione con $(\lambda+2\varepsilon)g$ sia la minorazione con $(\lambda-2\varepsilon)g$.
+C'è un esercizio in cui si deve mostrare falsa l'implicazione $f_1(n) \in O(g_1(n)) \lor f_2(n) \in O(g_2(n)) \implies f_1(n) + f_2(n) \in O(g_1(n) + g_2(n))$ (con $\land$ è vera, ma con $\lor$ è falsa; fonte: Moodle, `Esercizi_ASD.pdf`, p. 10 / p. 9 doc): la soluzione prende il controesempio $f_1=g_1=g_2=n$ e $f_2=n^2$. Per $2^{n+1}$, $2^{2n}$, $4^n$ rispetto a $O(2^n)$: $2^{n+1}=2\cdot 2^n$ è in $O(2^n)$ con $c=2$, mentre $2^{2n}=2^n\cdot 2^n$ e $4^n$ non lo sono, perché nessuna costante $c$ limita $2^n$. Per confrontare $O(n \log n)$ con $2^{O(\log n)}$ (le funzioni limitate da $n^c$): $n^2$ sta nel secondo e non nel primo, e $n \log n = o(n^2)$, quindi $O(n \log n) \subset 2^{O(\log n)}$ con inclusione stretta. Che $\sum i^h$ sia $O(n^{h+1})$ si dimostra per induzione su $h$ maggiorando $\sum i^h \le n\cdot\sum i^{h-1}$. Infine, se $\lim f/g = \lambda \gt  0$ allora $f \in \Theta(g)$: si prende $\varepsilon=\lambda/4$ e si ottengono sia la maggiorazione con $(\lambda+2\varepsilon)g$ sia la minorazione con $(\lambda-2\varepsilon)g$.
 
 ## 3. Ordinamento quadratico
 
@@ -48,7 +48,7 @@ L'esercizio chiede casi migliore e peggiore di Insertion-Sort e Select-Sort e le
 | | Insertion | Select |
 |---|---|---|
 | $C$ min | $n-1$ | $n(n-1)/2$ |
-| $C$ max | $n(n+1)/2 - 1$ (la tabella finale del PDF riporta $n(n+1)/2$; dalla somma $\sum (j+1)$ per $j=1..n-1$ si ottiene $-1$) [DA VERIFICARE] | $n(n-1)/2$ |
+| $C$ max | $n(n+1)/2 - 1$ (verificato sul PDF: la derivazione riporta $n(n+1)/2$ per un refuso algebrico valutando $\sum_{j=1}^{n-1} 1 = n$ invece di $n-1$; fonte: Moodle, `Esercizi_ASD.pdf`, p. 13 / p. 12 doc) | $n(n-1)/2$ |
 | $S$ min | $2(n-1)$ | $3(n-1)$ |
 | $S$ max | $(n-1)(n+4)/2$ | $3(n-1)$ |
 
@@ -119,7 +119,7 @@ Teoria: [08 Heap](08-code-di-priorita-heap.md#operazioni), [03 Confini](03-confi
 
 Uno **heap minimo** è un albero binario semi-completo a sinistra in cui la chiave di ogni padre è $\le$ quelle dei figli; in forma di array i figli di $H[i]$ sono $H[2i]$ e $H[2i+1]$. Estrazione del minimo da (1, 2, 3, 10, 8, 9, 7, 14, 15, 16, 13): si prende la radice 1 e si mette al suo posto l'ultimo elemento (13), ottenendo (13, 2, 3, 10, 8, 9, 7, 14, 15, 16). Poi 13 si scambia col figlio minore, 2: (2, 13, 3, 10, 8, …); poi col figlio minore di 13 in posizione 2, cioè 8: (2, 8, 3, 10, 13, 9, 7, 14, 15, 16). Qui si ferma, perché l'unico figlio di 13 (il 16) è maggiore.
 
-Dimostrazione importante: costruire un BST con confronti richiede $\Omega(n \log n)$. Per assurdo, se esistesse `BuildTree` in $o(n \log n)$, basterebbe costruire il BST e visitarlo in ordine ($O(n)$) copiando le chiavi in un array per ottenere un ordinamento per confronti in $o(n \log n)$, il che contraddice il lower bound. L'ultimo esercizio chiede di disegnare l'albero di decisione per 4 elementi assumendo $a\gt b$ (metà albero): è una figura e non è stata riportata [DA VERIFICARE sul PDF].
+Dimostrazione importante: costruire un BST con confronti richiede $\Omega(n \log n)$. Per assurdo, se esistesse `BuildTree` in $o(n \log n)$, basterebbe costruire il BST e visitarlo in ordine ($O(n)$) copiando le chiavi in un array per ottenere un ordinamento per confronti in $o(n \log n)$, il che contraddice il lower bound. L'ultimo esercizio chiede di disegnare l'albero di decisione per 4 elementi $a,b,c,d$ assumendo $a\gt b$ (metà albero, 12 foglie; fonte: Moodle, `Esercizi_ASD.pdf`, p. 38 / p. 37 doc): si parte dalla radice `a:b` $\xrightarrow{a>b}$ `b:c` e si estende l'albero a 3 elementi (rami `b<c` $\to$ `a:c` e `c<b` $\to$ `c:d`) inserendo $d$ tramite confronti successivi (`b:d`, `a:d`, `c:d`), ottenendo 12 foglie e altezza 6 (l'albero non è unico, dipende dall'ordine dei confronti).
 
 ## 10. Grafi
 

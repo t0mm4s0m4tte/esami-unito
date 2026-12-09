@@ -115,7 +115,7 @@
 ### 5. ⚠️ Trappole d'Esame & Errori da Evitare
 - ⚠️ Stimare $O(n^2)$ su cicli `while` annidati tipo `PARTITION` invece di contare i movimenti totali degli indici.
 - ⚠️ Applicare il Master Theorem `[INT]` senza verificare la condizione di regolarità nel Caso 3 o su $T(n-1)$.
-- ⚠️ `[DA VERIFICARE]` se Master Theorem, Karatsuba ($n^{1.585}$) e Strassen ($n^{2.807}$) sono richiesti esplicitamente all'esame.
+- ✅ **Teorema Master** (forma polinomiale $T(n)=aT(n/b)+cn^\beta$, $\alpha=\log_b a$, applicato a Ricerca binaria e Merge Sort) è **presente nelle slide ufficiali** (fonte: Moodle, `05_-_Relazioni_di_ricorrenza.pdf`, pp. 44–46); Karatsuba ($n^{1.585}$) e Strassen ($n^{2.807}$) non compaiono invece nelle slide del corso.
 
 ### 6. 🔗 Collegamenti
 - **Prerequisiti:** [01] Induzione e invarianti. | **Si collega a:** [03] Confini inferiori e DP, [04] Mergesort su liste, [12] §2 Asintotica, §4 Ricorrenze, §5 Analisi.
@@ -163,7 +163,7 @@
 - ⚠️ Dimenticare `return max(m, p)` alla fine di Fast-Jack (perde l'ultima sequenza se termina con dispari).
 - ⚠️ Credere che `slowExp` sia $O(\log n)$ solo perché dimezza $n$: fare 2 chiamate identiche lo riporta a $O(n)$.
 - ⚠️ Dire che Counting Sort contraddice $\Omega(n\log n)$: il lower bound vale *solo* per ordinamenti basati su confronti.
-- ⚠️ `[DA VERIFICARE]` stampa `PRINT-LCS` e ottimizzazione spazio LCS (non presenti nel doc).
+- ✅ Confermato: nelle slide ufficiali l'algoritmo si ferma a `LCS-Bottom-Up(X, Y)` (matrici $c$ e $b$, $\Theta(mn)$); né `PRINT-LCS` né l'ottimizzazione di spazio sono trattati (fonte: Moodle, `07_-_Programmazione_dinamica.pdf`, pp. 27–29).
 
 ### 6. 🔗 Collegamenti
 - **Prerequisiti:** [01] Invarianti, [02] Ricorrenze e Master Theorem. | **Si collega a:** [06] Lower bound costruzione BST, [12] §1 fastExp, §5 Jack, §9 Albero di decisione.
@@ -259,7 +259,7 @@
 - ⚠️ Scegliere $m=2^p$ nel metodo della divisione (usa solo i $p$ bit meno significativi della chiave).
 - ⚠️ Cancellare mettendo `nil` nell'indirizzamento aperto → interrompe le ricerche successive; usare `deleted` (`[ASSUNZIONE: da verificare]` riuso delle celle `deleted` in inserimento).
 - ⚠️ Scegliere $c_1, c_2$ nella quadratica tali che $h(k,i)$ non sia una permutazione → inserimento fallisce a tabella quasi vuota.
-- ⚠️ `[DA VERIFICARE]` esercizi "11.2 Esercizi svolti" non presenti come file separato in cartella.
+- ✅ Esercizi svolti ufficiali su liste e tabelle hash presenti su Moodle in `Esercizi_ASD_ListeHash.pdf` (fonte: Moodle, `Esercizi_ASD_ListeHash.pdf`, pp. 1–7).
 
 ### 6. 🔗 Collegamenti
 - **Prerequisiti:** [04] Array e liste semplici. | **Si collega a:** [11] Lab 05 (libreria hash), [12] §7 Tabelle hash.
@@ -304,7 +304,7 @@
 - ⚠️ `Rec-Tree-Insert` standard **non imposta `N.parent`**: serve la variante `Rec-Tree-Insert-Aux` (o versione iterativa).
 - ⚠️ Nel caso 3 della `Delete`, il successore **non ha mai figlio sinistro** (è il minimo del sottoalbero destro), quindi la ricorsione termina in 1 passo.
 - ⚠️ Usare `Append` nell'in-order porta il costo a $O(n^2)$ su alberi degeneri a sinistra.
-- ⚠️ `[DA VERIFICARE]` definizione induttiva completa di `Tree(A)` e copertura esercizi 13.2.
+- ✅ Definizione induttiva di `Tree(A)`: $a\in A, T_1,\dots,T_k\in\text{Tree}(A)\ (k\ge 0) \Rightarrow \{a,T_1,\dots,T_k\}\in\text{Tree}(A)$; per alberi binari posizionali $BT(A)$: $\emptyset\in BT(A)$ e $\text{ConsTree}(a,l,r)\in BT(A)$ (fonte: Moodle, `12_-_Alberi.pdf`, pp. 6, 17). Esercizi ufficiali sugli alberi in `Esercizi_ASD.pdf`.
 
 ### 6. 🔗 Collegamenti
 - **Prerequisiti:** [04] Liste, pile e code. | **Si collega a:** [07] Alberi Rosso-Neri, [09] DFS/BFS su grafi, [12] §8 Alberi e §9 Alberi e ordinamento.
@@ -447,7 +447,7 @@
 ### 5. ⚠️ Trappole d'Esame & Errori da Evitare
 - ⚠️ Confondere archi in avanti e trasversali: entrambi puntano a un vertice **nero**, ma solo l'arco in avanti va a un discendente ($u.d < v.d$).
 - ⚠️ In Kosaraju, dimenticare di visitare $G^T$ in ordine **decrescente** dei tempi di fine `f` calcolati su $G$.
-- ⚠️ `[DA VERIFICARE]` nei PDF 17 l'algoritmo per componenti connesse (il doc "Appunti" lo menziona nel titolo ma non lo sviluppa).
+- ✅ **Componenti Fortemente Connesse (SCC)** nei grafi orientati: algoritmo naive $O(|V|^2+|V||E|)$ via $D(u)\cap A(u)$ su $G$ e $G^T$, e algoritmo di Kosaraju-Sharir in $\Theta(|V|+|E|)$ (`DFS(G)` poi `DFS(G^T)` in ordine decrescente di `u.f`; "Right visit theorem") (fonte: Moodle, `17_-_Topological_sort_and_connected_components.pdf`, pp. 23–40).
 
 ### 6. 🔗 Collegamenti
 - **Prerequisiti:** [04] Pile e code, [06] Visite su alberi. | **Si collega a:** [10] MST e Dijkstra, [11] Lab 09 (grafi sparsi), [12] §10 Grafi.
@@ -490,7 +490,7 @@
 ### 5. ⚠️ Trappole d'Esame & Errori da Evitare
 - ⚠️ Nella dimostrazione di Dijkstra, dimenticare dove serve $w \ge 0$: serve per garantire $\delta(s,y) \le \delta(s,u)$ lungo il cammino $s \leadsto x \to y \leadsto u$.
 - ⚠️ Pensare che l'MST sia unico: se esistono archi di ugual peso possono esserci più MST distinti.
-- ⚠️ `[DA VERIFICARE]` topologia esatta del grafo d'esempio di Dijkstra nelle slide (riportata solo la traccia `0, 5, 7, 8, 9`).
+- ✅ Topologia del grafo d'esempio di Dijkstra (5 vertici $\{s,u,y,x,z\}$): archi $(s,u)=10,(s,y)=5,(u,y)=2,(y,u)=3,(u,x)=1,(y,x)=9,(y,z)=2,(x,z)=4,(z,x)=6,(z,s)=7$; estrazioni $s(0), y(5), z(7), u(8), x(9)$ (fonte: Moodle, `19_-_Dijkstra_minimum_cost_path.pdf`, p. 14).
 
 ### 6. 🔗 Collegamenti
 - **Prerequisiti:** [08] Heap e code di priorità, [09] Grafi. | **Si collega a:** [11] Lab 06/07 (Union-Find e Kruskal), [12] §10 Grafi.
@@ -536,7 +536,7 @@
 - ⚠️ 4 bug classici in `sorter.c`: aritmetica su `void*`, off-by-one `i <= n_elem`, underflow di `size_t` (controllare `j > 0` *prima* di `j - 1`), `swap` parziale invece di tutti gli `elem_size` byte.
 - ⚠️ Lanciare `valgrind` su un binario compilato con `-fsanitize=address` (incompatibili).
 - ⚠️ Nei test di Kruskal con pesi uguali, imporre archi specifici invece di verificare che il peso totale sia minimo e sia una foresta aciclica.
-- ⚠️ `[DA VERIFICARE]` se l'esame orale include domande sul laboratorio.
+- ✅ Modalità d'esame: scritto di teoria (2/3 del voto, Moodle Esami) + **orale di laboratorio** (1/3 del voto: discussione orale del progetto in C in gruppo, accessibile dopo lo scritto) (fonte: Moodle, `00_-_Introduzione-2026-27.pdf`, p. 25).
 
 ### 6. 🔗 Collegamenti
 - **Prerequisiti:** [02] QuickSort, [05] Hash, [08] Heap, [09] Grafi, [10] Kruskal e Union-Find. | **Si collega a:** Tutti i capitoli implementativi del corso.
@@ -555,10 +555,10 @@
 
 2. **Crescita Asintotica ($O, \Omega, \Theta, o$)**
    - **Procedura**: (1) Per $f \in O(g)$ esibisci $c, n_0$ (es. $3n-2 < 3n \Rightarrow c=3$). (2) Per $o(g)$ o $\Theta(g)$ calcola $\lim f/g$ (usa de l'Hôpital per $\log n / n \to 0$). (3) Per falsificare un'implicazione cerca controesempi semplici ($n, 2n, n^2$).
-   - **Verifica & Trappola**: ⚠️ $2^{n+1} = 2\cdot 2^n \in O(2^n)$, ma $2^{2n} = 4^n \notin O(2^n)$. `[DA VERIFICARE sul PDF]` enunciato esatto dell'implicazione falsa su $f_1, f_2, g_1, g_2$.
+   - **Verifica & Trappola**: ⚠️ $2^{n+1} = 2\cdot 2^n \in O(2^n)$, ma $2^{2n} = 4^n \notin O(2^n)$. Implicazione falsa: $f_1\in O(g_1) \lor f_2\in O(g_2) \implies f_1+f_2 \in O(g_1+g_2)$ (con $\lor$ è falsa, controesempio $f_1=g_1=g_2=n, f_2=n^2$; fonte: Moodle, `Esercizi_ASD.pdf`, p. 10).
 
 3. **Ordinamento Quadratico (Confronti $C$ e Spostamenti $S$)**
-   - **Procedura**: (1) Insertion: migliore = ordinato ($C=n-1$, $S=2(n-1)$); peggiore = inverso ($C=n(n+1)/2-1$ `[DA VERIFICARE]`, $S=(n-1)(n+4)/2$). (2) Selection: sempre $C=n(n-1)/2$ e $S=3(n-1)$ (l'assegnamento `k <- j` non conta come $C$ né $S$).
+   - **Procedura**: (1) Insertion: migliore = ordinato ($C=n-1$, $S=2(n-1)$); peggiore = inverso ($C=n(n+1)/2-1$ — il PDF riporta $n(n+1)/2$ per un refuso su $\sum_{j=1}^{n-1} 1$, fonte: Moodle, `Esercizi_ASD.pdf`, p. 13; $S=(n-1)(n+4)/2$). (2) Selection: sempre $C=n(n-1)/2$ e $S=3(n-1)$ (l'assegnamento `k <- j` non conta come $C$ né $S$).
    - **Verifica & Trappola**: ⚠️ Non confondere gli scambi ($n-1$) con gli spostamenti ($3(n-1)$ per swap a 3 assegnamenti).
 
 4. **Relazioni di Ricorrenza (Srotolamento & Cambio Variabile)**
@@ -583,7 +583,7 @@
 
 9. **Heap & Lower Bound BST**
    - **Procedura**: (1) Estrazione min da Min-Heap: sposta ultimo elemento in `H[1]`, poi scambia con il **figlio minore** finché $\le$ figli. (2) Lower bound costruzione BST: per assurdo `BuildTree` in $o(n\log n)$ + visita `in-order` $O(n)$ ordinerebbe per confronti in $o(n\log n)$ — impossibile!
-   - **Verifica & Trappola**: ⚠️ `[DA VERIFICARE sul PDF]` figura dell'albero di decisione a 4 elementi ($a>b$).
+   - **Verifica & Trappola**: Albero di decisione a 4 elementi ($a>b$, metà albero, 12 foglie): radice `a:b` $\xrightarrow{a>b}$ `b:c`, poi estensione dell'albero a 3 elementi inserendo $d$ (`b:d`, `a:d`, `c:d`), altezza 6, non unico (fonte: Moodle, `Esercizi_ASD.pdf`, p. 38).
 
 10. **Grafi (BFS, Dijkstra, Bipartito, Aciclicità)**
     - **Procedura**: (1) **BFS**: traccia coda e albero passo passo. (2) **Bipartito**: BFS a 2 colori su ogni componente connessa; conflitto stesso colore ⇒ non bipartito ($O(V+E)$). (3) **Aciclicità**: DFS ritorna `false` appena trova un arco verso un vertice **grigio** ($O(V+E)$). (4) **Dijkstra**: traccia ordine di estrazione e aggiornamenti di `d` e `π`.

@@ -2,7 +2,7 @@
 
 Scritto: 2027-01-27. Orale: da definire. Docenti slide: de'Liguoro, Horvath.
 
-Le fonti sono su Drive, nella cartella "Algoritmi e Strutture Dati": il doc "Algoritmi e Strutture Dati - Appunti" (letto per intero, ~420k caratteri), le slide di teoria (PDF 18, 15, 17, 14, 13, 11, 19 consultate per integrare codice e dimostrazioni) e il programma "Argomenti dei Corsi - II Anno". I PDF "Teoria/Laboratorio - Appunti" sono l'export PDF dello stesso doc e non sono stati riletti. Le altre slide (00-10, 12, 16) e il Cormen non sono state rilette [DA VERIFICARE per esercizi non presenti nel doc]. L'eserciziario ufficiale del Moodle è stato letto e riassunto in [12-esercizi-svolti.md](12-esercizi-svolti.md) (tracce d'esame datate non ce ne sono su Moodle: i quiz non sono stati scaricati). Gli "Esercizi svolti" (11.2, 13.2) di Drive e la cartella `laboratorio-algoritmi-2025-2026` (ex1-ex4, .git) non sono stati aperti.
+Le fonti sono su Drive, nella cartella "Algoritmi e Strutture Dati": il doc "Algoritmi e Strutture Dati - Appunti" (letto per intero, ~420k caratteri), le slide di teoria ufficiali Moodle (verificate 00, 05, 07, 11, 12, 13, 14, 15, 17, 18, 19) e il programma "Argomenti dei Corsi - II Anno". I PDF "Teoria/Laboratorio - Appunti" sono l'export PDF dello stesso doc e non sono stati riletti. L'eserciziario ufficiale del Moodle (`Esercizi_ASD.pdf`, più `Esercizi_ASD_ListeHash.pdf` per liste e hash) è stato letto e riassunto in [12-esercizi-svolti.md](12-esercizi-svolti.md) (tracce d'esame datate non ce ne sono su Moodle: i quiz non sono stati scaricati). La cartella `laboratorio-algoritmi-2025-2026` (ex1-ex4, .git) non è stata aperta.
 
 ## Indice
 
@@ -65,7 +65,7 @@ Le domande "perché" attese sono queste:
 - perché Dijkstra non funziona con archi negativi;
 - perché il successore ha al più un figlio.
 
-Sono possibili anche domande sul lab (specifiche ex2-ex4, complessità richieste, TDD) [DA VERIFICARE se l'orale le include].
+L'esame prevede uno scritto di teoria (2/3 del voto, piattaforma Moodle Esami) seguito da un **orale di laboratorio** (1/3 del voto: discussione del progetto in C svolto in gruppo, accessibile dopo lo scritto; fonte: Moodle, `00_-_Introduzione-2026-27.pdf`, p. 25), dove rientrano specifiche ex2-ex4, complessità richieste e TDD.
 
 ## Dubbi aperti da passare al tutor
 

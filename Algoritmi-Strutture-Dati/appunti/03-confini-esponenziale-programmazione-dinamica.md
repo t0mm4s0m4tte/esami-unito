@@ -142,7 +142,7 @@ LCS-BOTTOM-UP(X,Y): m=|X|, n=|Y|; c[i,0]=0, c[0,j]=0
    else c[i,j]=c[i,j-1]; b[i,j]=←
 ```
 
-Il costo è $\boldsymbol{\Theta(mn)}$ in tempo. [DA VERIFICARE: la procedura di stampa PRINT-LCS e l'ottimizzazione di spazio non sono nel doc.] Anche Kadane (vedi 01) è un esempio di DP lineare.
+Il costo è $\boldsymbol{\Theta(mn)}$ in tempo. Anche nelle slide ufficiali l'algoritmo si ferma a `LCS-Bottom-Up(X, Y)` (che restituisce le matrici $c$ e $b$), senza trattare `PRINT-LCS` né l'ottimizzazione di spazio (fonte: Moodle, `07_-_Programmazione_dinamica.pdf`, pp. 27–29). Anche Kadane (vedi 01) è un esempio di DP lineare.
 
 ## Esercizi svolti collegati
 

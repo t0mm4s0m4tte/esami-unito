@@ -103,7 +103,7 @@ Dijkstra(G,w,s)
     for all v in Adj[u]: if v.d > u.d + w(u,v): v.d<-u.d+w(u,v); v.π<-u; Decrease-Key(v,v.d,Q)
 ```
 
-Esempio del doc (5 vertici): le estrazioni avvengono con $d = 0, 5, 7, 8, 9$, con aggiornamenti $10\to8$, $\infty\to14\to13$, $\infty\to7$, $8+1=9$. [DA VERIFICARE: il grafo non è riportato nel testo, solo la traccia.]
+Esempio delle slide (grafo orientato a 5 vertici $\{s, u, y, x, z\}$ con archi $(s,u)=10$, $(s,y)=5$, $(u,y)=2$, $(y,u)=3$, $(u,x)=1$, $(y,x)=9$, $(y,z)=2$, $(x,z)=4$, $(z,x)=6$, $(z,s)=7$; fonte: Moodle, `19_-_Dijkstra_minimum_cost_path.pdf`, p. 14): le estrazioni avvengono nell'ordine $s(0), y(5), z(7), u(8), x(9)$, con aggiornamenti $u: 10\to 8$, $x: \infty\to 14\to 13\to 9$, $z: \infty\to 7$.
 
 <div align="center">
 
@@ -176,7 +176,7 @@ I colori hanno questo significato: bianchi (key=∞), grigi (frontiera, key<∞)
 ### Altri algoritmi per i cammini minimi
 **Bellman-Ford** (1957) gestisce i pesi negativi e costa $O(\vert V\vert \cdot \vert E\vert )$; **Pape-D'Esopo** (1974) è superpolinomiale nel caso peggiore ma quasi lineare su grafi planari o stradali con $\lvert E\rvert=O(\lvert V\rvert)$. La dimostrazione del lemma dei sottocammini procede per assurdo: $\delta(u,z)=w(pqr)=w(p)+w(q)+w(r) \gt  w(p)+w(q')+w(r)$ se $q'$ fosse migliore di $q$. La condizione di Bellman è $\delta(s,v) \le \delta(s,u)+w(u,v)$, e va ricordato che $v.d$ **è sempre una stima in eccesso**: $v.d \ge \delta(s,v)$.
 
-In **Dijkstra** la coda Q è uno heap minimo con v.key = v.d. Esempio delle slide (s con archi 10 e 5, pesi 2,3,1,9,4,6,2,7): i d finali dopo le estrazioni sono s=0, 5, 7, 8, 9 (ordine di estrazione), con aggiornamenti 10->8, 14->13, 9. [DA VERIFICARE: topologia del grafo non ricostruibile dal testo della slide.]
+In **Dijkstra** la coda Q è uno heap minimo con v.key = v.d. Esempio delle slide (grafo orientato a 5 vertici $\{s,u,y,x,z\}$ con archi $(s,u)=10,(s,y)=5,(u,y)=2,(y,u)=3,(u,x)=1,(y,x)=9,(y,z)=2,(x,z)=4,(z,x)=6,(z,s)=7$; fonte: Moodle, `19_-_Dijkstra_minimum_cost_path.pdf`, p. 14): i $d$ finali dopo le estrazioni sono $s=0, y=5, z=7, u=8, x=9$ (ordine di estrazione), con aggiornamenti $10\to 8$, $14\to 13\to 9$.
 
 ## Esercizi svolti collegati
 

@@ -1,6 +1,6 @@
 # 05 - Tabelle hash
 
-Fonte: doc Drive "Appunti" (Tabelle hash). Gli esercizi svolti (11.2) e il Lab 05 sono da integrare dai PDF [DA VERIFICARE se già coperti: vedi README].
+Fonte: doc Drive "Appunti" (Tabelle hash) e eserciziario ufficiale su liste e tabelle hash (fonte: Moodle, `Esercizi_ASD_ListeHash.pdf`, pp. 1–7).
 
 ## Mappa
 
@@ -78,7 +78,7 @@ quindi $\Theta(1+\alpha)$.
 
 Se $m=\Theta(n)$ allora $\alpha=\Theta(1)$ e tutte le operazioni sono $\Theta(1)$ (con liste doppie). Le chiavi non intere, come le stringhe, si trattano con i codici ASCII e operazioni aritmetiche ('o'=111, 'c'=99, 'a'=97).
 
-Per l'indirizzamento aperto servono alcune precisazioni formali. La sequenza $h(k,0..m-1)$ deve essere una **permutazione** di $\lbrace 0..m-1\rbrace$, così da visitare tutte le celle; Insert ritorna l'indice j (nil/overflow se la tabella è piena); nell'ispezione quadratica la scelta di $c_1$ e $c_2$ deve garantire la permutazione. L'**hashing uniforme** assume che le $m!$ sequenze di ispezione siano equiprobabili, e con questa ipotesi il costo medio di un inserimento è circa quello di una ricerca senza successo. Gli esercizi "11.2 Esercizi svolti" citati nel programma **non sono presenti** come file in cartella [DA VERIFICARE].
+Per l'indirizzamento aperto servono alcune precisazioni formali. La sequenza $h(k,0..m-1)$ deve essere una **permutazione** di $\lbrace 0..m-1\rbrace$, così da visitare tutte le celle; Insert ritorna l'indice j (nil/overflow se la tabella è piena); nell'ispezione quadratica la scelta di $c_1$ e $c_2$ deve garantire la permutazione. L'**hashing uniforme** assume che le $m!$ sequenze di ispezione siano equiprobabili, e con questa ipotesi il costo medio di un inserimento è circa quello di una ricerca senza successo. Gli esercizi svolti ufficiali su liste e tabelle hash sono raccolti su Moodle nel fascicolo dedicato (fonte: Moodle, `Esercizi_ASD_ListeHash.pdf`, pp. 1–7).
 
 ## Confronto
 

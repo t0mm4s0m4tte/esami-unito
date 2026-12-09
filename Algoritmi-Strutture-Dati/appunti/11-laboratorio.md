@@ -149,7 +149,7 @@ I grafi sparsi si rappresentano con **liste di adiacenza indicizzate da una tavo
 La funzione `void** breadth_first_visit(Graph gr, void* start, compare, hash)` restituisce un array di nodi in ordine BFS, o NULL se start è assente. L'applicazione è `main_ex4 <input_file> <city> <output_file>` su `italian_dist_graph.csv` (place1, place2, distanza in metri; archi non diretti), nella cartella `ex4` con target `test_ex4`.
 
 ## Cose da saper fare all'esame
-- Scritto/orale: improbabile chiedere sintassi Git, ma possibili domande su TDD, unit test, Makefile, uso di void*/puntatori a funzione, complessità richieste per le API (hash $O(1)$ medio, heap $O(\log n)$), perché HybridSort usa soglia k, perché serve una hash ausiliaria per remove/contains nell'heap. [DA VERIFICARE se l'orale include il lab.]
+- Scritto/orale: l'esame si svolge in due fasi — scritto di teoria (2/3 del voto, piattaforma Moodle Esami) e **orale di laboratorio** (1/3 del voto: discussione orale del progetto in C svolto in gruppo, accessibile dopo il superamento dello scritto; fonte: Moodle, `00_-_Introduzione-2026-27.pdf`, p. 25). All'orale di laboratorio sono quindi centrali TDD, unit test, Makefile, uso di `void*`/puntatori a funzione, complessità richieste per le API (hash $O(1)$ medio, heap $O(\log n)$), soglia $k$ di HybridSort e hash ausiliaria per `remove`/`contains` nell'heap.
 
 ## Dubbi
 - Il testo completo degli esercizi è su GitLab (il doc dichiara le slide "parziali"); non verificabile qui.

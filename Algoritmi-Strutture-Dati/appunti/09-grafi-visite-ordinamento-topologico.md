@@ -1,6 +1,6 @@
 # 09 - Grafi, BFS/DFS, DFS temporizzata, ordinamento topologico
 
-Fonte: doc Drive "Appunti" (Grafi; Ordinamento topologico e componenti connesse). Il titolo menziona "componenti connesse" ma il doc non sviluppa l'algoritmo [DA VERIFICARE nei PDF 17].
+Fonte: doc Drive "Appunti" (Grafi; Ordinamento topologico e componenti connesse) e slide ufficiali `17_-_Topological_sort_and_connected_components.pdf` (pp. 23–40), che sviluppano le **Componenti Fortemente Connesse (SCC)** nei grafi orientati: algoritmo naive $O(|V|^2 + |V||E|)$ tramite $D(u) \cap A(u)$ su $G$ e $G^T$ (p. 28) e algoritmo lineare di Kosaraju-Sharir in $\Theta(|V|+|E|)$ con due DFS — prima `DFS(G)`, poi `DFS(G^T)` visitando i vertici in ordine decrescente di tempo di fine `u.f` ("Right visit theorem", pp. 39–40; fonte: Moodle, `17_-_Topological_sort_and_connected_components.pdf`, pp. 23–40).
 
 ## Mappa
 

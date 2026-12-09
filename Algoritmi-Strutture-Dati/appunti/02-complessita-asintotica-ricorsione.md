@@ -85,7 +85,7 @@ Il confronto fra i due va letto così: Merge garantisce $O(n \log n)$ ma richied
 
 ## Il Master theorem [INT]
 
-> Sezione **[INT]**: non presente nelle fonti dell'utente (il doc risolve le ricorrenze solo con albero di ricorsione e sostituzione). Integrata come strumento di verifica rapida; Karatsuba e Strassen sono qui solo come esempi applicativi e non risultano nel programma [DA VERIFICARE se servono per l'esame].
+> Sezione **[INT]**: il doc Drive risolve le ricorrenze solo con albero di ricorsione e sostituzione, ma nelle slide ufficiali il **Teorema Master** (in forma polinomiale per relazioni lineari a partizione bilanciata $T(n)=aT(n/b)+cn^\beta$, con $\alpha=\log_b a$, applicato a Ricerca binaria e Merge Sort) **è presente** (fonte: Moodle, `05_-_Relazioni_di_ricorrenza.pdf`, pp. 44–46). Karatsuba e Strassen invece non compaiono nelle slide ufficiali e sono qui solo come esempi applicativi.
 
 Le ricorrenze dei divide et impera hanno quasi sempre la forma $\boldsymbol{T(n) = a\cdot T(n/b) + f(n)}$, con $a \ge 1$ sottoproblemi, ciascuno di taglia $n/b$ con $b \gt  1$, e $f(n)$ il costo di divisione e combinazione. Il Master theorem le risolve confrontando $f(n)$ con la quantità $\boldsymbol{n^{\log_b a}}$. L'intuizione sta nell'albero di ricorsione: al livello $i$ ci sono $a^i$ nodi, ciascuno di taglia $n/b^i$, quindi il costo del livello $i$ è $a^i\cdot f(n/b^i)$. L'albero ha $\log_b n$ livelli e le foglie sono $a^{\log_b n} = n^{\log_b a}$. La domanda è dove si concentra il lavoro: se i costi per livello crescono verso il basso domina il lavoro alle foglie (caso 1), se sono costanti ogni livello pesa uguale (caso 2), se decrescono domina la radice (caso 3). Il teorema ha tre casi:
 
@@ -169,5 +169,5 @@ Le definizioni di $O$, $\Omega$, $\Theta$, $o$ e le loro regole si applicano neg
 - Differenza algoritmo/problema, limite inferiore/superiore, algoritmo ottimo; Merge vs Quick (casi, spazio); perché Fibonacci ricorsivo è esponenziale; $\Theta$ è relazione di equivalenza, $O$ pre-ordine; enunciato dei tre casi del Master theorem e quando non si applica [INT].
 
 ## Dubbi
-- Il doc non enuncia il Master Theorem: risolve ricorrenze solo con albero/sostituzione. La sezione sopra è integrazione **[INT]**; [DA VERIFICARE se serve per l'esame] e se Karatsuba/Strassen fanno parte del programma.
+- Il doc Drive risolve le ricorrenze solo con albero/sostituzione, ma il **Teorema Master** (forma polinomiale con $\alpha=\log_b a$) è presente nelle slide ufficiali (fonte: Moodle, `05_-_Relazioni_di_ricorrenza.pdf`, pp. 44–46); Karatsuba e Strassen non risultano invece nelle slide del corso.
 - Nel doc la gerarchia ha un refuso ("$O(n^2)$" ripetuto per cubica): qui riportato $n^p$.

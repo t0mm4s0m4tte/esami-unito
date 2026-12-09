@@ -1,6 +1,6 @@
 # 06 - Alberi, visite, alberi binari di ricerca (BST)
 
-Fonte: doc Drive "Appunti" (Alberi, Alberi di Ricerca). Gli esercizi 13.2 sono nei PDF [DA VERIFICARE se coperti: vedi README].
+Fonte: doc Drive "Appunti" (Alberi, Alberi di Ricerca) e slide ufficiali `12_-_Alberi.pdf` (gli esercizi ufficiali sugli alberi sono in `Esercizi_ASD.pdf`, riassunti in `12-esercizi-svolti.md`).
 
 ## Mappa
 
@@ -15,7 +15,7 @@ Si parte dalle definizioni e dalla terminologia degli alberi, con le varianti e 
 
 ## Alberi
 
-Un **albero** è un grafo connesso e aciclico; un insieme di alberi disgiunti è una **foresta**. Il doc ne dà anche una definizione induttiva, Tree(A), ma la definizione completa non è riportata [DA VERIFICARE]. La terminologia è quella familiare: la radice è l'unico nodo senza padre, le foglie non hanno archi uscenti, gli altri sono nodi interni, e si parla di padre, figlio, fratello, discendente e avo. Un **ramo** è un cammino dalla radice a una foglia, il **livello** di un nodo è la sua distanza dalla radice (la radice sta a livello 0) e l'**altezza** dell'albero è il livello massimo, cioè la lunghezza del ramo più lungo. L'altezza è la grandezza che conta di più in tutto ciò che segue, perché il costo delle operazioni sui BST ne dipende direttamente.
+Un **albero** è un grafo connesso e aciclico; un insieme di alberi disgiunti è una **foresta**. Le slide ufficiali ne danno anche una definizione induttiva: dato un insieme $A$, l'insieme degli alberi su $A$, $\text{Tree}(A)$, è definito da $a \in A, T_1, \dots, T_k \in \text{Tree}(A)$ ($k \ge 0$) $\Rightarrow \{a, T_1, \dots, T_k\} \in \text{Tree}(A)$ (e per gli alberi binari posizionali $BT(A)$: $\emptyset \in BT(A)$ e $a \in A, l, r \in BT(A) \Rightarrow \text{ConsTree}(a, l, r) \in BT(A)$; fonte: Moodle, `12_-_Alberi.pdf`, pp. 6, 17). La terminologia è quella familiare: la radice è l'unico nodo senza padre, le foglie non hanno archi uscenti, gli altri sono nodi interni, e si parla di padre, figlio, fratello, discendente e avo. Un **ramo** è un cammino dalla radice a una foglia, il **livello** di un nodo è la sua distanza dalla radice (la radice sta a livello 0) e l'**altezza** dell'albero è il livello massimo, cioè la lunghezza del ramo più lungo. L'altezza è la grandezza che conta di più in tutto ciò che segue, perché il costo delle operazioni sui BST ne dipende direttamente.
 
 <p align="center">
 <img src="img/06-radice-foglie.png" width="560" alt="Albero con radice a, nodi interni b e c e foglie d, e, f, scritto anche in notazione insiemistica"><br>
