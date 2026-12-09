@@ -49,7 +49,7 @@ indice $= \text{blocco} \bmod 8$: $22\to6$, $26\to2$, $16\to0$, $3\to3$, $18\to2
 | 3 | 3 | miss |
 | 16 | 0 | hit |
 | 18 | 2 | miss (conflitto con 26: sostituisce) |
-Hit rate $3/8$. (Le slide usano una cache di 8 blocchi con i 3 bit meno significativi come indice e un elenco di nove richieste: [DA VERIFICARE i valori].)
+Hit rate $3/8$ nell'esempio sopra. Nelle slide l'esempio usa invece una cache a mappatura diretta di 8 blocchi (3 bit meno significativi come indice) con nove richieste: `22` (Miss, blocco 6), `26` (Miss, blocco 2), `22` (Hit), `26` (Hit), `16` (Miss, blocco 0), `3` (Miss, blocco 3), `16` (Hit), `18` (Miss, blocco 2, sostituisce 26), `16` (Hit), per un hit rate di $4/9$ (fonte: Moodle, `05_gerarchia-memorie-cache.pdf`, p. 14).
 
 ### Dimensionamento (formule standard)
 I bit totali di una cache a mappatura diretta sono $2^n$ linee x (dimensione dato + dimensione tag + 1 bit validità). Con indirizzo a 32 bit, $2^n$ linee e blocco da $2^m$ byte, il tag è lungo 32 - n - m.

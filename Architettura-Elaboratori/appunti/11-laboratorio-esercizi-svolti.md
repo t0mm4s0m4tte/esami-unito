@@ -49,7 +49,7 @@ la t1, v1 ; lw t2,0(t1) ; lw t3,4(t1) ; add t4,t2,t3
 lw t3,8(t1) ; add t4,t4,t3 ; lw t3,12(t1) ; add t4,t4,t3
 srai t4,t4,2 ; sw t4,16(t1)
 ```
-Nota: le slide dicono "solo rv32i" nel Lab 2 e "rv64i" nel Lab 4 (stesso esercizio) [DA VERIFICARE: probabilmente refuso]. srai arrotonda per difetto (verso -inf).
+Nota: confermato refuso tra le slide — lo stesso esercizio "Media interi" indica `rv32i` in `Labs_2-v2.0.pdf` (p. 25) e `rv64i` in `Labs_4-v2.0.pdf` (p. 3), ma il corso usa RISC-V a 32 bit (fonte: Moodle, `Labs_2-v2.0.pdf`, p. 25; `Labs_4-v2.0.pdf`, p. 3). `srai` arrotonda per difetto (verso $-\infty$).
 
 **Es. 4 - somma dei quadrati** (mul, estensione M):
 ```

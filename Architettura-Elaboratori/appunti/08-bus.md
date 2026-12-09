@@ -44,7 +44,7 @@ In un bus sincrono una linea di clock, generata da un oscillatore, scandisce tut
 Il vantaggio è la semplicità dei dispositivi: se la durata è fissa, la linea wait non serve. Gli svantaggi sono che ogni operazione dura un numero intero di cicli e che il bus deve adattarsi al dispositivo più lento.
 
 ## Bus asincrono
-Il bus asincrono non ha un clock globale e si sincronizza con un **handshake** (le slide parlano di un segnale SYNchronization; i nomi MSYN/SSYN sono quelli di Tanenbaum, [DA VERIFICARE]). Il full handshake si compone di quattro azioni:
+Il bus asincrono non ha un clock globale e si sincronizza con un **handshake** (il diagramma temporale nelle slide usa proprio i segnali attivi bassi `MREQ`, `RD`, `MSYN` e `SSYN`; fonte: Moodle, `06_bus_01.pdf`, p. 20). Il full handshake si compone di quattro azioni:
 1. il master mette l'indirizzo e attiva MREQ, RD e **MSYN**;
 2. lo slave fa il lavoro e attiva **SSYN**;
 3. il master legge il dato e nega MREQ, RD e MSYN;

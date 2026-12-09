@@ -45,7 +45,7 @@ Un programma reale è formato da più moduli tradotti separatamente, e ciascun m
 2. si fissa la base di ciascuno;
 3. per ogni jal/dato si ricalcola offset = indirizzo_dest - indirizzo_istruzione (per il PC-relative) oppure base_dati + offset (gp-relative).
 
-Nell'esempio l'indirizzo di Y viene aggiornato rispetto al registro `gp` (x3), con valore indicato sulla slide come "0000 0000 1000 0000" esa [DA VERIFICARE quante cifre/valore]. Non ricostruibile dal testo estratto.
+Nell'esempio il registro base `gp` (`x3`) vale `0000 0000 1000 0000` esa (16 cifre esadecimali, 64 bit); poiché X si trova a `0000 0000 1000 0000` esa e Y a `0000 0000 1000 0020` esa, le istruzioni aggiornate risultano `lw x10, 0(x3)` per X e `sw x11, 32(x3)` per Y (`0x20` = 32 dec) (fonte: Moodle, `assembler-linker-loader.pdf`, p. 33).
 
 ## ELF (file oggetto UNIX)
 Il file oggetto in formato ELF è organizzato in sezioni:
@@ -87,4 +87,4 @@ Gli archivi `code_examples` del Moodle mostrano un programma assembly completo c
 - Distinguere pseudo-istruzione/istruzione/direttiva/macro.
 
 ## Dubbi
-- Valori numerici esatti dell'esempio di linking (dimensioni dei moduli, gp) leggibili solo da figure: [DA VERIFICARE sulle slide originali].
+- Valori numerici dell'esempio di linking verificati sulle slide originali: dimensione del testo `300` esa, dimensione dei dati `50` esa, `gp` (`x3`) = `0000 0000 1000 0000` esa, X a `0000 0000 1000 0000` esa e Y a `0000 0000 1000 0020` esa (offset 32 dec) (fonte: Moodle, `assembler-linker-loader.pdf`, p. 33).

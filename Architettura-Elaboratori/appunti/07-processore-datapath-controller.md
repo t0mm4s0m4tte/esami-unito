@@ -72,7 +72,7 @@ Decidere l'operazione della ALU richiede informazioni sia dal codop sia da funz7
 | 10 | 0000000 | 111 | and | 0000 |
 | 10 | 0000000 | 110 | or | 0001 |
 
-(X = don't care. Le righe sono coerenti con la tabella delle linee ALU del Lab 8; tabella esatta della slide non estratta [DA VERIFICARE].) I livelli multipli di decodifica riducono la dimensione del controllo principale e la latenza; il controllo può essere un elemento critico per la durata del ciclo. Le equazioni si scrivono in forma normale (disgiuntiva/congiuntiva) dalla tabella di verità sfruttando i don't care; la soluzione "minimale" del libro usa il fatto che alcuni bit sono sempre uguali.
+(X = don't care. Tabella confermata sulle slide originali: `lw`/`sw` ALUOp `00` → `0010`, `beq` ALUOp `01` → `0110`, `add` `0000000`/`000` → `0010`, `sub` `0100000`/`000` → `0110`, `and` `0000000`/`111` → `0000`, `or` `0000000`/`110` → `0001`; fonte: Moodle, `Il Processore RISC-V - Part2- Controller.pdf`, p. 8.) I livelli multipli di decodifica riducono la dimensione del controllo principale e la latenza; il controllo può essere un elemento critico per la durata del ciclo. Le equazioni si scrivono in forma normale (disgiuntiva/congiuntiva) dalla tabella di verità sfruttando i don't care; la soluzione "minimale" del libro usa il fatto che alcuni bit sono sempre uguali.
 
 ## Unità di controllo principale
 L'unità di controllo principale prende in ingresso il **codop** (bit 6:0), i cui valori sono: tipo R = 51 (0110011), load = 3 (0000011), store = 35 (0100011), beq = 99 (1100011). I campi fissi dell'istruzione, che non dipendono dal tipo, sono rs1 = bit 19:15, rs2 = 24:20, rd = 11:7, funz3 = 14:12, funz7 = 31:25.

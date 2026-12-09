@@ -118,4 +118,4 @@ Le soluzioni dei Lab 3-6 sono state eseguite in RARS ([file 13 §2](13-esercizi-
 
 ## Dubbi
 - Codifica di jal (formato UJ) e jalr non presente nelle slide estratte [libro]. Dalla Lezione 3: `jal` usa indirizzamento relativo al PC (es. offset 252 = 0x400100-0x400004).
-- Lab 7 (Ricorsione): non presente nella cartella; uso lo schema `fib` della Lez. 9 [DA VERIFICARE con le slide originali].
+- Lab 7 (Ricorsione): non presente nella cartella Moodle; nelle slide di teoria è svolto in dettaglio lo schema ricorsivo del fattoriale `fact(n)` con frame sullo stack da 12 byte (fonte: Moodle, `RISC-V-ISA-v2.0-part2.pdf`, p. 163-172).

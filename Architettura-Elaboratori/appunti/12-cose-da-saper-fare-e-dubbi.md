@@ -1,6 +1,6 @@
 # 12 - Cose da saper fare all'esame (riepilogo) e dubbi
 
-Appello: 2027-02-01. Esame: secondo le slide introduttive del Moodle, tre parti (E1 test a risposta multipla 0-8, E2 esercizi di laboratorio 0-10, orale 0-14; dettagli e dubbi nel [file 13 §1](13-esercizi-ed-esami-svolti.md#1-come-è-fatto-lesame)); il Lab 10 dice che il progetto RISC-TO "potrà essere argomento dell'esame orale". [DA VERIFICARE sul PDF condizioni di passaggio, durata, tabelle ammesse]
+Appello: 2027-02-01. Esame (in presenza, iscrizione unica): tre parti in sequenza — E1 test a risposta multipla su Moodle (0-8, soglia ≥ 4), E2 esercizi di laboratorio su Moodle (0-10, soglia ≥ 5 e ≥ 1 punto per esercizio), O orale su tutti gli argomenti dopo la correzione di E2 (0-14, soglia sufficiente); chi non supera una prova risulta "Ritirato" solo se si è ritirato durante E1 o E2, altrimenti "Insufficiente" (fonte: Moodle, `introduzione-corso-B.pdf`, p. 9; dettagli nel [file 13 §1](13-esercizi-ed-esami-svolti.md#1-come-è-fatto-lesame)). Il Lab 10 aggiunge che il progetto RISC-TO "potrà essere argomento dell'esame orale". [DA VERIFICARE durata delle prove e tabelle ammesse]
 
 ## Checklist per blocco
 Il corso è una salita graduale dall'alto verso il basso e poi di nuovo verso l'alto: si parte dai livelli e dall'ISA, si scende alla logica digitale e al processore, e si risale con memoria, bus e I/O. La checklist segue questo ordine, un blocco per file di appunti, e per ognuno elenca ciò che bisogna saper fare senza guardare le slide.
@@ -44,7 +44,7 @@ Gli appunti sono stati ricavati dal materiale disponibile e hanno dei buchi che 
 - il **Lab 7 (Ricorsione)** manca nel Drive;
 - per la **teoria "ISA parte 3"** (salti, procedure, stack) non c'è una lezione dedicata: è stata ricavata dai Lab 3, 5, 6 e da snippet della Lez. 9, più la conoscenza standard del libro [dove indicato];
 - il **libro** (PDF da ~264 MB: `Struttura e Progetto dei Calcolatori - Progettare con RISC V.pdf`) non è stato letto in questa passata, quindi i dettagli marcati [libro] vanno verificati lì (capitoli 1, 2, 3(ALU), 4, 5; Appendice A (logica) e RISC-V reference card);
-- le **figure e tabelle** delle slide (control table, equazioni, diagrammi temporali, valori dell'esempio di linking) non sono estraibili dal testo e sono indicate come [DA VERIFICARE];
+- le **figure e tabelle** delle slide (tabella controllo ALU, diagramma handshake bus, esempio di linking, esempio cache 9 richieste, diagramma di flusso dell'esame) sono state verificate direttamente sui PDF originali di Moodle; restano marcati `[DA VERIFICARE]` solo i punti non presenti nelle slide (durata, tabelle ammesse, dettagli di programma col docente);
 - i **temi d'esame passati** sono assenti, quindi il formato reale dello scritto non è noto;
 - il documento "Architettura degli Elaboratori - Appunti" su Drive è quasi vuoto (1 KB) e non c'è nulla da integrare.
 

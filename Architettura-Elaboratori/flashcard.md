@@ -440,7 +440,7 @@ D: Significato di ALUOp (2 bit)?
 R: 00 somma (lw/sw); 01 sottrazione (beq); 10 dipende da funz7/funz3 (tipo R).
 
 D: Tabella controllo ALU per ALUOp=10: add, sub, and, or?
-R: add (funz7 0000000, funz3 000) -> 0010; sub (0100000, 000) -> 0110; and (0000000, 111) -> 0000; or (0000000, 110) -> 0001. [DA VERIFICARE sulle slide originali]
+R: add (funz7 0000000, funz3 000) -> 0010; sub (0100000, 000) -> 0110; and (0000000, 111) -> 0000; or (0000000, 110) -> 0001 (fonte: Moodle, `Il Processore RISC-V - Part2- Controller.pdf`, p. 8).
 
 D: Perché il controllo ALU è a due stadi?
 R: Per semplificare l'hardware: riduce dimensione e latenza del controllo principale (che può essere critico per il ciclo).
@@ -490,7 +490,7 @@ D: Vantaggi e svantaggi del bus sincrono?
 R: + semplicità dei dispositivi. - ogni operazione dura un numero intero di cicli; il bus si adatta al dispositivo più lento.
 
 D: Handshake completo del bus asincrono (4 azioni)?
-R: 1) master: indirizzo, MREQ, RD, MSYN; 2) slave lavora e attiva SSYN; 3) master legge e nega MREQ, RD, MSYN; 4) slave nega SSYN. (Nomi MSYN/SSYN da Tanenbaum [DA VERIFICARE].)
+R: 1) master: indirizzo, MREQ, RD, MSYN; 2) slave lavora e attiva SSYN; 3) master legge e nega MREQ, RD, MSYN; 4) slave nega SSYN (nomi attivi bassi `MREQ`, `RD`, `MSYN`, `SSYN` confermati nel diagramma delle slide; fonte: Moodle, `06_bus_01.pdf`, p. 20).
 
 D: Vantaggi e svantaggi del bus asincrono?
 R: + flessibile (durata dipende dalla coppia di dispositivi). - 4 azioni per operazione e circuiti di gestione del protocollo.
@@ -682,7 +682,7 @@ D: Cosa fa il ciclo con due puntatori t2 (inizio) e t3 (fine), `bge t2,t3,end`, 
 R: Inverte l'array (invert). Termina quando i puntatori si incontrano.
 
 D: Nel bubble sort della slide qual è il difetto?
-R: `for i<size` con `array[i+1]` accede fuori dall'array: il limite corretto è i < size-1 [DA VERIFICARE].
+R: `for i<size` con `array[i+1]` (presente così nello pseudocodice della slide; fonte: Moodle, `Labs_4-v2.0.pdf`, p. 11) accede fuori dall'array quando `i = size-1`: il limite corretto è `i < size-1`.
 
 D: Cosa fa `strcmp("first","second")`?
 R: Restituisce a0 = 1 (stringhe diverse; la funzione degli appunti restituisce 0/1, non il segno).
@@ -693,7 +693,7 @@ R: Usa solo a0, a1 e non chiama procedure: nessun sp/fp o registro s.
 ## 12 - Esame (meta)
 
 D: Quale appello e quale formato dell'esame?
-R: Appello 2027-02-01. Scritto + probabile orale; il progetto RISC-TO può essere argomento dell'orale. [DA VERIFICARE struttura, tabelle ammesse]
+R: Appello 2027-02-01. Tre parti in presenza: E1 multipla su Moodle (0-8, ≥4), E2 lab su Moodle (0-10, ≥5 e ≥1/es.), O orale su tutto (0-14, sufficiente; può includere RISC-TO) (fonte: Moodle, `introduzione-corso-B.pdf`, p. 9). [DA VERIFICARE durata e tabelle ammesse]
 
 D: Quali lacune dichiarano gli appunti?
 R: Lab 7 (ricorsione) assente; niente teoria "ISA parte 3" dedicata; libro non letto (punti [libro]); figure/tabelle non estratte; nessun tema d'esame passato.

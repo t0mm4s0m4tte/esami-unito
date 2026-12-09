@@ -17,7 +17,12 @@ Nel Moodle di questa materia **non ci sono esami passati, simulazioni né eserci
 
 Teoria: [01 - Introduzione](01-introduzione-livelli-prestazioni.md), [12 - Cose da saper fare](12-cose-da-saper-fare-e-dubbi.md).
 
-Le slide `introduzione-corso-B.pdf` contengono lo schema dell'esame, che finora le note davano come ignoto ("scritto + probabile orale"). Dal testo estratto (lo schema è un diagramma di flusso, quindi l'estrazione è frammentata e va riletta sul PDF) risulta una prova in **tre parti**, con iscrizione unica all'appello. La prima, E1 (primo esonero), è un test **a risposta multipla** con punteggio da 0 a 8: servono almeno 4 punti per proseguire. La seconda, E2 (secondo esonero), consiste negli **esercizi di laboratorio** e vale da 0 a 10: serve E2 ≥ 5 *e* almeno un punto in ogni esercizio. La terza, O, è l'**orale**, un colloquio su tutti gli argomenti, che vale da 0 a 14. Sommando i massimi (8 + 10 + 14) si arriva a 32, coerente con il 30 e lode. Il diagramma contiene anche condizioni sull'orale ("sufficiente", "ritirato") che l'estrazione non permette di ricostruire. Il Lab 10 aggiunge, già nelle note, che il progetto RISC-TO "potrà essere argomento dell'esame orale". [DA VERIFICARE sul PDF: ordine delle prove, condizioni esatte di passaggio e come si combinano i punteggi; per i corsi da 6 o 9 CFU la tabella rimanda a un "contattare il docente".]
+Le slide `introduzione-corso-B.pdf` (p. 9) contengono il diagramma di flusso dell'esame (in presenza), che prevede iscrizione unica all'appello (per 6 o 9 CFU; per "Altri casi" rimanda a "Contattare il docente di teoria") e **tre parti in sequenza**:
+1. **E1 (Esonero 1)** — giorno dell'appello su Moodle, domande a risposta multipla, punteggio 0-8; serve `E1 ≥ 4` per proseguire.
+2. **E2 (Esonero 2)** — giorno dell'appello su Moodle, esercizi di laboratorio, punteggio 0-10; serve `E2 ≥ 5 AND ≥ 1 punto per esercizio` per proseguire.
+3. **O (Orale)** — dopo la correzione di E2, colloquio su *tutti gli argomenti*, punteggio 0-14; serve `Orale ≥ sufficiente` per superare l'esame ("Congratulazioni!").
+
+Se una qualsiasi delle tre condizioni non è soddisfatta, il diagramma verifica se lo studente si è **ritirato durante E1 o E2**: in caso affermativo l'esito è "Ritirato", altrimenti è "Insufficiente" (fonte: Moodle, `introduzione-corso-B.pdf`, p. 9). Sommando i massimi (8 + 10 + 14) si arriva a 32, coerente con il 30 e lode. Il Lab 10 aggiunge che il progetto RISC-TO "potrà essere argomento dell'esame orale".
 
 Altre regole delle stesse slide: il corso B è per i cognomi E-O e non sono permessi passaggi di corso; la valutazione del corso va compilata prima di potersi iscrivere all'esame; il voto va accettato entro 5 giorni; il libro di testo (Patterson-Hennessy, 2a ed.) non è sostituito dalle slide. La `ReadingMap.pdf` dice cosa leggere sul libro: capitolo 2 (da 2.1 a 2.10, 2.12, 2.13, 2.15), capitolo 3 (3.1 e 3.2) e l'appendice A per i sistemi digitali; capitolo 4 (da 4.1 a 4.4) e le appendici B.1-B.2 per il processore; capitolo 5 (da 5.1 a 5.4) per la gerarchia di memoria; per I/O ed eccezioni le sezioni 1.4, 4.9, 5.2, 5.11, 5.14 e 6.9.
 
@@ -111,7 +116,7 @@ Il file `ArchElab_RISC-TO_Labs_9_10.cv` è un progetto CircuitVerse (JSON) che c
 | slide Lab 6 `mcm` | `s1` usato senza salvarlo | `s1` passa da 777 a 24 | temporaneo `t*` oppure salvare `s1` |
 | slide Lab 3 Es. 3 | `R = 1` iniziale | N = 0 e N = 1 danno 1; N = 8 dà 34 | sapere che calcola il termine N+1 |
 | slide Lab 4 Es. 8 (bubble) | `for (i < size)` accede a `array[size]`; `chance` invece di `change` | già segnalato nel file 11; la mia versione con `size - 1` ordina correttamente | limite `size - 1` |
-| slide Lab 4 (esempio) | `lw t1, 1(t0)` con offset non allineato | non provato in RARS | offset multipli di 4 [DA VERIFICARE] |
+| slide Lab 4 (esempio) | `lw t1, 1(t0)` con offset non allineato | confermato refuso nella slide (sopra riporta `lw -> word aligned`; fonte: Moodle, `Labs_4-v2.0.pdf`, p. 2) | offset multipli di 4 |
 | `triangle.S` | `s0` frame pointer sovrascritto; corretto solo per `b ≥ 1` | letto, non è un errore di risultato | commento fuorviante |
 
 ## Cosa resta da integrare
@@ -125,6 +130,6 @@ Il file `ArchElab_RISC-TO_Labs_9_10.cv` è un progetto CircuitVerse (JSON) che c
 
 ## Dubbi
 
-- [DA VERIFICARE] Struttura dell'esame (E1, E2, O) e condizioni di passaggio, sul PDF `introduzione-corso-B.pdf` (figura).
-- [DA VERIFICARE] Se all'esame di laboratorio (E2) il simulatore sia RARS standard o il fork di Drago indicato dal Lab 1.
+- ~~Struttura dell'esame (E1, E2, O) e condizioni di passaggio~~: verificato sul PDF `introduzione-corso-B.pdf` (p. 9, vedi §1).
+- Simulatore per E2: `Labs_1-v2.0.pdf` (p. 5) indica esplicitamente la fork `https://github.com/idrago/rars` ("usare la nostra 'fork' – vi aiuterà per l'esame!") (fonte: Moodle, `Labs_1-v2.0.pdf`, p. 5).
 - [INT] Tutti i conteggi di istruzioni "eseguite" dipendono dalla soluzione scelta e dal contorno; quelli della tabella sono per le soluzioni del file 11.
