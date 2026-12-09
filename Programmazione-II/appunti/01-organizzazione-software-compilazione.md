@@ -98,4 +98,4 @@ Il Moodle non contiene esami passati, ma il [file 09](09-esercizi-ed-esami-svolt
 - Elencare le 4 fasi del compilatore e cosa produce ciascuna.
 
 ## Dubbi
-Esistono le direttive `#ifndef/#define` (include guard)? La slide dice "altre direttive al preprocessore: a Sistemi Operativi", quindi non sono trattate; [DA VERIFICARE] se servono. Resta aperta anche la questione delle modalità d'esame 2026-27 (vedi sopra) [DA VERIFICARE].
+Esistono le direttive `#ifndef/#define` (include guard)? Le slide di teoria dicono "altre direttive al preprocessore: a Sistemi Operativi", quindi non sono trattate a teoria, ma sono effettivamente usate negli header del laboratorio, ad esempio `#ifndef LIST_REC_H` (fonte: Moodle, `Prog2-LAB/list-rec.h`). Resta aperta anche la questione delle modalità d'esame 2026-27 (vedi sopra) [DA VERIFICARE].

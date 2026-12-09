@@ -107,4 +107,4 @@ Gli esempi di lezione su struct e puntatori sono eseguiti e commentati nel [file
 - Usare e riconoscere errori su union / tagged union; spiegare unione vs prodotto cartesiano.
 
 ## Dubbi
-Le regole esatte di allineamento per il padding non sono nelle slide (c'è solo l'esempio con char, char, int = 8): [DA VERIFICARE]. Nell'esempio della slide `nome2.paese = USA` ma poi si scrive su `nome1.n.NU`: probabile refuso della slide.
+Le regole esatte di allineamento per il padding non sono nelle slide (c'è solo l'esempio con char, char, int = 8), ma nello standard C ogni campo è allineato al proprio requisito naturale (di norma pari alla dimensione in byte, con eventuale padding interno), il primo campo è sempre a offset 0, e la dimensione totale della `struct` viene arrotondata con eventuale *trailing padding* a un multiplo dell'allineamento del campo più restrittivo (fonte: https://en.cppreference.com/w/c/language/object#Alignment). Nell'esempio della slide `nome2.paese = USA` ma poi si scrive su `nome1.n.NU`: probabile refuso della slide.

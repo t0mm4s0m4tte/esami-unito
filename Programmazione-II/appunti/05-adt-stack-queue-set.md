@@ -57,7 +57,7 @@ int pop(stack *s) {
 int peek(stack s) { int r = NOVALUE; if (!empty(s)) r = s->dato; return r; }
 ```
 Compilazione: `gcc -o stack stack.c liste.c`.
-[DA VERIFICARE] nella slide `pop` il nodo `top` restituito da `del_testa` è usato dopo la cancellazione: dipende da come `del_testa` fa/non fa `free` (qui non mostrato). Se `del_testa` libera il nodo, `top->dato` è un use-after-free.
+Confermato nelle slide: in `pop` il nodo `top` restituito da `del_testa` è usato dopo la cancellazione (`top = del_testa(s); result = top->dato;`, fonte: Moodle, `7_ADT (code-stack-set)-6-1-49.pdf`, p. 31); il comportamento dipende da come `del_testa` gestisce la `free` (non mostrata). Se `del_testa` libera il nodo, `top->dato` è un use-after-free.
 
 ### Implementazione con array
 Con l'array la capienza è fissa (`MAX`) e basta un contatore: `top` è la prossima cella libera, quindi lo stack è vuoto quando `top == 0` e pieno quando `top == MAX`. Push scrive in `dato[top]` e poi incrementa; pop decrementa e legge `dato[top-1]`.
@@ -111,7 +111,7 @@ int dequeue(queue *Q) {
 ```
 Il contatore `num` serve a distinguere la coda piena da quella vuota, perché con `head == tail` le due situazioni sarebbero ambigue. `empty`, `full` e `peek` sono lasciati per esercizio; peek è simile a dequeue ma senza modificare, e la coda è passata per valore.
 
-[DA VERIFICARE] coerenza di `init`: con `tail=0` iniziale e `enqueue` che incrementa **prima** di scrivere, la prima cella scritta è la 1 e head=0 punterebbe a una cella vuota. Per essere coerente con "tail = ultimo pieno" `init` dovrebbe porre `tail = MAX-1` (oppure `enqueue` scrive in `tail` e poi incrementa). Le slide mostrano anche `succ(Q->tail, MAX)` con due argomenti mentre `succ` ne ha uno: refuso. Usa la versione coerente all'esame.
+Confermato nelle slide (fonte: Moodle, `7_ADT (code-stack-set)-48-73.pdf`, pp. 3-5): `init` pone `tail=0` ed `enqueue` incrementa **prima** di scrivere, quindi la prima cella scritta è la 1 e `head=0` punterebbe a una cella vuota. Per essere coerente con "tail = ultimo pieno" `init` dovrebbe porre `tail = MAX-1` (oppure `enqueue` scrive in `tail` e poi incrementa). Inoltre a p. 5 `enqueue` chiama `succ(Q->tail, MAX)` con due argomenti mentre `succ(int i)` a p. 4 ne ha uno: refuso delle slide. Usa la versione coerente all'esame.
 
 ### Lista con head e tail
 Con una lista si tengono due puntatori: `head` per togliere e `tail` per aggiungere in $O(1)$, senza dover scorrere la lista. La coda è vuota quando `head` è NULL e non è mai piena. Nell'enqueue l'**ordine** è importante: prima si aggancia il nuovo nodo dopo la vecchia tail e solo dopo si sposta `tail`; l'ordine invertito (`Q->tail = nuovo; Q->tail->next = nuovo;`) è un errore.
@@ -136,7 +136,7 @@ int dequeue(queue *Q) {
   return result;
 }
 ```
-[DA VERIFICARE] nelle slide `dequeue` non mostra `Q->num--` né il reset di `tail` a NULL quando la coda diventa vuota: sono da aggiungere (altrimenti `tail` resta un puntatore a nodo liberato).
+Confermato nelle slide (fonte: Moodle, `7_ADT (code-stack-set)-48-73.pdf`, pp. 18-20): `dequeue` non mostra `Q->num--`, né `free(tmp)`, né il reset di `tail` a `NULL` quando la coda diventa vuota: sono da aggiungere (altrimenti `tail` resta un puntatore a nodo liberato).
 
 ## Set e multiset
 Un set è una raccolta **senza ordinamento**: non esistono un primo e un ultimo elemento. Nel **multiset** (bunch) lo stesso elemento può comparire più volte ({0,1,0,3,4,1,1}), nel **set** ogni elemento compare al più una volta ({3,2,1,5}). L'interfaccia è la stessa, e cambia solo `aggiungi`, che nel set inserisce soltanto se l'elemento è assente. Le operazioni sono:

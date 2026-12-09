@@ -73,7 +73,7 @@ D: Specifica e invariante dell'insertion sort.
 R: $P_{IN}$: n>=0. $P_{OUT}$: arr[0..n-1] ordinato con gli stessi elementi di arr'. Invariante: a[0..i-1] ordinato.
 
 D: Scrivi insertionSort usando scambia.
-R: for(i=1;i<n;i++) insertion(arr,i); con insertion: while(i>0 && arr[i-1]>arr[i]){ scambia(arr,i-1,i); i--; } [DA VERIFICARE] forma esatta di insertion usata dalla docente (non è nelle slide).
+R: for(i=1;i<n;i++) insertion(arr,i); con insertion: while(i>0 && arr[i-1]>arr[i]){ scambia(arr,i-1,i); i--; } [ASSUNZIONE: da verificare — forma esatta di insertion non presente nelle slide di teoria].
 
 D: Quali sono i tipi di errore nel codice per gravità?
 R: Logica (gravissimi), casi saltati (es. stringa vuota), condizioni di uscita sbagliate; la sintassi è poco grave perché la segnala il compilatore.
@@ -87,7 +87,7 @@ D: Quanto vale sizeof(struct prova) con struct prova { char x; char y; int z; }?
 R: 8 (padding), non 6. Usare sempre sizeof(tipo), mai la somma dei campi.
 
 D: Perché la dimensione di una struct non è la somma dei campi?
-R: Il compilatore inserisce byte di padding per allineare i campi (memoria allocata a gruppi di 4, 8 o 16 byte). Regole esatte: [DA VERIFICARE], nelle slide c'è solo l'esempio char,char,int = 8.
+R: Il compilatore inserisce byte di padding per allineare ogni campo al proprio requisito naturale (primo campo a offset 0, eventuale padding interno e trailing padding fino a un multiplo dell'allineamento del campo più restrittivo; fonte: https://en.cppreference.com/w/c/language/object#Alignment). Nelle slide c'è l'esempio char,char,int = 8.
 
 D: In che ordine sono allocati i campi di una struct?
 R: Nell'ordine di dichiarazione.
@@ -201,7 +201,7 @@ R: Cima = testa; push = inserzione in testa; pop = cancellazione dalla testa; em
 D: Perché pop restituisce NOVALUE?
 R: Per segnalare "nulla da togliere" con una costante fuori dal range significativo; il chiamante controlla result != NOVALUE.
 
-D: Nello stack con lista, pop usa top->dato dopo del_testa: che problema c'è? [DA VERIFICARE]
+D: Nello stack con lista, pop usa top->dato dopo del_testa: che problema c'è? (fonte: Moodle, 7_ADT (code-stack-set)-6-1-49.pdf, p. 31)
 R: Se del_testa fa free del nodo, top->dato è un use-after-free. Salvare il dato prima di liberare.
 
 D: Stack con array: struttura, empty e full.
@@ -228,7 +228,7 @@ R: Con head == tail piena e vuota sarebbero ambigue; num conta gli elementi (emp
 D: Scrivi enqueue e dequeue della coda circolare (slide).
 R: enqueue: if(!full(*Q)){ Q->tail=succ(Q->tail); Q->dato[Q->tail]=el; Q->num++; }. dequeue: if(!empty(*Q)){ result=Q->dato[Q->head]; Q->head=succ(Q->head); Q->num--; }
 
-D: Coda circolare: init con head=tail=0 ed enqueue che incrementa tail prima di scrivere: è coerente? [DA VERIFICARE]
+D: Coda circolare: init con head=tail=0 ed enqueue che incrementa tail prima di scrivere: è coerente? (fonte: Moodle, 7_ADT (code-stack-set)-48-73.pdf, pp. 3-5)
 R: No: la prima cella scritta sarebbe la 1 e head=0 punterebbe a una cella vuota. Coerente: tail = MAX-1 in init, oppure enqueue scrive in tail e poi incrementa. Le slide hanno anche succ(Q->tail, MAX) con 2 argomenti: refuso.
 
 D: Coda con lista: perché si tengono head e tail?
@@ -237,7 +237,7 @@ R: head per togliere e tail per aggiungere in $O(1)$ senza scorrere la lista. Vu
 D: Enqueue con lista: qual è l'ordine corretto?
 R: Q->tail->next = nuovo; poi Q->tail = nuovo; (prima aggancia, poi sposta tail). Se la coda è vuota: head = tail = nuovo.
 
-D: Dequeue con lista: cosa manca nelle slide? [DA VERIFICARE]
+D: Dequeue con lista: cosa manca nelle slide? (fonte: Moodle, 7_ADT (code-stack-set)-48-73.pdf, pp. 18-20)
 R: Q->num-- e il reset di tail a NULL quando la coda diventa vuota (altrimenti tail punta a un nodo liberato). Il free del nodo c'è.
 
 D: Differenza tra set e multiset?
@@ -303,10 +303,10 @@ D: Scrivi rimuovi_tutto.
 R: if(T) if(*T){ rimuovi_tutto(&(*T)->left); rimuovi_tutto(&(*T)->right); free(*T); *T=NULL; }
 
 D: DFS con stack esplicito: ordine di push dei figli e perché.
-R: while(!empty(s)){ cur=pop(s); visita; if(cur->right) push(right); if(cur->left) push(left); } Prima il destro, così il sinistro esce per primo (preorder). Le slide hanno condizioni e push incrociati: [DA VERIFICARE] refuso.
+R: while(!empty(s)){ cur=pop(s); visita; if(cur->right) push(right); if(cur->left) push(left); } Prima il destro, così il sinistro esce per primo (preorder). Le slide hanno il refuso con condizioni e push incrociati (fonte: Moodle, 8_alberi-39-86.pdf, p. 31).
 
 D: BFS: struttura dati e ordine sull'albero d'esempio.
-R: Coda FIFO: enqueue(radice); while(!empty){ n=dequeue; visita; enqueue left; enqueue right; } Ordine per livelli: A B C D E F G H. [DA VERIFICARE] il PDF si interrompe prima della fine della simulazione (ordine dedotto dall'algoritmo).
+R: Coda FIFO: enqueue(radice); while(!empty){ n=dequeue; visita; enqueue left; enqueue right; } Ordine per livelli: A B C D E F G H (il PDF si interrompe a p. 48 dopo enqueue(F), ordine finale dedotto dallo schema a p. 41; fonte: Moodle, 8_alberi-39-86.pdf, pp. 41-48).
 
 D: Scrivi conta_nodi e altezza (profondità, vuoto = -1) di un albero.
 R: conta: if(!T) return 0; return 1+conta(T->left)+conta(T->right). Altezza: if(!T) return -1; return 1+max(h(left),h(right)).
@@ -358,7 +358,7 @@ R: Interi: restituisce -1 se *(int*)x < *(int*)y, 0 se uguali, 1 altrimenti. Str
 D: Cosa permette di riusare lo stesso funzioni.h con due implementazioni?
 R: main e codice dell'albero restano invariati: si compila con funzioni.c per interi o per stringhe (gcc main.c funzioni.c). I nomi crea/stampa/conf sono il collegamento.
 
-D: Qual è la firma corretta di crea in funzioni.h? [DA VERIFICARE]
+D: Qual è la firma corretta di crea in funzioni.h? (fonte: Moodle, 9_puntatori_fz-1.pdf, pp. 40-46)
 R: void *crea(); (la slide ha anche void crea(), refuso). Il free del dato generico oltre al nodo non è esplicitato nelle slide.
 
 ## 08 - Lettura e scrittura su file
@@ -378,7 +378,7 @@ R: Es. "nome: %s id: %d\n": il testo letterale deve corrispondere a quanto scrit
 D: Scrivi il guscio per leggere interi da dati.txt e sommarli.
 R: fp=fopen("dati.txt","r"); if(fp!=NULL){ while(fscanf(fp,"%d",&x)==1) sum+=x; fclose(fp);} else printf("Errore: file inesistente");
 
-D: Perché while(!feof(fp)) con fscanf può dare una lettura in più? [DA VERIFICARE]
+D: Perché while(!feof(fp)) con fscanf può dare una lettura in più? (fonte: https://en.cppreference.com/w/c/io/fscanf)
 R: Se il file termina con uno spazio finale (fprintf "%d "), feof non è ancora vera dopo l'ultimo numero: l'ultima fscanf fallisce e temp resta ripetuto, cont sbagliato. Più robusto: while(fscanf(fp,"%d",&temp)==1).
 
 D: Cosa succede a un file aperto con "w" se esisteva già?

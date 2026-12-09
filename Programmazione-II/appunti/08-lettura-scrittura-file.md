@@ -61,7 +61,7 @@ FILE *fp = fopen("dati.txt", "w");      /* [slide: manca il controllo fp != NULL
 for (i = 0; i < 7; i++) { printf("%d, temp? ", i); scanf("%d", &temp); fprintf(fp, "%d ", temp); }
 fclose(fp);
 ```
-Un'osservazione mia, non presente sulle slide [DA VERIFICARE con la docente]: con `fprintf(fp,"%d ",...)` c'è uno spazio finale, quindi `while(!feof(fp))` può fare una lettura in più (ultimo `temp` ripetuto, `cont` sbagliato). Più robusto è `while (fscanf(fp,"%d",&temp) == 1)`.
+Un'osservazione tecnica non presente sulle slide: con `fprintf(fp,"%d ",...)` c'è uno spazio finale, e poiché `feof()` diventa vero solo *dopo* un tentativo di lettura oltre EOF, `while(!feof(fp))` esegue un'iterazione in più (ultimo `temp` ripetuto, `cont` sbagliato). Lo schema robusto in C è `while (fscanf(fp,"%d",&temp) == 1)` (fonte: https://en.cppreference.com/w/c/io/fscanf).
 
 Il terzo esempio lascia scegliere all'utente se leggere o scrivere, e mostra l'uso del testo letterale nel formato di `fscanf`:
 ```c
@@ -82,4 +82,4 @@ L'applicazione dei file è il `main` del **canile** ([file 09 §8](09-esercizi-e
 - Generalizzare il termometro a un numero variabile di temperature (es. scrivere prima il conteggio o leggere fino a fine file); il cruscotto va modificato?
 
 ## Dubbi
-Cosa succede se i dati non corrispondono al pattern di `fscanf`: la docente lo lascia come prova sperimentale. [DA VERIFICARE]
+Cosa succede se i dati non corrispondono al pattern di `fscanf`: la docente lo lascia come prova sperimentale. Per lo standard C si verifica un *matching failure*: `fscanf` interrompe la lettura, restituisce il numero di campi già assegnati (`0` se fallisce sul primo) e lascia il carattere non valido nello stream senza attivare `feof`; dentro `while(!feof(fp))` ciò provoca un ciclo infinito (fonte: https://en.cppreference.com/w/c/io/fscanf).

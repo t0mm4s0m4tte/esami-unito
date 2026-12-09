@@ -30,7 +30,7 @@ Le misure sono quattro:
 - la **profondità dell'albero** è la massima profondità dei nodi, quindi 0 se c'è solo la radice e **-1 per l'albero vuoto**;
 - il **grado** di un nodo è il numero dei suoi figli.
 
-Un albero di grado N si dice **completo** se tutte le foglie sono a profondità N e tutti gli interni hanno N figli (formulazione della slide; [DA VERIFICARE] il testo parla di "profondità N" ma per albero binario completo di profondità h intende grado 2 - ambiguità della slide). Un **albero degenere** ha tutti i nodi con al più un figlio e quindi si riduce a una lista. Infine la **definizione ricorsiva**: un albero o è vuoto o è un nodo con successori che sono alberi (al più 2 per noi). Questa definizione è ciò che rende naturali le funzioni ricorsive sugli alberi, come già per le liste.
+Un albero di grado N si dice **completo** se tutte le foglie sono a profondità N e tutti gli interni hanno N figli (formulazione testuale della slide, fonte: Moodle, `8_alberi-1-36.pdf`, p. 23: la slide usa `N` sia per il grado sia per la profondità, generando un'ambiguità). Un **albero degenere** ha tutti i nodi con al più un figlio e quindi si riduce a una lista. Infine la **definizione ricorsiva**: un albero o è vuoto o è un nodo con successori che sono alberi (al più 2 per noi). Questa definizione è ciò che rende naturali le funzioni ricorsive sugli alberi, come già per le liste.
 
 ## Albero ordinato / BST
 Se i valori dei nodi sono ordinabili, si possono disporre in modo che per ogni nodo n con figli i valori nel sottoalbero sinistro siano < valore(n) < i valori nel sottoalbero destro. Un albero binario ordinato così è un **albero binario di ricerca** (BST). Il vantaggio è che per cercare un valore si sa a ogni nodo da che parte andare; il vincolo è che ogni operazione che modifica l'albero deve lasciarlo ordinato.
@@ -127,7 +127,7 @@ while (!empty(q)) {
   if (nodo->right) enqueue(q, nodo->right);
 }
 ```
-L'ordine sull'albero d'esempio è A B C D E F G H (per livelli). [DA VERIFICARE] il PDF si interrompe prima della fine della simulazione: l'ordine finale è dedotto dall'algoritmo.
+L'ordine sull'albero d'esempio è A B C D E F G H (per livelli): confermato che il PDF si interrompe a p. 48 dopo `enqueue(F)`, quindi l'ordine finale è dedotto dallo schema dell'algoritmo a p. 41 (fonte: Moodle, `8_alberi-39-86.pdf`, pp. 41-48).
 
 ## Esercizi svolti collegati
 
@@ -141,4 +141,4 @@ Il laboratorio sugli alberi ([file 09 §4](09-esercizi-ed-esami-svolti.md#4-il-l
 - Esercizi tipo: contare foglie, nodi con un solo figlio, massimo/minimo in BST (min = scendere sempre a sinistra).
 
 ## Dubbi
-La rimozione di un singolo nodo da un BST (con riposizionamento) non è trattata nelle slide: [DA VERIFICARE] se richiesta. Il titolo di 8_Alberi_pt3 anticipa "strumenti avanzati per la gestione della memoria" (nodo generico): vedi file 07.
+La rimozione di un singolo nodo da un BST (con riposizionamento) non è trattata nelle slide di teoria (che mostrano solo `rimuovi_tutto` di un sottoalbero, fonte: Moodle, `8_alberi-87-120.pdf`, pp. 11-26), ma è implementata nel laboratorio tramite `removeTree` (fonte: Moodle, `Prog2-LAB/tree.c`). Il titolo di 8_Alberi_pt3 anticipa "strumenti avanzati per la gestione della memoria" (nodo generico): vedi file 07.

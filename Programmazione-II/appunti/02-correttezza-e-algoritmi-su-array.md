@@ -103,7 +103,7 @@ void insertion(int arr[], int i) {
   while (i > 0 && arr[i-1] > arr[i]) { scambia(arr, i-1, i); i--; }
 }
 ```
-[DA VERIFICARE] la forma esatta di `insertion` usata dalla docente; bubble sort e selection sort sono solo nominati ("insertion, bubble, selection") ma non svolti nelle slide disponibili: per l'esame ripasso dal libro di Programmazione 1.
+[ASSUNZIONE: da verificare — la forma esatta di `insertion` usata dalla docente non è riportata nelle slide di teoria e nella trascrizione del 24/02/2025 viene solo accennata insieme a bubble sort e selection sort]; per l'esame ripasso dal libro di Programmazione 1.
 
 ## Esercizi svolti collegati
 

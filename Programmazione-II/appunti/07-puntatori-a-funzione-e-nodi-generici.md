@@ -103,4 +103,4 @@ Per i puntatori a funzione non ci sono esercizi nel Moodle. Per i nodi generici 
 - Spiegare il vantaggio: stesso codice di algoritmi per tipi diversi.
 
 ## Dubbi
-La slide usa `void crea();` nel .h del primo esempio e `void *crea();` altrove: la versione corretta è `void *crea();` perché restituisce il dato. Non sono mostrati qsort/bsearch o altri usi della libreria standard con puntatori a funzione: [DA VERIFICARE] se trattati. Infine la liberazione della memoria del `dato` generico (free del dato oltre al nodo) non è esplicitata.
+La slide usa `void crea();` nel `.h` del primo esempio (refuso a p. 40) e `void *crea();` altrove (pp. 41-42, 45-46): la versione corretta è `void *crea();` perché restituisce il dato (fonte: Moodle, `9_puntatori_fz-1.pdf`, pp. 40-46). `qsort` e `bsearch` non compaiono né nelle slide né nelle trascrizioni del corso. Infine la liberazione della memoria del `dato` generico (free del dato oltre al nodo) non è esplicitata.
