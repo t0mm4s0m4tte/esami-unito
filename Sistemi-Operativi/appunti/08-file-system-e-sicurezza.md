@@ -100,5 +100,6 @@ Permessi, allocazione dei file e sicurezza non hanno esercizi nel materiale Mood
 - Eseguire un RSA con numeri piccoli.
 
 ## Dubbi
-- [DA VERIFICARE] Mancano nel doc: directory (single/two-level/tree/grafo aciclico), mount, free-space management (bitmap, free list), journaling/log-structured, VFS, link hard/soft, open-file tables. Controllare le slide (Cap 13-14 del libro).
+- Quasi tutti questi argomenti sono coperti nelle slide ufficiali: directory (single/two-level/tree/grafo aciclico, pp. 25-31), mount (pp. 34-37), open-file tables (p. 8) e link (pp. 31, 33) in `Cap_13_compressed.pdf`; free-space management (bit vector/bitmap, free list, pp. 31-33) e log-structured/journaling (p. 43) in `Cap_14_compressed.pdf` (fonte: Moodle). VFS non compare nelle slide di Cap. 14.
 - Il doc dice che per il modello ACL "non sono evidenziati svantaggi": è un limite della fonte, non una proprietà.
+

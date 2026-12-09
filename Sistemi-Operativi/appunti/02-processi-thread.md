@@ -86,4 +86,5 @@ Due esercizi usano questo file. Nella prova scritta dimostrativa del 25/12/2024 
 - Spiegare come Linux crea thread (clone + flag).
 
 ## Dubbi
-- [DA VERIFICARE] Nelle fonti manca la parte su stati, PCB e context switch (Cap 3 del libro): decidere se serve integrarla.
+- La parte su stati del processo, PCB e context switch (Cap. 3) è presente nelle slide ufficiali (fonte: Moodle, `Cap_03_compressed.pdf`, pp. 7-9, 19) ed è richiesta nella prova scritta dimostrativa (`20241225_Scritto-prova.pdf`, p. 1).
+

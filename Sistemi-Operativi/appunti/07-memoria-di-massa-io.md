@@ -86,5 +86,6 @@ Il disk scheduling, DMA/polling/interrupt e il sottosistema I/O del kernel non h
 - Distinguere buffering/caching/spooling; bloccante/non bloccante/asincrono.
 
 ## Dubbi
-- [DA VERIFICARE] Cap 11 del libro (struttura HDD/SSD, formattazione, RAID, gestione swap) non presente nel doc: controllare programma ufficiale / slide.
+- Il Cap. 11 è esplicitamente nel programma ufficiale (`Cap_00_compressed.pdf`, p. 15) ed è coperto nelle slide: struttura HDD (p. 9), NVM/SSD (p. 29), formattazione (pp. 11, 30), gestione swap (pp. 33-34) e strutture RAID (pp. 35-40) (fonte: Moodle, `Cap_11_compressed.pdf`).
 - Direzione iniziale della testina: nelle fonti SCAN parte verso 0; in esercizi d'esame di solito è specificata.
+

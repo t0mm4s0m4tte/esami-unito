@@ -81,4 +81,5 @@ La prova scritta dimostrativa del 25/12/2024 ([file 11 §1, esercizio 2](11-eser
 - Monitor + condition variable: signal and wait vs signal and continue.
 
 ## Dubbi
-- [DA VERIFICARE] Le fonti non riportano il codice completo di produttore/consumatore, readers-writers e DiningPhilosophers (solo descrizioni): ricostruito/da riscrivere a mano dal libro.
+- Il codice completo di produttore/consumatore (bounded-buffer), readers-writers e Dining Philosophers è riportato nelle slide ufficiali del corso (fonte: Moodle, `Cap_07_compressed.pdf`, pp. 5-15).
+

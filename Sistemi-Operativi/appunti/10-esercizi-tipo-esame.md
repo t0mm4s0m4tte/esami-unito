@@ -1,6 +1,6 @@
 # 10 - Esercizi tipo e cheat-sheet d'esame
 
-**Nota**: i testi d'esame reali NON sono nelle fonti. Gli esercizi sotto sono costruiti sugli esempi/algoritmi delle fonti e svolti da me (`[INT]`): servono ad allenare le procedure. Struttura reale dell'esame **[DA VERIFICARE]** (scritto/orale/prova di laboratorio): chiedere al docente.
+**Nota**: i testi d'esame reali NON sono nelle fonti (salvo la prova dimostrativa analizzata in [11](11-esercizi-ed-esami-svolti.md)). Gli esercizi sotto sono costruiti sugli esempi/algoritmi delle fonti e svolti da me (`[INT]`): servono ad allenare le procedure. Struttura ufficiale dell'esame: prova di laboratorio obbligatoria (voto ≥ 18, peso 1/3, prerequisito per lo scritto) + prova scritta obbligatoria (voto ≥ 18, peso 2/3, max 3 consegne/anno) + orale facoltativo (sconsigliato se < 25/30, o su richiesta del docente) (fonte: Moodle, `Cap_00_compressed.pdf`, pp. 5-6).
 
 ## Procedure da saper eseguire (con esempio svolto)
 Questa sezione raccoglie, argomento per argomento, la procedura da seguire e un caso numerico già risolto. Serve a ricordare il metodo, non a sostituire la teoria dei file precedenti, a cui si rimanda per i dettagli.
@@ -54,5 +54,6 @@ Il Moodle ha poi fornito un testo reale, la prova scritta dimostrativa del 25/12
 - Simmetrica vs asimmetrica; firma digitale; buffer overflow.
 
 ## Dubbi globali
-- [DA VERIFICARE] Programma ufficiale: il doc "Argomenti dei Corsi - II Anno" elenca Teoria Cap 1-14 e 16 (no Cap 15) + Lab 01-11; tutti i capitoli risultano barrati (completati) dallo studente.
-- [DA VERIFICARE] Modalità d'esame (scritto con esercizi? prova di programmazione C? orale?) e peso della parte di laboratorio.
+- Programma ufficiale: le slide introduttive confermano Teoria Cap. 1-14, 16 e 17 (con Cap. 15 e 18-21 tra parentesi quadre come opzionali; sul Moodle sono presenti gli slidedeck Cap. 01-14 e 16) + Lab 01-11 (fonte: Moodle, `Cap_00_compressed.pdf`, pp. 14-17).
+- Modalità d'esame: prova di laboratorio obbligatoria (≥ 18/30, peso 1/3, necessaria per accedere allo scritto), prova scritta obbligatoria (≥ 18/30, peso 2/3, max 3 consegne per anno accademico) e prova orale facoltativa (su richiesta dello studente, sconsigliata se < 25/30, oppure su richiesta del docente) (fonte: Moodle, `Cap_00_compressed.pdf`, pp. 5-6).
+

@@ -35,7 +35,7 @@ Convenzione: `[INT]` = integrazione standard o calcolo mio, **non** presente nel
 7. **Lab**: programmi C con fork/exec/wait, pipe/dup2, FIFO, sigaction, msg queue, semop, shm; script bash.
 8. **Teoria**: confronti (shm vs msg, modelli thread, microkernel vs monolitico, polling/interrupt/DMA, simmetrica vs asimmetrica).
 
-## Lacune delle fonti (da colmare con libro/slide) - [DA VERIFICARE]
+## Lacune delle fonti (verificate sulle slide Moodle)
 Le fonti lasciano scoperti alcuni punti, da integrare con libro e slide:
 - **Cap 3**: stati del processo, PCB, context switch e creazione/terminazione in generale (c'è solo la parte UNIX nel Lab 03);
 - **Cap 10**: gestione del page fault, copy-on-write, EAT con page fault, allocazione proporzionale, kernel memory;
@@ -52,3 +52,4 @@ Le fonti contengono qualche imprecisione:
 
 ## Materiale Moodle (esami ed esercizi)
 Il file [11](11-esercizi-ed-esami-svolti.md) integra il Moodle (`_moodle-raw/Sistemi-Operativi`). **Temi d'esame datati: ne esiste uno solo**, la "Prova Scritta 25 Dicembre 2024" di SO-B, dichiarata "a scopi puramente dimostrativi" (tre esercizi: processi 8 punti, sincronizzazione 8, memoria 7; senza soluzioni, svolta qui da me); le richieste d'esame dedotte per gli altri argomenti (scheduling, disco, file system) restano quindi `[DA VERIFICARE]` finché non c'è una traccia vera. Il Moodle del laboratorio T4 ha le esercitazioni su pipe/FIFO e code di messaggi con le soluzioni in C del docente (commentate nel file, con due difetti trovati: la corsa critica fra `write` e `sigsuspend` e l'`unlink` mancante), la traccia del progetto 2025/26 ("Servizio Mensa", voto minimo 18/30, peso 1/3) e le slide del turno T4 sul progetto, sul confronto POSIX contro System V e su gdb. La lacuna "stati del processo, PCB, context switch" del Cap. 3, indicata sopra, è colmata dalle slide `Cap_03` (il PCB è chiesto nella prova dimostrativa). Il codice C non è stato compilato né eseguito. Le sedici dispense di teoria e il testo sulla concorrenza (`20250301_Calcolo_ParDistr.pdf`) non contengono esercizi e non sono stati riletti riga per riga. I quiz Moodle non sono stati scaricati.
+

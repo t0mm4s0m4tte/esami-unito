@@ -87,5 +87,6 @@ L'esercizio 3 della prova scritta dimostrativa del 25/12/2024 ([file 11 §1](11-
 - Spiegare thrashing e working set.
 
 ## Dubbi
-- [DA VERIFICARE] Il doc non copre: valid/invalid bit nel demand paging, passi della gestione del page fault, copy-on-write, $EAT = (1-p)\cdot ma + p\cdot t_{fault}$, allocazione proporzionale, kernel memory (slab/buddy). Chiedere se sono nel programma o controllare le slide "Slide Deck - Teoria".
+- Tutti questi argomenti sono presenti nelle slide ufficiali del corso: valid/invalid bit nel demand paging (pp. 10-12), passi della gestione del page fault (p. 14), copy-on-write (p. 22), $EAT = (1-p)\cdot ma + p\cdot t_{fault}$ (p. 19), allocazione proporzionale (pp. 45-46), allocazione memoria kernel con buddy system (pp. 63-64) e slab allocator (pp. 65-68) (fonte: Moodle, `Cap_10_compressed.pdf`).
 - Il valore 4 MB della tabella assume voci da 4 byte (esempio della fonte).
+

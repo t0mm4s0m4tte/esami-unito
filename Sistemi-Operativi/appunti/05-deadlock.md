@@ -84,4 +84,5 @@ Nella prova scritta dimostrativa del 25/12/2024 ([file 11 §1, esercizio 2](11-e
 - Distinguere stato sicuro / non sicuro / deadlock.
 
 ## Dubbi
-- Nessuno rilevante; [DA VERIFICARE] se all'esame esce il grafo con claim edges (poco sviluppato nelle fonti).
+- Nessuno rilevante; il grafo di allocazione delle risorse con claim edges (Resource-Allocation Graph Algorithm) è trattato esplicitamente nelle slide del corso (fonte: Moodle, `Cap_08_compressed.pdf`, pp. 20-21) ed è quindi in programma.
+

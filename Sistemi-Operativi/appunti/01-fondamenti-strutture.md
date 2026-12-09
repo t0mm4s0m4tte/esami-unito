@@ -103,5 +103,6 @@ Il materiale Moodle non contiene esercizi su interrupt, dual mode, system call e
 
 ## Dubbi
 Due punti da non dimenticare: il numero massimo di parametri nei registri e il refuso sul nome di un protocollo.
-- [DA VERIFICARE] Il doc dice "fino a 5 parametri nei registri" (sezione handmade): è un valore di esempio del libro? Non è un limite generale.
+- Il doc dice "fino a 5 parametri nei registri" (sezione handmade): è solo un valore d'esempio, non un limite generale; le slide elencano i tre metodi di passaggio parametri (registri, blocco/tabella in memoria, stack) senza fissare un limite numerico (fonte: Moodle, `Cap_02_compressed.pdf`, p. 18).
 - Typo nelle fonti: "XDL" dovrebbe essere XDR (External Data Representation) in Cap 3 (RPC).
+

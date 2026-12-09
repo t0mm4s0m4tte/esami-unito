@@ -81,5 +81,6 @@ Lo scheduling della CPU non ha esercizi nel materiale Moodle: la prova scritta d
 - Real-time: hard vs soft, due latenze.
 
 ## Dubbi
-- [DA VERIFICARE] Il doc non contiene esempi numerici oltre FCFS (24,3,3): gli altri esercizi vanno cercati nelle slide del corso "Slide Deck - Teoria" (Drive).
+- Oltre a FCFS (24,3,3), le slide del corso contengono esempi numerici completi con diagramma di Gantt per SRTF/SJF preemptive, Priority scheduling e Round Robin con `q = 4` (fonte: Moodle, `Cap_05_compressed.pdf`, pp. 10, 17, 19, 21).
 - Convenzione RR sui pari tempo (arrivo vs rientro in coda): chiedere cosa usa il docente.
+

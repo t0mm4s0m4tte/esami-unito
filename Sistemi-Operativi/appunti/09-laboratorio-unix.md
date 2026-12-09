@@ -179,7 +179,8 @@ Le esercitazioni ufficiali del laboratorio T4 sono in [file 11 §2](11-esercizi-
 - Comandi `gcc` per le fasi di build; scrivere un makefile; script bash con if/while/for e parametri.
 
 ## Dubbi
-- [DA VERIFICARE] Tabella segnali del doc usa numeri BSD/macOS (SIGSTOP=17, SIGCHLD=20, SIGUSR1=30); su Linux sono SIGSTOP=19, SIGCHLD=17, SIGUSR1=10. Usare sempre i nomi simbolici.
-- [DA VERIFICARE] "lseek su pipe -> errno=EPIPE": su Linux è normalmente `ESPIPE`.
+- La tabella dei segnali nelle slide di laboratorio usa effettivamente i numeri BSD/macOS (`SIGSTOP=17`, `SIGCHLD=20`, `SIGUSR1=30`; fonte: Moodle, `05-UNIX_Segnali.pdf`, pp. 19, 22, 24); su Linux x86 i numeri sono `SIGSTOP=19`, `SIGCHLD=17`, `SIGUSR1=10` (fonte: https://man7.org/linux/man-pages/man7/signal.7.html). Usare sempre i nomi simbolici.
+- "lseek su pipe -> `errno=EPIPE`": confermato che la slide di laboratorio riporta `errno=EPIPE` (fonte: Moodle, `06-PIPE_FIFO.pdf`, p. 17), ma secondo POSIX e Linux `lseek(2)` su pipe/FIFO/socket restituisce **`ESPIPE`** ("Illegal seek") (fonte: https://man7.org/linux/man-pages/man2/lseek.2.html).
 - Il doc descrive `ls -i` come "indice all'interno del disco": è l'**inode number**.
 - Nel doc mancano esempi completi di codice per Lab 08-10 (solo frammenti): rivedere i sorgenti del corso.
+

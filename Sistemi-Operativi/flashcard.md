@@ -50,7 +50,7 @@ D: Come avviene una system call e cosa sono API e ABI?
 R: Ogni syscall ha un numero; il kernel ha una tabella indicizzata dal numero; l'invocazione avviene tramite trap e al ritorno si ha un codice di stato. Il programmatore usa le API (Win32, POSIX, Java: semplicita e portabilita); l'ABI e l'interfaccia a livello binario (dimensione indirizzi, passaggio parametri, stack, formato librerie).
 
 D: Tre modi di passare i parametri a una syscall?
-R: Nei registri (veloce ma limitato); in un blocco di memoria il cui indirizzo e in un registro (Linux, Solaris); sullo stack. Nota [DA VERIFICARE]: "fino a 5 parametri nei registri" e un valore d'esempio, non un limite generale.
+R: Nei registri (veloce ma limitato); in un blocco di memoria il cui indirizzo e in un registro (Linux, Solaris); sullo stack. Nota: "fino a 5 parametri nei registri" e solo un valore d'esempio, non un limite generale; le slide elencano i tre metodi senza fissare un numero (fonte: Moodle, `Cap_02_compressed.pdf`, p. 18).
 
 D: Corrispondenze Windows - UNIX per le syscall.
 R: CreateProcess = fork()+exec(); CreateFile/ReadFile/WriteFile/CloseHandle = open/read/write/close; CreatePipe, CreateFileMapping/MapViewOfFile = pipe, shmget/mmap; SetFileSecurity = chmod/umask/chown.
@@ -189,7 +189,7 @@ D: Stesso esercizio [INT]: SRTF.
 R: Gantt: P1 0-2, P2 2-4, P3 4-5, P2 5-7, P4 7-11, P1 11-16. Waiting 9,1,0,2, media 3.00.
 
 D: Stesso esercizio [INT]: RR q=3.
-R: Gantt: P1 0-3, P2 3-6, P1 6-9, P3 9-10, P4 10-13, P2 13-14, P1 14-15, P4 15-16. Waiting 8,8,5,7, media 7.00. Convenzione: i nuovi arrivi entrano in coda prima del processo appena preempted [DA VERIFICARE con il docente].
+R: Gantt: P1 0-3, P2 3-6, P1 6-9, P3 9-10, P4 10-13, P2 13-14, P1 14-15, P4 15-16. Waiting 8,8,5,7, media 7.00. Convenzione: i nuovi arrivi entrano in coda prima del processo appena preempted [ASSUNZIONE: da verificare — le slide `Cap_05_compressed.pdf`, pp. 20-21, non specificano il tie-breaking per arrivi simultanei a fine quantum].
 
 D: Vero o falso: "SJF nonpreemptive e ottimo per il turnaround e anche per il response".
 R: Falso/impreciso: SJF e ottimo per il waiting medio; per il response il migliore e RR, a spese del turnaround.
@@ -245,7 +245,7 @@ D: Bounded buffer con semafori: scrivi la soluzione.
 R: mutex=1, full=0, empty=n. Produttore: wait(empty); wait(mutex); inserisci; signal(mutex); signal(full). Consumatore: wait(full); wait(mutex); preleva; signal(mutex); signal(empty). [INT] Se si invertono i wait (mutex prima di empty/full) si ha deadlock.
 
 D: Readers-writers: semafori e logica.
-R: rw_mutex=1, mutex=1 (protegge read_count=0). Il primo lettore fa wait(rw_mutex), l'ultimo fa signal(rw_mutex). Esistono varianti per evitare la starvation di scrittori o lettori. [DA VERIFICARE: codice completo non nelle fonti]
+R: rw_mutex=1, mutex=1 (protegge read_count=0). Il primo lettore fa wait(rw_mutex), l'ultimo fa signal(rw_mutex). Esistono varianti per evitare la starvation di scrittori o lettori. Il codice completo e presente nelle slide (fonte: Moodle, `Cap_07_compressed.pdf`, pp. 7-9).
 
 D: Dining philosophers con monitor: come funziona e limite?
 R: Stati THINKING/HUNGRY/EATING; test(i) verifica che i vicini (i+4)%5 e (i+1)%5 non mangino; pickup() e putdown() (che notifica i vicini) lo usano. Il deadlock e escluso ma la starvation resta possibile.
@@ -277,7 +277,7 @@ D: Stato sicuro, non sicuro, deadlock: relazione.
 R: Sicuro = esiste una sequenza <P1..Pn> in cui il fabbisogno di ogni Pi e soddisfatto da Available piu risorse dei Pj precedenti; sicuro implica no deadlock. Non sicuro = deadlock possibile, non certo.
 
 D: Evitamento con istanze singole?
-R: Grafo con claim edge (arco di pretesa tratteggiato): si concede una richiesta solo se la conversione in arco di assegnazione non crea ciclo. [DA VERIFICARE se esce all'esame]
+R: Grafo con claim edge (arco di pretesa tratteggiato): si concede una richiesta solo se la conversione in arco di assegnazione non crea ciclo. Argomento trattato esplicitamente nelle slide del corso (fonte: Moodle, `Cap_08_compressed.pdf`, pp. 20-21).
 
 D: Algoritmo del Banchiere: strutture e Safety.
 R: Available[m], Max[n][m], Allocation[n][m], $Need = Max - Allocation$. Safety: Work=Available, Finish[i]=false; trova i con Finish[i]=false e $Need_i \le Work$; Work += Allocation_i, Finish[i]=true; ripeti. Sicuro se alla fine tutti Finish true.
@@ -354,7 +354,7 @@ D: IA-32, PAE e x86-64 a confronto.
 R: IA-32: segmentazione (GDT/LDT) -> indirizzo lineare a 32 bit -> paging a 2 livelli (4 KB o 4 MB). PAE: paging a 3 livelli, fisici a 36 bit (64 GB). x86-64: 48 bit virtuali effettivi, paging a 4 livelli, pagine 4 KB/2 MB/1 GB, fisici fino a 52 bit.
 
 D: Demand paging e page fault.
-R: Demand paging (lazy): la pagina e caricata solo al primo riferimento. Page fault: riferimento a pagina non in memoria; se non ci sono frame liberi si fa page replacement scegliendo una vittima. [DA VERIFICARE] Gli appunti non coprono i passi della gestione del page fault, copy-on-write, $EAT = (1-p)\cdot ma + p\cdot t_{fault}$, slab/buddy.
+R: Demand paging (lazy): la pagina e caricata solo al primo riferimento. Page fault: riferimento a pagina non in memoria; se non ci sono frame liberi si fa page replacement scegliendo una vittima. Tutti questi argomenti (passi del page fault, copy-on-write, $EAT = (1-p)\cdot ma + p\cdot t_{fault}$, buddy e slab) sono coperti nelle slide (fonte: Moodle, `Cap_10_compressed.pdf`, pp. 14, 19, 22, 63-68).
 
 D: Stringa 7,0,1,2,0,3,0,4,2,3,0,3,0,3,2,1,2,0,1,7,0,1 con 3 frame: fault FIFO, LRU, OPT?
 R: FIFO 15, LRU 12, OPT 9.
@@ -463,7 +463,7 @@ D: Quale metodo di allocazione per quale uso?
 R: Contigua/extent: alte prestazioni (video editing, DB). Collegata/FAT: sistemi semplici. Indicizzata/UFS: uso generale.
 
 D: Cosa NON copre il doc sui file system?
-R: Directory, mount, free-space management, journaling, VFS, link hard/soft, open-file tables [DA VERIFICARE sulle slide].
+R: Directory (single/two-level/tree/acyclic), mount, open-file tables e link (fonte: Moodle, `Cap_13_compressed.pdf`, pp. 8, 25-37); free-space management (bit vector, free list) e log-structured/journaling (fonte: Moodle, `Cap_14_compressed.pdf`, pp. 31-33, 43). VFS non compare nelle slide di Cap_14.
 
 D: Threat, attack, e le classi di violazione.
 R: Threat: potenziale violazione; attack: tentativo concreto. Violazioni: riservatezza, integrita, disponibilita, furto di servizi, DoS. Metodi: masquerading, replay, man-in-the-middle, session hijacking, privilege escalation. Difesa su 4 livelli: fisico, SO, applicazione, rete (piu fattore umano).
@@ -561,7 +561,7 @@ D: Ciclo di vita di un segnale e azioni di default.
 R: Generazione -> pending -> delivery. Default: ignorare, terminare, core dump + terminare, stop, resume; oppure handler installato.
 
 D: Segnali non catturabili e segnali importanti.
-R: SIGKILL (9) e SIGSTOP non catturabili ne ignorabili ne bloccabili. SIGINT (Ctrl-C), SIGTSTP (Ctrl-Z), SIGSEGV (core dump), SIGPIPE (scrittura su pipe senza lettori), SIGALRM (alarm()), SIGTERM (default di kill), SIGCHLD (ignorato di default), SIGUSR1/2. [DA VERIFICARE] La tabella del doc ha numeri BSD/macOS; su Linux SIGSTOP=19, SIGCHLD=17, SIGUSR1=10: usare i nomi simbolici.
+R: SIGKILL (9) e SIGSTOP non catturabili ne ignorabili ne bloccabili. SIGINT (Ctrl-C), SIGTSTP (Ctrl-Z), SIGSEGV (core dump), SIGPIPE (scrittura su pipe senza lettori), SIGALRM (alarm()), SIGTERM (default di kill), SIGCHLD (ignorato di default), SIGUSR1/2. Nota: le slide di laboratorio riportano i numeri BSD/macOS (SIGSTOP=17, SIGCHLD=20, SIGUSR1=30; fonte: Moodle, `05-UNIX_Segnali.pdf`, pp. 19, 22, 24), mentre su Linux x86 sono SIGSTOP=19, SIGCHLD=17, SIGUSR1=10 (fonte: https://man7.org/linux/man-pages/man7/signal.7.html): usare sempre i nomi simbolici.
 
 D: Come funziona kill(pid, sig)?
 R: pid>0 quel processo, 0 stesso gruppo, <-1 gruppo |pid|, -1 broadcast. sig=0 verifica solo l'esistenza (ESRCH se non esiste, EPERM se mancano i permessi). Esistono raise(sig) e alarm(sec).
@@ -641,4 +641,5 @@ D: Quando si usa una FIFO invece di una pipe e una message queue invece di una F
 R: FIFO per processi non correlati (client-server). Message queue quando servono messaggi (message-oriented), many-to-many e selezione per tipo.
 
 D: Struttura e modalita dell'esame: cosa si sa?
-R: [DA VERIFICARE] I testi d'esame reali non sono nelle fonti; scritto/orale/prova di laboratorio da chiedere al docente. Programma: Cap 1-14 e 16 (no Cap 15) + Lab 01-11.
+R: Prova laboratorio obbligatoria (voto >= 18, peso 1/3, prerequisito per lo scritto) + prova scritta obbligatoria (voto >= 18, peso 2/3, max 3 consegne/anno) + orale facoltativo (sconsigliato se <25/30, o su richiesta del docente). Programma: Cap 1-14, 16, 17 (Cap 15 e 18-21 opzionali) + Lab 01-11 (fonte: Moodle, `Cap_00_compressed.pdf`, pp. 5-6, 14-17).
+
