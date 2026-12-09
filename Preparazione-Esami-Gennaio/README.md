@@ -38,3 +38,12 @@ Non entrano tutti in gennaio. Il piano è costruito così:
 - **Reti** dipende dalla data dello scritto: se è dopo il 5/2 entra, se è nella prima metà di gennaio no. Il punto di decisione è il 2027-01-10 (vedi piano-settimanale).
 
 Se vuoi tenere tutto a gennaio servono circa 38 h/sett da dicembre. Dimmelo e rifaccio il piano.
+
+
+## Aggiornamento 2026-12-09 — Regola `T − 3 settimane` dal Primo Appello
+
+Ogni esame deve essere **completato (studio + esercizi + prima simulazione)** almeno 21 giorni prima del suo primo appello:
+- **Reti e Sicurezza** (1° appello 19/01): pronto entro **29/12/2026** (ripasso 30/12–18/01).
+- **Tecnologie Web** (1° appello 20/01): scritto pronto entro **30/12/2026** (ripasso 31/12–19/01; progetto in parallelo per 24/01 o 08/02).
+- **ASD** (1° appello 27/01): pronto entro **06/01/2027** (ripasso/simulazioni 07/01–26/01; verifica consegna Git lab prima dello scritto).
+- **EGTE** (1° appello 28/01): pronto entro **07/01/2027** (ripasso 08/01–27/01).

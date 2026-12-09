@@ -172,3 +172,15 @@ Reti e Sicurezza delle Reti: 19/01/2027 e 03/02/2027. Tecnologie Web: 20/01/2027
 
 ## Decisione e ribilanciamento (2026-10-24)
 DECISO: ASD 27/01, Reti 03/02, TWeb 05/02, EGTE 16/02 (19/01, 20/01 e 28/01 solo ripiego). Sessioni Studio ribilanciate: ASD dicembre-22/01 (mer 2/9/16/23/30 dic, ven 8/15/22 gen, mer 13 e 20 gen) più orale il 28/01 mattina; Reti lunedì di dicembre e 28/01-02/02 (niente il 03/02, giorno d'esame); TWeb gio 7/14/21 gen, sab 9/16/23 gen e 29/01-04/02 (ripasso leggero il 04/02); EGTE gio 03/12 e dal 06/02 al 15/02 (14 sessioni, ripasso leggero il 15/02). Altre materie (PPOO, SO, Discreta, BdD, Architettura, Logica, Prog. II) restano fuori dalla sessione e sono per il primo appello utile dopo.
+
+
+## Aggiornamento 2026-12-09: Target `T − 3 settimane` (21 giorni prima del primo appello)
+
+Nuovo vincolo prioritario di Tommy: **completare la preparazione di ogni esame almeno 3 settimane (21 giorni) prima del primo appello**, riservando le ultime 3 settimane esclusivamente a ripasso leggero, flashcard e simulazioni di mantenimento.
+
+| Esame | 1° Appello | Pronto entro (`T − 21 gg`) | 2° Appello (alternativa) | Stato appunti (09/12) |
+|---|---|---|---|---|
+| **Reti e Sicurezza** | 19/01/2027 | **29/12/2026** | 03/02/2027 (`T−21`: 13/01) | Completi fino a Cap. 7, Sicurezza 01–10 ed Es. Sereno Cap. 1–5 |
+| **Tecnologie Web** | 20/01/2027 | **30/12/2026** (scritto) | 05/02/2027 (`T−21`: 15/01) | Completi fino a React + Server-Side & Spring Boot (Slide 05) |
+| **ASD** | 27/01/2027 | **06/01/2027** | — | Completi fino a Dijkstra (Slide 19) + Lab Ex4–Ex5 |
+| **EGTE** | 28/01/2027 | **07/01/2027** | 16/02/2027 | Completi fino a IA & Intelligenze Aumentate (Slide 2026/27) |

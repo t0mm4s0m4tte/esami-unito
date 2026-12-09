@@ -91,3 +91,19 @@ Tutte le ore sono `[STIMA]`. Il piano rispetta rigorosamente i vincoli dell'arch
 - **Sincronizzazione Moodle completa (2026-11-28)**: scaricati i 10 file mancanti da Moodle in `_moodle-raw/26-27-nuovi/`, creati gli appunti `18-livello-collegamento-lan.md`, `19-reti-wireless-mobilita.md`, `20-ssh.md` e `21-esercizi-sereno-cap3-link-layer.md` per Reti, integrato `05-react.md` per TWeb, aggiornato `11-laboratorio.md` (Sanitizers/Debugging + Ex3 Union-Find-Set) e creata la simulazione completa `04-allenamento-simulazione-completa.md` per ASD.
 
 
+
+
+---
+
+## Ricalibrazione 2026-12-09 — Sprint `T − 3 settimane` (09/12 → 07/01)
+
+Regole operative per le sessioni di studio (Google Calendar): **solo sessioni di studio**, max **1 mattina + 1 pomeriggio**, buffer **±1h 30m** attorno agli allenamenti e **±30m** attorno alle lezioni.
+
+| Settimana | Focus Primario | Focus Secondario | Traguardo (`T − 21 gg`) |
+|---|---|---|---|
+| **09/12 → 13/12** | Reti (Sicurezza 08–10 + Es. Cap. 4–5) | TWeb (Spring Boot + JPA + CORS/Filtri) | Chiusura teoria nuova Reti & TWeb |
+| **14/12 → 20/12** | Reti (Esercizi numerici completi + simulazione) | TWeb (Ripasso React/Spring + quiz) | Reti 80%, TWeb 80% |
+| **21/12 → 27/12** | Reti (Chiusura lacune) + TWeb (Chiusura scritto) | ASD (Dijkstra + Ex4/Ex5 Lab Git) | Festivi 24–26/12 leggeri |
+| **28/12 → 03/01** | **Check Reti (29/12)** & **Check TWeb (30/12)** | ASD (Simulazioni complete) + EGTE (Slide 26/27) | **Reti e TWeb PRONTI** |
+| **04/01 → 07/01** | **Check ASD (06/01)** | **Check EGTE (07/01)** | **ASD e EGTE PRONTI** |
+| **08/01 → appelli** | Mantenimento, flashcard, simulazioni cronometrate | Progetto TWeb | Tutti e 4 pronti a `T − 3 settimane` |

@@ -22,13 +22,19 @@ Cartella di lavoro dell'Università di Torino, Informatica, 3° anno. Remote: `g
 - Piattaforma Esami (`esami.i-learn.unito.it`) richiede un login separato: non inserisco password; se serve, la apre l'utente nel browser.
 - Gli esercizi di laboratorio ASD vanno consegnati su Git prima dello scritto (regola dell'esame): controllare lo stato.
 
-## Dove siamo (2026-11-28)
+## Dove siamo (2026-12-09)
 
-Sessione di gennaio/febbraio 2027: ASD (scritto 27/1, solo esercizi), Reti (scritto target ~3/2, esercizi numerici + schede protocolli/sicurezza), TWeb (scritto target ~5/2 + consegna progetto target 8/2), EGTE (scritto 28/1 o target 16/2 ore 15:00, confermato 100% scritto senza project work).
-- **Ispezione Moodle del 28/11 completata via browser integrato**: scaricati tutti i 10 file nuovi/mancanti in `_moodle-raw/26-27-nuovi/` e prodotti tutti gli appunti ed esercizi mancanti:
-  - Reti: `18-livello-collegamento-lan.md` (Cap. 6), `19-reti-wireless-mobilita.md` (Cap. 7), `20-ssh.md` (Sicurezza 07), `21-esercizi-sereno-cap3-link-layer.md` (11 esercizi Cap. 3 Sereno + 8 esercizi Link Layer svolti);
-  - TWeb: `05-react.md` aggiornato con le slide 48–57 del 24/11 (ciclo di aggiornamento a 3 fasi, Virtual DOM & Reconciliation, `key`);
-  - ASD: `11-laboratorio.md` aggiornato con Compilazione/Sanitizers/Debugging (`debugging.pdf`, `sorter.zip`) e Lab 6 Ex3 Union-Find-Set (`union-find-handout.pdf`, `esercizio_3.pdf`), più nuova simulazione completa da 33 punti in `esercizi-sessione/04-allenamento-simulazione-completa.md`.
-- **Calendario Google riorganizzato (28/11)**: eliminate le lezioni EGTE del giovedì e venerdì; garantito il buffer di $\pm 1\text{h } 30\text{m}$ attorno a ogni allenamento, $\pm 30\text{m}$ di spostamento per ogni lezione, e massimo 1 sessione la mattina e 1 il pomeriggio nei buchi liberi della giornata.
+Sessione di gennaio/febbraio 2027 con **vincolo duro `T − 3 settimane` (21 giorni) prima del primo appello di ogni esame**:
+- **Reti**: 1° appello 19/01 (2° appello 03/02) → pronto entro **29/12/2026** (per 1° appello) / **13/01/2027** (per 2° appello).
+- **TWeb**: 1° appello 20/01 (2° appello 05/02 + progetto 08/02) → scritto pronto entro **30/12/2026** (per 1° appello) / **15/01/2027** (per 2° appello).
+- **ASD**: 1° appello scritto 27/01 → pronto entro **06/01/2027**.
+- **EGTE**: 1° appello 28/01 (2° appello 16/02, 100% scritto) → pronto entro **07/01/2027**.
+- **Ispezione Moodle del 09/12 completata via browser integrato**: scaricati tutti i 12 file nuovi/aggiornati in `_moodle-raw/26-27-nuovi/` e prodotti tutti gli appunti:
+  - ASD: `10-greedy-mst-dijkstra.md` (approfondimento Slide 19 Dijkstra) e `11-laboratorio.md` (Lab 7 Ex4 Grafi sparsi & Kruskal, Ex5 Minima foresta ricoprente località italiane);
+  - Reti: `22-sicurezza-wireless.md` (Sicurezza 08), `23-sicurezza-operativa.md` (Sicurezza 09), `24-malware.md` (Sicurezza 10), `25-esercizi-sereno-network-layer-cap4-5.md` (18 esercizi ufficiali Network Layer Cap 4–5 Sereno) + `Tracce_AA2026_2027.zip`;
+  - TWeb: `07-server-side-spring-boot.md` (Slide 05 Server-Side, Jakarta/Servlet, Spring Boot, MVC/IoC, JPA/Hibernate, CORS, Sessioni, Filtri);
+  - EGTE: `07-intelligenza-artificiale-intelligenze-aumentate.md` (Slide 2026/27 Pironti/Iaia).
+- **Piano studio**: ricalibrato su `T − 3 settimane` in `piano-studio.md`, `Preparazione-Esami-Gennaio/README.md` e `Preparazione-Esami-Gennaio/piano-settimanale.md`.
+
 
 
