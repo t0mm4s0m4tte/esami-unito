@@ -396,7 +396,7 @@
 ### 2. 📐 Formule, Complessità & Parametri Chiave
 | Concetto | Formula / Valore | Note |
 |---|---|---|
-| TOTP (RFC 6238) ⚡ | $\text{TOTP}(K,T) = \text{Trunc}(\text{HMAC-SHA1}(K,T)) \bmod 10^6$ | $T = \lfloor \text{Unix\_time} / 30 \rfloor$ |
+| TOTP (RFC 6238) ⚡ | $\text{TOTP}(K,T) = \text{Trunc}(\text{HMAC-SHA1}(K,T)) \bmod 10^6$ | $T = \lfloor \text{Unix time} / 30 \rfloor$ |
 | Prefissi `/etc/shadow` ⚡ | `$1$` MD5 \| `$5$` SHA-256 \| `$6$` SHA-512 \| `$2a/b/y$` bcrypt \| `$y$`/`$7$` yescrypt | File leggibile solo da root |
 | Benchmark Biometria | Iride: FMR $0{,}00001\%$ \| Impronta: $0{,}01\%$ \| Volto: $0{,}1\%$ \| Voce: $1\text{–}2\%$ | FNMR: $0{,}1\%$ / $1\%$ / $1\%$ / $5\text{–}10\%$ |
 | Attacchi & Difese | Host attack → hash+salt \| Replay → OTP/challenge-resp \| MFA fatigue → number matching/rate limit | Es. Uber 2022 (MFA fatigue) |
@@ -907,7 +907,7 @@
 - **Es. 11 (Finestre su $k$ bit):** GBN $W_S \le 2^k - 1$; SR $W_S \le 2^{k-1}$ (se $W_S > 2^{k-1}$ e tutti gli ACK si perdono, il ricevitore scambia una ritrasmissione per un pacchetto nuovo).
 
 ### 3. ⚖️ Ricettario: Cap. 4–5 (CIDR, Frammentazione, Dijkstra, DV, BGP, NAT)
-- **Es. 12–14 (Data Plane):** VLSM in ordine decrescente; LPM in binario; Frammentazione IPv4: payload max $= \lfloor(\text{MTU}-20)/8\rfloor\cdot 8$, offset $= \text{byte\_inizio}/8$, `MF=1` tranne ultimo (`MF=0`).
+- **Es. 12–14 (Data Plane):** VLSM in ordine decrescente; LPM in binario; Frammentazione IPv4: payload max $= \lfloor(\text{MTU}-20)/8\rfloor\cdot 8$, offset $= \text{byte inizio}/8$, `MF=1` tranne ultimo (`MF=0`).
 - **Es. 15–16, 19–20 (Control Plane & NAT):** Dijkstra con tabella passo-passo; DV count-to-infinity ($c(X,Y): 4 \to 60$, $Y$ sceglie $1+5=6$ via $Z$) risolto da **Poisoned Reverse** ($D_Z(X)=\infty$ verso $Y$); BGP supernetting + multihoming (`/22` + `/24` più specifica); NAT: max $\sim 64.512$ connessioni verso lo **stesso** endpoint (5-tupla permette riuso porte verso server diversi).
 
 ### 4. 💡 Ricettario: Sicurezza (RSA & Latenza TLS 1.2 vs 1.3)
