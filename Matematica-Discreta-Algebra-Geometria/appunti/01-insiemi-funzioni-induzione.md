@@ -128,5 +128,6 @@ Le prime domande del quiz di Matematica Discreta sono su appartenenza e inclusio
 - Dimostrare: unicità di neutro e di inverso; $(g\circ f)^{-1} = f^{-1}\circ g^{-1}$; $g\circ f$ iniettiva $\Rightarrow$ $f$ iniettiva.
 
 ## Dubbi
-- Il libro tratta relazioni di equivalenza solo tramite partizioni/quozienti; il legame partizione $<\to$ relazione di equivalenza ("$a\sim b$ se stesso blocco") e le classi di equivalenza compaiono altrove (aritmetica modulare, similitudine di matrici in Algebra Lineare). [DA VERIFICARE se a lezione si introduce esplicitamente "relazione di equivalenza" e "relazione d'ordine": non presenti in Mori cap. 1-2.]
+- Il libro tratta relazioni di equivalenza solo tramite partizioni/quozienti; il legame partizione $<\to$ relazione di equivalenza ("$a\sim b$ se stesso blocco") e le classi di equivalenza compaiono altrove (aritmetica modulare, similitudine e congruenza di matrici in Algebra Lineare). Le nozioni esplicite di "relazione di equivalenza" e "relazione d'ordine" non compaiono nei materiali Moodle `MDAG1-2025/generale/` (mentre "relazione di equivalenza" è richiamata per la congruenza tra matrici in Moodle, `MDAG2-2024/generale/Dispense 2024.pdf`, p. 101).
 - Cardinalità infinite (numerabilità, Cantor) sono in cap. 3 (vedi file 02).
+

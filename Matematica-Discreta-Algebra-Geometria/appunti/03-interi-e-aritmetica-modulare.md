@@ -92,4 +92,5 @@ Inversi con Euclide esteso, resti di grosse potenze con Eulero, congruenze linea
 
 ## Dubbi
 - Tutto il §2-§5 è da verificare sul libro Mori (cap. 4 seconda parte e cap. 7) o sulle slide del docente: non ho potuto leggere i capitoli. Chiedere al tutor quali dimostrazioni sono "obbligatorie" (es. Bézout, CRT, Fermat).
-- Nelle edizioni passate del corso (UniTO) la parte di Discreta può includere anche relazioni d'ordine e grafi [DA VERIFICARE: non presenti nell'indice di Mori; l'indice di Mori ha solo: Insiemi, Funzioni, Combinatorica, Numeri Interi, Permutazioni, Gruppi, Aritmetica Modulare].
+- Nelle edizioni passate del corso (UniTO) la parte di Discreta poteva includere anche relazioni d'ordine e grafi, ma non compaiono né nell'indice di Mori (solo Insiemi, Funzioni, Combinatorica, Numeri Interi, Permutazioni, Gruppi, Aritmetica Modulare) né nei materiali e temi d'esame Moodle `MDAG1-2025/generale/` (fonte: Moodle, `MDAG1-2025/generale/`).
+

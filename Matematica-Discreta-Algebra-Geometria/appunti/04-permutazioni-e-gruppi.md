@@ -42,7 +42,7 @@ Un **campo** (Buzano, Def 5.3) è un insieme $(A,+,\cdot)$ in cui $(A,+)$ è un 
 
 Le permutazioni sono il caso concreto più importante di gruppo non commutativo. **$S_n$** è l'insieme delle biezioni $\sigma: \lbrace 1,\dots,n\rbrace\to\lbrace 1,\dots,n\rbrace$; ha $\lvert S_n\rvert = n!$ elementi (è il numero degli ordinamenti del file 02) e con la composizione è un gruppo con neutro $\text{id}$, **non abeliano per $n \ge 3$**. Una permutazione si scrive con la notazione a due righe ($i$ sopra, $\sigma(i)$ sotto) oppure "a una riga" $[\sigma(1)\ \dots\ \sigma(n)]$, usata da Buzano per il determinante.
 
-Il modo più efficiente di capire una permutazione è scomporla in cicli. Un **ciclo** $(a_1\ a_2\ \dots\ a_k)$ manda $a_1\to a_2\to\dots\to a_k\to a_1$ lasciando fissi gli altri elementi ($k$ è la lunghezza). Ogni permutazione è prodotto di cicli **disgiunti**, che commutano fra loro, in modo unico a meno dell'ordine; i punti fissi si omettono. Il prodotto di permutazioni è la composizione (convenzione adottata qui: si applica prima il fattore di destra, come $g\circ f$; [DA VERIFICARE la convenzione del docente]). L'inversa si ottiene invertendo i cicli: $(a_1\ \dots\ a_k)^{-1} = (a_k\ \dots\ a_1)$.
+Il modo più efficiente di capire una permutazione è scomporla in cicli. Un **ciclo** $(a_1\ a_2\ \dots\ a_k)$ manda $a_1\to a_2\to\dots\to a_k\to a_1$ lasciando fissi gli altri elementi ($k$ è la lunghezza). Ogni permutazione è prodotto di cicli **disgiunti**, che commutano fra loro, in modo unico a meno dell'ordine; i punti fissi si omettono. Il prodotto di permutazioni è la composizione (convenzione confermata negli appelli del docente: si applica prima il fattore di destra, come $g\circ f$; fonte: Moodle, `MDAG1-2025/generale/Prob 23-24.pdf`, p. 1 e `Prob 22-23.pdf`, p. 1). L'inversa si ottiene invertendo i cicli: $(a_1\ \dots\ a_k)^{-1} = (a_k\ \dots\ a_1)$.
 
 **Esempio svolto**: $\sigma = [3\ 5\ 1\ 6\ 2\ 4]$ in $S_6$ ($1\to3$, $2\to5$, $3\to1$, $4\to6$, $5\to2$, $6\to4$). Cicli: $1\to3\to1$; $2\to5\to2$; $4\to6\to4$ $\Rightarrow$ $\boldsymbol{\sigma = (1\ 3)(2\ 5)(4\ 6)}$, prodotto di 3 trasposizioni disgiunte; $\sigma^2 = \text{id}$.
 
@@ -103,3 +103,4 @@ Tipo, periodo e parità di una permutazione, equazioni in $S_n$, ciclicità di p
 ## Dubbi
 - Convenzione del prodotto di permutazioni (destra-sinistra o sinistra-destra) e notazione usata dal docente.
 - Quanto di gruppi (sottogruppi normali, quozienti, Cayley) è effettivamente in programma: il programma ufficiale (doc "Argomenti dei Corsi - I Anno") non elenca la parte di Discreta; ricontrollare il syllabus Moodle.
+

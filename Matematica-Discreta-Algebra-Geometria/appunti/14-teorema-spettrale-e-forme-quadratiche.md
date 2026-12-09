@@ -1,6 +1,6 @@
 # 14 - Teorema spettrale, forme quadratiche, Cartesio, Sylvester, coniche (Algebra e Geometria)
 
-**Fonte**: Buzano-Radeschi, Lezioni 25-26 (`Lezioni_25-26.pdf`: prodotti hermitiani, autoaggiunti, teorema spettrale), slide manoscritte di Manno `Lezione32_Alg.pdf` (forme quadratiche, forma canonica, carattere) e `Lezione33_Alg.pdf` (regola di Cartesio, coniche; OCR molto rumoroso). Il **criterio di Sylvester non compare in nessuna fonte** che ho letto: è riportato come teorema standard, marcato [DA VERIFICARE se in programma]. Calcoli miei: [INT], verificati al computer.
+**Fonte**: Buzano-Radeschi, Lezioni 25-26 (`Lezioni_25-26.pdf`: prodotti hermitiani, autoaggiunti, teorema spettrale), slide manoscritte di Manno `Lezione32_Alg.pdf` (forme quadratiche, forma canonica, carattere) e `Lezione33_Alg.pdf` (regola di Cartesio, coniche; OCR molto rumoroso). Il **criterio di Sylvester** (così come regola di Cartesio e coniche) non compare nei materiali Moodle `MDAG2-2024/generale/` (`Dispense 2024.pdf` e `Lezioni_01-26.pdf`, dove invece sono trattate le forme quadratiche alle p. 101-102; fonte: Moodle, `MDAG2-2024/generale/Dispense 2024.pdf`, p. 101-102): è riportato come teorema standard di approfondimento. Calcoli miei: [INT], verificati al computer.
 
 ## Mappa
 
@@ -11,7 +11,7 @@
 - [3. Il teorema spettrale](#3-il-teorema-spettrale)
 - [4. Forme quadratiche: forma canonica e carattere](#4-forme-quadratiche-forma-canonica-e-carattere)
 - [5. Regola di Cartesio: segno delle radici senza risolvere](#5-regola-di-cartesio-segno-delle-radici-senza-risolvere)
-- [6. Criterio di Sylvester [DA VERIFICARE se in programma]](#6-criterio-di-sylvester-da-verificare-se-in-programma)
+- [6. Criterio di Sylvester (approfondimento, non in Dispense 2024)](#6-criterio-di-sylvester-approfondimento-non-in-dispense-2024)
 - [7. Cenni alle coniche (Manno 33)](#7-cenni-alle-coniche-manno-33)
 - [Cose da saper fare all'esame](#cose-da-saper-fare-allesame)
 - [Dubbi](#dubbi)
@@ -86,7 +86,7 @@ Per classificare $q$ non occorre calcolare gli autovalori, basta sapere **quanti
 
 Esempi di uso: $p(t)=-t^3+7t^2-9t+3$ ha segni (cambiando segno) $+\ -\ +\ -$, tre discordanze $\Rightarrow$ 3 radici positive $\Rightarrow$ $q$ definita positiva (Manno 32, es. 21). Per $p=-t^3+4t^2-3t = -t(t^2-4t+3)$: una radice nulla e, da $t^2-4t+3$ ($+\ -\ +$), due positive $\Rightarrow$ semidefinita positiva; il nucleo è $\text{Span}(-1,1,1)$ e $q(-k,k,k)=0$.
 
-## 6. Criterio di Sylvester [DA VERIFICARE se in programma]
+## 6. Criterio di Sylvester (approfondimento, non in Dispense 2024)
 
 Questa sezione non deriva dalle fonti Buzano/Manno che ho letto, ma è un teorema standard che spesso sostituisce il calcolo degli autovalori per le matrici piccole: lo riporto come utile e lo segno come da verificare. Sia $A$ simmetrica e $\Delta_k$ il determinante del minore principale in alto a sinistra $k\times k$ ($\Delta_1=a_{11}$, $\Delta_2=\det$ delle prime due righe/colonne, ..., $\Delta_n=\det A$).
 - **$A$ definita positiva $\iff \Delta_k\gt 0$ per ogni $k=1..n$.**
@@ -128,14 +128,15 @@ Il riconoscimento di un prodotto hermitiano dalla matrice (diagonale reale, $a_{
 - Riconoscere matrici hermitiane e simmetriche; stabilire se un endomorfismo è autoaggiunto (base ortonormale!).
 - Enunciare e dimostrare il teorema spettrale (anche solo lo schema per induzione con $U^\perp$ invariante) e il Cor 26.2.
 - Trovare una base ortonormale di autovettori e la matrice ortogonale $M$ con ${}^tMAM=D$; verificare ${}^tMM=I$.
-- Dato un polinomio omogeneo di grado 2: matrice simmetrica, forma canonica, carattere (definita/semi/indefinita) con autovalori o con Cartesio o con Sylvester [DA VERIFICARE].
+- Dato un polinomio omogeneo di grado 2: matrice simmetrica, forma canonica, carattere (definita/semi/indefinita) con autovalori (Cartesio e Sylvester non compaiono in Moodle `MDAG2-2024/generale/Dispense 2024.pdf`).
 - Discutere il carattere di $q$ al variare di un parametro (Sylvester o det/traccia).
 - Applicare la regola di Cartesio al polinomio caratteristico di una simmetrica (sempre radici reali).
 - Rispondere a "$q=0\iff$ vettore nullo?" e al segno di $q$ ristretta a un sottospazio.
 - Riconoscere una conica: centro, traslazione, rotazione, tipo, assi.
 
 ## Dubbi
-- **Criterio di Sylvester**: nessuna fonte fra quelle consultate lo cita; da confermare se il docente lo usa o si limita ad autovalori / Cartesio. [DA VERIFICARE]
+- **Criterio di Sylvester, regola di Cartesio e coniche**: verificato che non compaiono nei materiali Moodle `MDAG2-2024/generale/Dispense 2024.pdf` né `Lezioni_01-26.pdf` (fonte: Moodle, `MDAG2-2024/generale/`).
 - **Coniche**: nelle slide Manno compaiono dopo le forme quadratiche; non sono in Buzano. Verificare se sono in programma (README: programma non confermato).
 - L'OCR delle slide Manno (Lezione32_Alg, Lezione33_Alg) è molto rumoroso: gli esempi riportati sono stati ricontrollati calcolando; la dimostrazione dettagliata sugli assi della conica (Lezione33, pag. 12) non è stata ricostruita.
 - Esempio 26.3: i simboli degli autovettori sono rovinati nell'estrazione; la matrice $A=\begin{pmatrix}3&1\\1&1\end{pmatrix}$ compare direttamente nel testo (fonte: Buzano, Lezioni_25-26.pdf, Esercizio 26.3), con autovalori $2\pm\sqrt2$ (calcolo verificato: traccia 4, det 2).
+

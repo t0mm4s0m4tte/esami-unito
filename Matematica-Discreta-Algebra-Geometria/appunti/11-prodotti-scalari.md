@@ -113,5 +113,6 @@ Gram-Schmidt con un prodotto $g_S$, proiezione ortogonale e angolo rispetto a $g
 - Dimostrare: Cauchy-Schwarz, triangolare, $W^\perp$ sottospazio, formula della proiezione, formula di Fourier, definito positivo $\Rightarrow$ non degenere, det delle matrici congruenti ha stesso segno.
 
 ## Dubbi
-- La classificazione delle forme quadratiche (definita/semidefinita/indefinita) tramite autovalori o minori: nelle lezioni Buzano non c'è un criterio esplicito (solo definizione); è nel materiale Manno (Cartesio sugli autovalori): file 14 [DA VERIFICARE se in programma].
+- La classificazione delle forme quadratiche (definita/semidefinita/indefinita) tramite autovalori o minori: le forme quadratiche compaiono in Buzano-Radeschi (fonte: Moodle, `MDAG2-2024/generale/Dispense 2024.pdf`, p. 101-102 e `Lezioni_19-21.pdf`, p. 8-9), mentre regola di Cartesio e criterio di Sylvester non compaiono nei materiali Moodle `MDAG2-2024` (solo nel materiale Manno): file 14.
 - Per la dimensione $\dim W+\dim W^\perp=\dim V$ non c'è dimostrazione nelle lezioni Buzano estratte (l'enunciato per sottospazi di $\mathbb{R}^n$ è in Slide MANNO, Lezione24_Alg.pdf, lasciato per esercizio): è citata solo la decomposizione $V=U\oplus U^\perp$ per $U=\text{Span}(w)$.
+

@@ -196,7 +196,7 @@ D: Perché il segno è ben definito? Segno di un k-ciclo e ordine di $A_n$.
 R: La decomposizione in trasposizioni non è unica, ma la parità del numero sì, quindi $\mathrm{sgn}(\sigma ) = (-1)^m$; $\mathrm{sgn}(\sigma \tau ) = \mathrm{sgn}(\sigma )\mathrm{sgn}(\tau )$. Un k-ciclo ha segno $(-1)^{k-1}$. $A_n$ (permutazioni pari) ha ordine n!/2. Il segno compare nella definizione del determinante (fonte per questo legame e per $\mathrm{sgn}=(-1)^k$: Buzano, Lezioni_08-10.pdf, Def 9.1); il resto della scheda [ASSUNZIONE: da verificare]
 
 D: Calcola il prodotto (1 2)(1 3) in $S_3$ con la convenzione "si applica prima il fattore di destra". [INT]
-R: $1\to 3\to 3, 3\to 1\to 2, 2\to 2\to 1$: risulta (1 3 2). Con la convenzione opposta si otterrebbe (1 2 3): la convenzione del docente va verificata. [DA VERIFICARE]
+R: $1\to 3\to 3, 3\to 1\to 2, 2\to 2\to 1$: risulta (1 3 2). Convenzione destra-sinistra ($g\circ f$) confermata negli appelli del docente (fonte: Moodle, `MDAG1-2025/generale/Prob 23-24.pdf`, p. 1).
 
 D: Teorema di Lagrange: enunciato, ipotesi e conseguenze.
 R: Se G è finito e $H \le  G$ allora |H| divide |G| (G è unione disgiunta di classi laterali aH tutte di cardinalità |H|). Conseguenze: $\mathrm{ord}(a) | |G|$; $a^{\vert G\vert } =$ e; i gruppi di ordine primo sono ciclici; con $G = Z_n^{*}$ si ottengono Eulero e Fermat. [ASSUNZIONE: da verificare]
@@ -692,22 +692,22 @@ R: Falso: è vero solo se q è definita (positiva o negativa); con un autovalore
 D: Come si studia "q(x,y,x-y) $\ge  0$ per ogni x,y"?
 R: Si sostituisce il vincolo $z=x-y$ e si studia la forma ristretta in due variabili (restrizione a un sottospazio), non la q di partenza.
 
-D: Regola di Cartesio per i segni degli autovalori di una simmetrica. [DA VERIFICARE se in programma: solo in Manno 33]
+D: Regola di Cartesio per i segni degli autovalori di una simmetrica. (Approfondimento: solo in Manno 33, non in Moodle `Dispense 2024.pdf`)
 R: Per polinomi reali con TUTTE le radici reali (come $p_A$ di una simmetrica): estrarre $t^k$ per le radici nulle, rendere positivo il coefficiente direttore, scrivere i segni (zeri come +); ogni coppia attigua concorde $=$ una radice negativa, discorde $=$ una radice positiva.
 
-D: Applica Cartesio a $t^{5}$$-13t^{3}-12t^{2}$ e a -$t^{3}$$+7t^{2}-9t+3$. [DA VERIFICARE se in programma]
+D: Applica Cartesio a $t^{5}$$-13t^{3}-12t^{2}$ e a -$t^{3}$$+7t^{2}-9t+3$. (Approfondimento, non in Moodle `Dispense 2024.pdf`)
 R: $t^{2}$($t^{3}$-13t-12): due radici nulle; $t^{3}$$+0t^{2}-13t-12$ ha segni + + − −: due concordi, una discorde, quindi 2 negative e 1 positiva (radici 0,0,-1,-3,4). -$t^{3}$$+7t^{2}-9t+3 \to  +,-,+,-$: tre discordanze, 3 positive (q definita positiva).
 
-D: Criterio di Sylvester (enunciato). [DA VERIFICARE se in programma; non in nessuna fonte letta]
+D: Criterio di Sylvester (enunciato). (Approfondimento, non in Moodle `Dispense 2024.pdf`)
 R: $\Delta _k =$ determinante del minore principale $k\times k$ in alto a sinistra. A simmetrica è definita positiva $\Leftrightarrow  \Delta _k > 0$ per ogni k; definita negativa $\Leftrightarrow  (-1)^k\Delta _k > 0$. Se qualche $\Delta _k = 0$ il criterio non è conclusivo per i semidefiniti (servono tutti i minori principali).
 
-D: Studia $A_k = \begin{bmatrix} 1 & 0 & 1 \\ 0 & 2 & 0 \\ 1 & 0 & k \end{bmatrix}$ con Sylvester. [DA VERIFICARE se in programma]
+D: Studia $A_k = \begin{bmatrix} 1 & 0 & 1 \\ 0 & 2 & 0 \\ 1 & 0 & k \end{bmatrix}$ con Sylvester. (Approfondimento, non in Moodle `Dispense 2024.pdf`)
 R: $\Delta  = 1, 2, 2k-2$. Definita positiva $\Leftrightarrow  k > 1$. $k = 1$: semidefinita positiva (autovalori 0,2,2). $k < 1$: indefinita ($\Delta 1,\Delta 2$ > 0 ma det $< 0$).
 
-D: In dimensione 2, quando una simmetrica è definita positiva (det/traccia)? [DA VERIFICARE se in programma]
+D: In dimensione 2, quando una simmetrica è definita positiva (det/traccia)? (Approfondimento, non in Moodle `Dispense 2024.pdf`)
 R: $\Leftrightarrow$ det > 0 e traccia > 0 (equivalente a $\Delta 1 > 0$ e $\Delta 2 > 0$). Es. $\begin{bmatrix} 2 & 1 \\ 1 & 3 \end{bmatrix}$: $\Delta 1 = 2, \Delta 2 = 5$, definita positiva; $\begin{bmatrix} 1 & 2 \\ 2 & 1 \end{bmatrix}$: $\Delta 2 = -3$, indefinita (autovalori 3,-1).
 
-D: Come si riconosce una conica $ax^{2}+\mathrm{bxy}+cy^{2}+dx+ey+f=0?$ [DA VERIFICARE se in programma: solo Manno 33]
+D: Come si riconosce una conica $ax^{2}+\mathrm{bxy}+cy^{2}+dx+ey+f=0?$ (Approfondimento: solo Manno 33, non in Moodle `Dispense 2024.pdf`)
 R: 1) Centro: $2au+bv+d=0, bu+2cv+e=0$. 2) Traslare $x=X+u, y=Y+v$. 3) Ruotare con P ortogonale che diagonalizza $\begin{bmatrix} a & b/2 \\ b/2 & c \end{bmatrix}$: $\lambda 1X̃^{2}+\lambda 2Ỹ^{2}=-F(u,v)$. Autovalori concordi e concordi a -F: ellisse; discordi: iperbole; $-F=0$: degenere.
 
 D: Riconosci $3x^{2}+2xy+3y^{2}-8x-8y+4=0$. [INT]
@@ -750,3 +750,4 @@ R: $A = \begin{bmatrix} 2 & 1 & 1 \\ 1 & 2 & 1 \\ 1 & 1 & 2 \end{bmatrix}$: auto
 
 D: V/F: in $R^{2,2}$ un autovettore di $f(X)={}^{t} X$ relativo a $\lambda =-1$ è una matrice simmetrica.
 R: Falso: gli autovettori di $\lambda =-1$ sono le matrici antisimmetriche (${}^{t} X$ $=$ -X); le simmetriche sono per $\lambda =1$.
+
