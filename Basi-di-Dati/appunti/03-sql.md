@@ -161,7 +161,7 @@ Per la concorrenza usa **MVCC**: ogni transazione ha un XID e lavora su uno *sna
 - **SP**: S1 fornisce P1-P6 (300,200,400,200,100,100); S2: P1 300, P2 400; S3: P2 200; S4: P2 200, P4 300, P5 400.
 
 1. Quantità totale per fornitore: `SELECT SNum, SUM(QTY) FROM SP GROUP BY SNum` -> S1 1300, S2 700, S3 200, S4 900.
-2. Fornitori che forniscono **tutte** le parti (doppia negazione, schema tipico [DA VERIFICARE sulle slide]):
+2. Fornitori che forniscono **tutte** le parti (doppia negazione, schema standard SQL su S-P-SP; nelle slide `NOT EXISTS` è introdotto su S-P-SP con "fornitori che non forniscono P4", fonte: Moodle, `lezione_4_sql.pdf`, p. 59 e `S_P_SP.sql`):
    `SELECT SNum FROM S WHERE NOT EXISTS (SELECT * FROM P WHERE NOT EXISTS (SELECT * FROM SP WHERE SP.SNum=S.SNum AND SP.PNum=P.PNum))` -> S1.
 3. Fornitori di Londra che non forniscono P4: `... City='London' AND NOT EXISTS (...)` -> nessuno (S1, S4 forniscono P4).
 4. Fornitori con status sopra la media: `Status > (SELECT AVG(Status) FROM S)` -> S3, S5.
@@ -180,6 +180,7 @@ La parte SQL dello scritto (30% del voto) ha tre domande per appello e sono tutt
 - Spiegare MVCC, trigger, perché non simulare il join nel codice applicativo.
 
 ## Dubbi
-- [DA VERIFICARE] Nello script Ricoveri delle note `Reparto char NOT NULL` + `ON DELETE SET NULL` si contraddicono (SET NULL su colonna NOT NULL fallisce).
-- [DA VERIFICARE] Le note dicono che Oracle non supporta ON UPDATE: controllare se l'esame chiede questa portabilità.
-- Le subquery "doppia negazione" per la divisione non sono scritte esplicitamente nelle note: schema standard, da confrontare con le slide.
+- Risolto sulle slide: nello script ufficiale della tabella `Ricoveri`, la colonna è dichiarata `Reparto char,` **senza** `NOT NULL`, quindi `ON DELETE SET NULL` è del tutto coerente (il `NOT NULL` nelle note era un'aggiunta errata; fonte: Moodle, `lezione_1_sql.pdf`, p. 58).
+- Confermato sulle slide: Oracle non supporta la clausola `ON UPDATE` (supporta solo `ON DELETE`, senza `SET DEFAULT` e `NO ACTION`), mentre PostgreSQL non ha queste limitazioni; è una nota di portabilità del corso di laboratorio (fonte: Moodle, `lezione_1_sql.pdf`, p. 59).
+- Le subquery "doppia negazione" per la divisione non compaiono letteralmente in `lezione_4_sql.pdf`, ma lo schema con `NOT EXISTS` su S-P-SP è standard e coerente con la p. 59.
+

@@ -142,6 +142,7 @@ Ogni appello dal 2025 ha una domanda di algebra e una di calcolo su tuple con ra
 - Dire cosa produce left/right/full join su un esempio.
 
 ## Dubbi
-- [DA VERIFICARE] Nelle note, la sezione "Cardinalità del join (casi particolari)" è vuota (probabile figura nelle slide: caso FK->PK = \|r\| lato FK; caso senza attributi comuni = prodotto).
-- [DA VERIFICARE] L'esempio 3VL nelle note ("$\sigma$ $\mathrm{Anno}<1980 \lor \mathrm{Anno} \le 1980"$) è confuso: il senso è che una tautologia su attributo NULL non restituisce la riga.
+- Confermato sulle slide: la cardinalità dell'equi-join con vincolo di integrità referenziale $r(\dots A_i \dots) \to s(\dots B_j \dots)$ è $|r \bowtie_{A_i=B_j} s| = |r| = \mathrm{CARD}(r)$ (fonte: Moodle, `bdb_ottimizzazione.pdf`, p. 54); senza attributi comuni il join degenera nel prodotto cartesiano ($|r|\cdot|s|$).
+- Confermato sulle slide: nella semantica di Codd (3VL), qualunque confronto con un attributo NULL (sia `Ai θ costante` sia `Ai θ Aj`, incluso `NULL θ NULL`) restituisce `Unknown` (U), quindi una tupla con attributo NULL non supera la selezione e va cercata esplicitamente con `IS NULL` / `IS NOT NULL` (fonte: Moodle, `bdb_algebra_relazionale_parteII.pdf`, pp. 55–58, 67).
 - Differenza esatta tra semi-join e join+proiezione sui dati duplicati: non trattata.
+

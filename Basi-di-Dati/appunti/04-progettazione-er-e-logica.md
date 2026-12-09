@@ -135,6 +135,7 @@ Gli esercizi di progettazione non compaiono nello scritto ma nel **progetto di l
 - Derivare le dipendenze funzionali da uno schema E-R (vedi file 05).
 
 ## Dubbi
-- [DA VERIFICARE] Il calcolo ridondanza nelle note riporta "circa 3.500 vs 12.000 accessi/giorno"; coi dati dell'esempio io ottengo $\approx 2.500$ vs $\approx 11.000$ (stesso verdetto). Controllare sulle slide.
-- [DA VERIFICARE] Notazione grafica E-R (simboli per ISA, cardinalità, identificatori esterni): le note sono testuali, non ho i diagrammi.
-- [DA VERIFICARE] Lab 02 e Lab 06 non compaiono nelle note (numerazione salta): verificare se esistono nelle slide Lab.
+- Risolto sulle slide: il calcolo ufficiale è **3.500 vs 12.000 accessi/giorno** perché gli accessi in scrittura valgono **doppio** (Op1 con ridondanza: 1.500 S × 2 + 500 L = 3.500; Op1 senza ridondanza: 1.000 S × 2 = 2.000 + Op2: 10.000 L = 12.000; spazio aggiuntivo 4 B × 200 = 800 B < 1 KB; fonte: Moodle, `lezione_3_progettazione.pdf`, pp. 27–32).
+- Verificato sui diagrammi del corso: entità come rettangoli, relazioni come rombi, attributi con pallino vuoto (identificatore con pallino pieno), identificatore esterno con arco che collega l'attributo/relazione (1,1) al pallino pieno, cardinalità `(min,max)` sugli archi (fonte: Moodle, `Soluzione_esercizio_1.pdf`, p. 1 e `soluzioni.pdf`, pp. 3–8).
+- Verificato su Moodle: le lezioni di laboratorio caricate sono numerate per argomento (`lezione_1..3_progettazione.pdf`, `lezione_1..5_sql.pdf`, `Esercizi_1..7_sql.pdf`), non con numerazione Lab 01–11; i "salti" Lab 02 e Lab 06 dipendono solo dalla numerazione degli appunti personali.
+

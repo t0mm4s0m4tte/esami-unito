@@ -152,12 +152,12 @@ Nella pratica si può anche tornare indietro. La **de-normalizzazione** reintrod
 - Non 3NF: dipendenza parziale $SC\to S$ (S non primo) e transitiva $A\to C$.
 - Copertura: SO estraneo in $SC,SO,DP\to PSC,PSO$ ($SC,DP\to SO$) $\Rightarrow SC,DP\to PSC,PSO$.
 - Scomposizione (note): **RPartita(SC,DP,SO,PSC,PSO)** (chiave SC,DP) · **RStadio(SC,S)** · **RArbitro(A,C)** · **RDesignazione(C,DP,A)** (chiave C,DP: una categoria ha un arbitro per data).
-- [DA VERIFICARE] La sintesi standard aggiunge **R(SC,SO,C)** per preservare $SC,SO\to C$ (non ridondante: C non è derivabile altrimenti); nella soluzione delle note non compare.
+- Verificato (sintesi 3NF su enunciato Moodle `bdb_esercizi_normalizzazione.pdf`, pp. 12–19): la sintesi standard aggiunge **R(SC,SO,C)** per preservare $SC,SO\to C$ (non ridondante: C non è derivabile altrimenti), mentre **RArbitro(A,C)** è contenuta in **RDesignazione(C,DP,A)**; le slide Moodle contengono solo l'enunciato (soluzione svolta alla lavagna).
 
 ### 8.3 COMUNE(Co,No,NA,Pr,Re), F=$\{No\to Pr, Pr\to Re\}$
 - F da sola non rende Co chiave $\Rightarrow$ **F' = $\{\mathrm{Co}\to No, \mathrm{Co}\to NA, No\to Pr, Pr\to Re\}$** (minimale: niente estranei né ridondanze).
 - 3NF: **R1(Co,No,NA)** (chiave Co), **R2(No,Pr)** (chiave No), **R3(Pr,Re)** (chiave Pr). Vantaggio: una riforma provinciale tocca una riga di R2.
-- [DA VERIFICARE] $No\to Pr$ rende No chiave di $\mathrm{R2} \Rightarrow$ implica nomi unici, in contrasto con la giustificazione "omonimie tra province diverse" delle note.
+- Verificato su enunciato Moodle (`bdb_esercizi_normalizzazione.pdf`, pp. 20–26): $No\to Pr$ è data nell'enunciato e rende No chiave di $\mathrm{R2(No,Pr)}$ (nomi unici), quindi la giustificazione "omonimie tra province diverse" delle note è in contrasto con la DF data.
 
 ### 8.4 Da ER a DF
 Entità E1 (id {Id-11,Id-12}, attr A1), E2 (Id-2, A2), E3 (Id-3, A3); r1 con E1 (1,1) verso E2 e attributo Ar1; r2 N:M E3-E1 con Ar2.
@@ -178,7 +178,8 @@ Oltre agli esercizi del foglio nel §8, ogni appello ha un esercizio di normaliz
 - Derivare DF da un diagramma ER e tradurlo in tabelle.
 
 ## Dubbi
-- [DA VERIFICARE] Le note (Lez. 09) danno ESAMI(MATR,Co,Vo,DE,CP) come BCNF, ma se vale $\mathrm{CP}\to \mathrm{Co}$ (Lez. 08/10) quella relazione NON è BCNF (è 3NF). Verificare quali DF usa la Lez. 09.
-- [DA VERIFICARE] Definizione di "attributo primo": le note dicono $"Y \subseteq K$ per una chiave K" (slide: "Y sono attributi primi"). Interpreto: ogni attributo di Y appartiene ad almeno una chiave.
-- [DA VERIFICARE] 8.2 (R(SC,SO,C)) e 8.3 (nomi unici) come sopra.
+- Risolto sulle slide: con $\mathrm{CP}\to \mathrm{Co}$ la relazione `ESAMI(MATR, Co, Vo, CP)` (e la sua estensione con `DE`) **non è in BCNF**, ma è in **3NF** perché `Co` è attributo primo (contenuto nella chiave `{MATR, Co}`; fonte: Moodle, `bdb_normalizzazione_parteIII.pdf`, p. 8).
+- Confermato sulle slide: la 3NF richiede per ogni $X\to Y \in F$ che $Y\subseteq X$, oppure $X$ superchiave, oppure "Y sono attributi primi", cioè ogni attributo di $Y$ è contenuto in almeno una chiave della relazione (fonte: Moodle, `bdb_normalizzazione_parteIII.pdf`, pp. 7–8).
+- 8.2 (R(SC,SO,C)) e 8.3 (nomi unici): risolti sopra con riferimento a `bdb_esercizi_normalizzazione.pdf`, pp. 12–26.
 - Le dimostrazioni degli assiomi sono nelle note; l'esame le chiede per esteso? Da chiedere al tutor.
+

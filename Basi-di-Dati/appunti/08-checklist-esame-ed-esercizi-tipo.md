@@ -28,7 +28,7 @@ Gli esercizi che seguono coprono i pattern ricorrenti, dall'algebra alla normali
 4. **SQL** — città con $\ge 2$ fornitori di status $\ge 20$: `SELECT City, COUNT(*) FROM S WHERE Status>=20 GROUP BY City HAVING COUNT(*)>=2` $\to$ London.
 5. **SQL** — fornitori che non danno parti blu: `NOT IN` annidato (file $03) \to \mathrm{S2},\mathrm{S3},\mathrm{S5}$.
 6. **Normalizzazione** — R(ABCDEFG), F=$\{AB\to EF,B\to G,A\to CDG,C\to B,E\to F\}$: chiave A; Fmin=$\{A\to C,A\to D,A\to E,B\to G,C\to B,E\to F\}$; 3NF: R1(A,C,D,E), R2(C,B), R3(B,G), R4(E,F).
-7. **Normalizzazione** — PARTITA: chiave {SC,DP}; 3NF in RPartita, RStadio, RArbitro, RDesignazione (+ R(SC,SO,C) [DA VERIFICARE]).
+7. **Normalizzazione** — PARTITA: chiave {SC,DP}; 3NF in RPartita(SC,DP,SO,PSC,PSO), RStadio(SC,S), RDesignazione(C,DP,A) e R(SC,SO,C) (RArbitro(A,C) è contenuta in RDesignazione; fonte: sintesi 3NF su `bdb_esercizi_normalizzazione.pdf`, pp. 12–19).
 8. **Lossless** — R(A,B,C) con F=$\{A\to B\}$: scomposizione {AB, AC}: intersezione $A\to AB \Rightarrow$ lossless; {AB, BC}: $B \to ? B$ non determina né AB né $\mathrm{BC} \Rightarrow$ possibili tuple spurie.
 9. **Storie** — T1,T2 bancarie: r1(A) r2(A) w2(A) r2(B) w1(A) r1(B) w1(B) w2(B) $\Rightarrow$ non serializzabile ($A+B=3050 \neq 3000$).
 10. **Log** — T1,T2 committate, T3 attiva al crash: REDO(T1,T2) in avanti, UNDO(T3) a ritroso; con checkpoint si guarda solo dopo il CP (+ transazioni attive al CP).

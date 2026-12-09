@@ -141,8 +141,8 @@ R: A restringere l'universo nei $\forall$, grazie a α $\to$ β ≡ $\lnot α \l
 D: Limiti di TRC e algebra?
 R: Il TRC non esprime l'unione in una sola espressione; né TRC né algebra esprimono la ricorsione (chiusura transitiva, es. antenati). Rimedio: CTE ricorsive di SQL moderno.
 
-D: Cardinalità del join nei casi particolari. [DA VERIFICARE]
-R: Appunti vuoti; dalle slide (da confermare): join FK->PK ha cardinalità del lato FK; senza attributi comuni degenera in prodotto.
+D: Cardinalità del join nei casi particolari.
+R: Join con vincolo di integrità referenziale FK->PK: $|r \bowtie s| = |r| = \mathrm{CARD}(r)$ lato FK (fonte: Moodle, `bdb_ottimizzazione.pdf`, p. 54); senza attributi comuni degenera nel prodotto cartesiano $|r|\cdot|s|$.
 
 ## 03 - SQL
 
@@ -167,8 +167,8 @@ R: CASCADE propaga; SET NULL pone la FK a NULL; SET DEFAULT pone il default; NO 
 D: SQL: crea Ricoveri(PAZ, Inizio, Fine, Reparto) con PK (PAZ,Inizio) e FK verso Pazienti(COD) e Reparti(COD).
 R: CREATE TABLE Ricoveri (PAZ varchar(4) NOT NULL, Inizio date NOT NULL, Fine date, Reparto char NOT NULL, PRIMARY KEY (PAZ,Inizio), FOREIGN KEY (PAZ) REFERENCES Pazienti(COD) ON UPDATE CASCADE, FOREIGN KEY (Reparto) REFERENCES Reparti(COD) ON UPDATE CASCADE);
 
-D: Nello script Ricoveri delle note, cosa è incoerente? [DA VERIFICARE]
-R: `Reparto char NOT NULL` con `ON DELETE SET NULL`: SET NULL su una colonna NOT NULL fallisce.
+D: Nello script Ricoveri delle note, cosa era incoerente rispetto alle slide?
+R: Le note aggiungevano `Reparto char NOT NULL` con `ON DELETE SET NULL` (che fallirebbe); nelle slide ufficiali `Reparto char` è nullable, quindi `ON DELETE SET NULL` è coerente (fonte: Moodle, `lezione_1_sql.pdf`, p. 58).
 
 D: Come si risolve la dipendenza circolare MEDICI-REPARTI in SQL?
 R: Si crea Reparti senza la FK su Primario, poi Medici, poi ALTER TABLE Reparti ADD FOREIGN KEY (Primario) REFERENCES Medici(MATR).
@@ -231,7 +231,7 @@ D: SQL: fornitori che non forniscono parti blu.
 R: SELECT DISTINCT SNum FROM S WHERE SNum NOT IN (SELECT SNum FROM SP WHERE PNum IN (SELECT PNum FROM P WHERE Color='Blue')); -> S2, S3, S5.
 
 D: SQL: fornitori che forniscono tutte le parti.
-R: SELECT SNum FROM S WHERE NOT EXISTS (SELECT * FROM P WHERE NOT EXISTS (SELECT * FROM SP WHERE SP.SNum=S.SNum AND SP.PNum=P.PNum)); -> S1. [DA VERIFICARE sulle slide: schema standard non scritto nelle note]
+R: SELECT SNum FROM S WHERE NOT EXISTS (SELECT * FROM P WHERE NOT EXISTS (SELECT * FROM SP WHERE SP.SNum=S.SNum AND SP.PNum=P.PNum)); -> S1 (schema standard SQL su S-P-SP; `NOT EXISTS` su S-P-SP è introdotto in `lezione_4_sql.pdf`, p. 59 e `S_P_SP.sql`).
 
 D: SQL: fornitori di Londra che non forniscono P4.
 R: SELECT SNum FROM S WHERE City='London' AND NOT EXISTS (SELECT * FROM SP WHERE SNum=S.SNum AND PNum='P4'); -> nessuno (S1 e S4 forniscono P4).
@@ -292,8 +292,8 @@ R: Top-down, bottom-up, inside-out, mista (standard industriale, scheletro da ra
 D: Cosa si considera nel valutare le prestazioni della progettazione logica?
 R: Spazio (volume) e tempo (occorrenze visitate); operazioni interattive (frequenti, puntuali) e batch (rare, massive); regola 80-20; accessi in scrittura pesano $2\times$ la lettura.
 
-D: Analisi di ridondanza: attributo derivato "n° abitanti" in Città (200) da Persona ($10^6$); op1 500 inserimenti/giorno, op2 stampa città con abitanti 2/giorno. Conviene? [DA VERIFICARE]
-R: Senza: op1 500 S = 1000; op2 2L + 10.000L = 10.002 -> circa 11.000. Con: op1 500S+500L+500S = 2500; op2 = 2 -> circa 2.500. Conviene (le note dicono 3.500 vs 12.000, stesso verdetto).
+D: Analisi di ridondanza: attributo derivato "n° abitanti" in Città (200) da Persona ($10^6$); op1 500 inserimenti/giorno, op2 stampa città con abitanti 2/giorno. Conviene?
+R: Sì (scritture pesano doppio): con ridondanza op1 = 1500 S (×2 = 3000) + 500 L = 3.500 accessi/g, op2 trascurabile -> **3.500**; senza ridondanza op1 = 1000 S (×2 = 2000), op2 = 10.000 L -> **12.000**; spazio +800 B (< 1 KB; fonte: Moodle, `lezione_3_progettazione.pdf`, pp. 27–32).
 
 D: Vantaggi e svantaggi di una ridondanza?
 R: Vantaggi: query più semplici, letture veloci. Svantaggi: update più costosi, rischio di incoerenza, più spazio.
@@ -369,8 +369,8 @@ R: $\mathrm{CP}\to \mathrm{Co}$ viola la BCNF (CP non superchiave) ma è 3NF per
 D: AGENZIE(NAgenzia,CittaAgenzia,Direttore) con $\{\mathrm{NAgenzia},\mathrm{CittaAgenzia}\} \to \mathrm{Direttore}$ e $\mathrm{Direttore}\to \mathrm{CittaAgenzia}$: forma normale?
 R: 3NF ma non BCNF (CittaAgenzia è primo); scomporla ancora farebbe perdere la località.
 
-D: ESAMI(MATR,Co,Vo,DE,CP) è BCNF come dicono le note? [DA VERIFICARE]
-R: Se vale $\mathrm{CP}\to \mathrm{Co}$ (docente con un solo corso) NON è BCNF, solo 3NF. Occorre verificare quali DF usa la Lez. 09.
+D: ESAMI(MATR,Co,Vo,DE,CP) con $\mathrm{CP}\to \mathrm{Co}$ è BCNF?
+R: No, è solo **3NF** perché `Co` è attributo primo (contenuto nella chiave `{MATR, Co}`), mentre `CP` non è superchiave (fonte: Moodle, `bdb_normalizzazione_parteIII.pdf`, p. 8).
 
 D: Requisiti di una copertura minimale F'?
 R: F'≡F; un solo attributo a destra; nessun attributo estraneo a sinistra; nessuna DF ridondante.
@@ -396,11 +396,11 @@ R: No: $B\to G, C\to B, E\to F$ con sinistra non superchiave e destra non prima.
 D: PARTITA(SC,SO,DP,PSC,PSO,A,C,S): chiave e perché non 3NF?
 R: SC e DP mai a destra; {SC,DP}^{+} = tutto, chiave {SC,DP}. Non 3NF: dipendenza parziale $SC\to S$ e transitiva $A\to C$.
 
-D: PARTITA: scomposizione delle note e punto dubbio. [DA VERIFICARE]
-R: RPartita(SC,DP,SO,PSC,PSO), RStadio(SC,S), RArbitro(A,C), RDesignazione(C,DP,A). La sintesi standard aggiunge R(SC,SO,C) per preservare $SC,SO\to C$, assente nelle note.
+D: PARTITA: scomposizione corretta in 3NF (e differenza con le note)?
+R: RPartita(SC,DP,SO,PSC,PSO), RStadio(SC,S), RDesignazione(C,DP,A) e **R(SC,SO,C)** per preservare $SC,SO\to C$; RArbitro(A,C) delle note è contenuta in RDesignazione (sintesi 3NF su `bdb_esercizi_normalizzazione.pdf`, pp. 12–19).
 
-D: COMUNE(Co,No,NA,Pr,Re) con $No\to Pr, Pr\to Re$: copertura e 3NF? [DA VERIFICARE]
-R: F' = $\{\mathrm{Co}\to No, \mathrm{Co}\to NA, No\to Pr, Pr\to Re\}$; 3NF: R1(Co,No,NA), R2(No,Pr), R3(Pr,Re). Dubbio: $No\to Pr$ implica nomi unici, in contrasto con la motivazione sulle omonimie.
+D: COMUNE(Co,No,NA,Pr,Re) con $No\to Pr, Pr\to Re$: copertura e 3NF?
+R: F' = $\{\mathrm{Co}\to No, \mathrm{Co}\to NA, No\to Pr, Pr\to Re\}$; 3NF: R1(Co,No,NA), R2(No,Pr), R3(Pr,Re). Nota: $No\to Pr$ è data nell'enunciato (`bdb_esercizi_normalizzazione.pdf`, pp. 20–26) e implica nomi unici.
 
 D: Da ER a DF: come si traducono entità, 1:N, N:M, entità debole?
 R: Entità $K\to A$; 1:N: chiave del lato (1,1) dipende da quella del lato (1,N) (FK); N:M: $\{\mathrm{K1},\mathrm{K2}\} \to \mathrm{attributi}$ in relazione separata; entità debole $\{\mathrm{Kid},A\} \to B$.
@@ -482,11 +482,11 @@ R: T2 nessuna azione; T1 REDO; T4 REDO; T3 UNDO; T5 UNDO.
 D: Come si recupera da un guasto di periferica?
 R: Il log non basta: Restore dell'ultimo dump (su memoria stabile) e poi REDO delle committate (LC) dal dump al guasto.
 
-D: Come si rimedia a deadlock, 2PL stretto e rollback a cascata? [DA VERIFICARE]
-R: Non compaiono negli appunti: verificare se sono nel programma d'esame.
+D: Deadlock, 2PL stretto e rollback a cascata sono nelle slide del corso?
+R: No, non compaiono in `bdb_transazioni.pdf` né in `bdb_moduli_dbms*.pdf` su Moodle.
 
-D: Notazione del log: BS o BF? [DA VERIFICARE]
-R: Le slide usano sia BF sia BS (before state): controllare la notazione dell'esame.
+D: Notazione del log: BS o BF?
+R: Le slide usano indifferentemente sia `BF(A)` sia `BS(A)` per il Before State e `AS(A)` per l'After State (fonte: Moodle, `bdb_moduli_dbms_parteIII.pdf`, pp. 12–22).
 
 ## 07 - Ottimizzazione e struttura fisica
 
@@ -508,14 +508,14 @@ R: CARD(r) numero di tuple; SIZE(t) ampiezza media; VAL(A,r) valori distinti di 
 D: Fattore di selettività dei predicati?
 R: A=v: 1/VAL(A,r); $A \le v$: (v−MIN)/(MAX−MIN); AND: f1·f2; NOT: 1−$f_p$; OR: 1−(1−f1)(1−f2). Distribuzione uniforme.
 
-D: La formula del NOT nelle note è "1 − $f_{p2}$". [DA VERIFICARE]
-R: Probabile refuso: la formula corretta è 1 − $f_p$.
+D: Qual è la formula del fattore di selettività del NOT?
+R: $1 - f_p$ (il `1 - f_{p2}` nelle note era un refuso; fonte: Moodle, `bdb_ottimizzazione.pdf`, p. 53).
 
 D: Stima della cardinalità di un join?
 R: $FK\to PK$: cardinalità del lato FK (es. CARD(RICOVERI)). Equi-join generale: $\approx$ min(1/VAL(A,r), 1/VAL(B,s))·CARD(r)·CARD(s) [formula da confrontare con le slide]. Dopo una selezione VAL_nuovo = min{VAL_vecchio, CARD_risultato}.
 
-D: Pazienti $10^5$ (VAL Residenza=100), Ricoveri $10^5$ (VAL Inizio=10): massa di tuple dei piani non ottimizzato, con selezioni spinte, con associatività? [DA VERIFICARE]
-R: $10^{10}$ (prodotto $10^5$$\times$$10^5$); $10^7$ ($10^3$ pazienti $\times$ $10^4$ ricoveri); $10^6$ (Medici per primi, una tupla): miglioramento ~$10.000\times$. Esponenti ricostruiti, appiattiti nelle note.
+D: Pazienti $10^5$ (VAL Residenza=100), Ricoveri $10^5$ (VAL Inizio=10): massa di tuple dei piani non ottimizzato, con selezioni spinte, con associatività?
+R: $10^{10}$ (primo join $10^5 \cdot 10^5$); $10^7$ ($10^3$ pazienti $\cdot 10^4$ ricoveri); $10^6$ (Medici per primi): miglioramento ~$10.000\times$ (fonte: Moodle, `bdb_ottimizzazione.pdf`, pp. 62–76).
 
 D: Cosa contiene una pagina e cos'è il RID?
 R: PID, array degli offset (in testa), stack dei record, bit di parità. RID = [PID, i], i indice nell'array: permette di spostare i record nella pagina senza cambiare l'indirizzo, base dell'indipendenza fisica.
@@ -558,5 +558,6 @@ R: f = 1/100 · 1/10 = 1/1000; risultato = CARD · f.
 D: Esame: da cosa si riconosce quale strumento algebrico usare?
 R: Negazione essenziale -> U−P; "almeno due" -> self-join; "tutti" $-> \div /$ doppia negazione; "massimo" -> r − (esiste uno maggiore).
 
-D: Qual è la data dell'appello e cosa manca nelle fonti? [DA VERIFICARE]
-R: Appello 2027-02-01. Mancano Lab 02 e Lab 06, i diagrammi E-R e il programma ufficiale d'esame di Basi di Dati non è verificato.
+D: Qual è la struttura dell'esame ufficiale e cosa contiene Moodle?
+R: Ogni appello prevede prova scritta (SQL + Teoria, senza materiale) e discussione di laboratorio (fonte: Moodle, `Modalità Esame-25-26.pdf`, pp. 1–2); su Moodle sono presenti slide di teoria/lab, diagrammi E-R (`Soluzione_esercizio_1.pdf`, `soluzioni.pdf`) e temi svolti.
+

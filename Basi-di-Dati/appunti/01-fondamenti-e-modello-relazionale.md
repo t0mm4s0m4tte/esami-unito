@@ -88,4 +88,5 @@ Questo file non ha esercizi propri: gli appelli e i fogli del Moodle non conteng
 - Motivare perché il NULL è meglio di un valore fittizio.
 
 ## Dubbi
-- [DA VERIFICARE] "crescita quadratica N·M" delle interfacce (nelle note scritto con ⍴ al posto di $\times$): solo concetto, non formula d'esame.
+- [ASSUNZIONE: da verificare] "crescita quadratica N·M" delle interfacce (nelle note scritto con ⍴ al posto di $\times$): concetto introduttivo non presente nelle slide PDF di Moodle (non è una formula d'esame).
+

@@ -121,6 +121,7 @@ Sei esercizi (cinque appelli più la simulazione) applicano il §2 e il §3 e so
 - Scegliere indici motivando con le 8 euristiche; selezione multipla via RID-intersezione vs indice più selettivo.
 
 ## Dubbi
-- [DA VERIFICARE] Esponenti del caso di studio: nelle note sono appiattiti ("1010", "107", "106"); li ho ricostruiti come 10¹⁰, 10⁷, 10⁶ (coerenti col miglioramento di $10.000\times$).
-- [DA VERIFICARE] Nelle note la formula del NOT è scritta "1 − f_{p2}" (probabile refuso per 1 − f_p).
-- Stima di join "min(1/VAL(A,r), 1/VAL(B,s))·CARD(r)·CARD(s)" (come nelle note): confrontare con la formula esatta delle slide.
+- Confermato sulle slide: gli esponenti del caso di studio sono $10^{10}$ (primo join $10^5 \cdot 10^5$), $10^7$ (secondo join $10^5 \cdot 10^2$) e $10^6$ (selezione dopo il secondo join), con ordine di grandezza $10^{10}$ prima dell'ottimizzazione (fonte: Moodle, `bdb_ottimizzazione.pdf`, pp. 62–69).
+- Confermato sulle slide: la formula del NOT è $1 - f_p$ (il `1 - f_{p2}` nelle note era un refuso; fonte: Moodle, `bdb_ottimizzazione.pdf`, p. 53).
+- Confermata sulle slide anche la stima di equi-join generico: $\min\{1/\mathrm{VAL}(A_i,r), 1/\mathrm{VAL}(B_j,s)\} \cdot \mathrm{CARD}(r) \cdot \mathrm{CARD}(s)$ (fonte: Moodle, `bdb_ottimizzazione.pdf`, p. 59).
+

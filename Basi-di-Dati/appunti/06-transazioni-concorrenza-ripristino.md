@@ -152,6 +152,7 @@ Gli esercizi sulle transazioni sono di due tipi e stanno in [file 09 §5](09-ese
 - Confrontare ottimistico/pessimistico e le granularità di lock.
 
 ## Dubbi
-- [DA VERIFICARE] Deadlock, 2PL stretto (strict) e rollback a cascata non compaiono nelle note: verificare se sono nel programma d'esame.
-- [DA VERIFICARE] Notazione dell'esame per il log (`BF`/`BS`, `AS`): le slide usano sia BF sia BS.
+- Confermato sulle slide: deadlock, 2PL stretto (strict) e rollback a cascata non compaiono in `bdb_transazioni.pdf` né in `bdb_moduli_dbms*.pdf` (non risultano nel materiale d'esame Moodle).
+- Confermato sulle slide: il file di log usa indifferentemente sia `BF(A)` sia `BS(A)` per il Before State e `AS(A)` per l'After State (fonte: Moodle, `bdb_moduli_dbms_parteIII.pdf`, pp. 12–22).
 - Le note sul 2PL citano la serializzabilità senza dimostrazione.
+
